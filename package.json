@@ -1,0 +1,60 @@
+{
+  "name": "arkelon-nexus",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check",
+    "assets:check": "node --no-warnings scripts/check-assets.mts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --no-warnings scripts/migrate.mts",
+    "admin:create": "node --no-warnings scripts/create-admin.mts"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.1",
+    "@tiptap/extension-image": "3.34.0",
+    "@tiptap/extension-placeholder": "3.34.0",
+    "@tiptap/pm": "3.34.0",
+    "@tiptap/react": "3.34.0",
+    "@tiptap/starter-kit": "3.34.0",
+    "clsx": "2.1.1",
+    "drizzle-orm": "0.45.4",
+    "framer-motion": "14.12.0",
+    "lucide-react": "1.72.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanitize-html": "2.18.2",
+    "server-only": "0.0.1",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.16",
+    "@tailwindcss/typography": "0.5.20",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/sanitize-html": "2.16.2",
+    "autoprefixer": "10.6.2",
+    "drizzle-kit": "0.31.11",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "eslint-config-prettier": "10.1.8",
+    "postcss": "8.5.32",
+    "prettier": "3.10.1",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3"
+  }
+}

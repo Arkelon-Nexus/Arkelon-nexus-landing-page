@@ -1,0 +1,26 @@
+import { AppLink } from '@/components/ui/app-link';
+import { Container } from '@/components/ui/container';
+import { mainNavigation, routes } from '@/config/navigation';
+
+import { DesktopNavigation } from './desktop-navigation';
+import { MobileNavigation } from './mobile-navigation';
+import { SiteLogo } from './site-logo';
+
+/**
+ * Site header. Sticky on small screens (compact, with the menu button); static on
+ * large screens, where the design's 151px header would take too much viewport.
+ */
+export function Navbar() {
+  return (
+    <header className="sticky top-0 z-header border-b border-border bg-background lg:static">
+      <Container className="flex h-nav-height-compact items-center justify-between gap-6 lg:h-nav-height">
+        <AppLink href={routes.home} className="shrink-0 rounded-control">
+          <SiteLogo eager className="h-14 w-24 lg:h-logo lg:w-32" />
+        </AppLink>
+
+        <DesktopNavigation items={mainNavigation} />
+        <MobileNavigation items={mainNavigation} />
+      </Container>
+    </header>
+  );
+}

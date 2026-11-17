@@ -1,0 +1,73 @@
+import { clsx } from 'clsx';
+import { type ComponentProps } from 'react';
+
+import { AppLink, type AppLinkProps } from './app-link';
+
+export type ButtonVariant = 'primary' | 'strong' | 'accent' | 'secondary' | 'ghost';
+export type ButtonSize = 'sm' | 'md' | 'lg';
+
+export interface ButtonStyleProps {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+}
+
+const baseClasses =
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control transition duration-fast ease-standard active:scale-95 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50';
+
+const variantClasses: Record<ButtonVariant, string> = {
+  primary: 'bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active',
+  strong: 'bg-primary-strong text-primary-foreground hover:bg-primary active:bg-primary',
+  accent: 'bg-accent text-accent-foreground hover:bg-primary-strong active:bg-primary-strong',
+  secondary:
+    'bg-secondary text-secondary-foreground hover:bg-secondary-hover active:bg-secondary-active',
+  ghost: 'bg-transparent text-heading hover:bg-secondary active:bg-secondary-hover',
+};
+
+const sizeClasses: Record<ButtonSize, string> = {
+  sm: 'h-9 px-4 text-label-large',
+  md: 'h-11 px-5 text-body-large',
+  lg: 'h-12 px-6 text-body-large',
+};
+
+/** Shared class builder so `<Button>` and `<ButtonLink>` always look identical. */
+export function buttonClassName(
+  { variant = 'primary', size = 'md', fullWidth = false }: ButtonStyleProps = {},
+  className?: string,
+): string {
+  return clsx(
+    baseClasses,
+    variantClasses[variant],
+    sizeClasses[size],
+    fullWidth && 'w-full',
+    className,
+  );
+}
+
+export type ButtonProps = ComponentProps<'button'> & ButtonStyleProps;
+
+export function Button({
+  variant,
+  size,
+  fullWidth,
+  className,
+  type = 'button',
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      type={type}
+      className={buttonClassName({ variant, size, fullWidth }, className)}
+      {...props}
+    />
+  );
+}
+
+export type ButtonLinkProps = AppLinkProps & ButtonStyleProps;
+
+/** A link styled as a button. Use for navigation; use `<Button>` for actions. */
+export function ButtonLink({ variant, size, fullWidth, className, ...props }: ButtonLinkProps) {
+  return (
+    <AppLink className={buttonClassName({ variant, size, fullWidth }, className)} {...props} />
+  );
+}

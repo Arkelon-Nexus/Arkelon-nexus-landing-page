@@ -1,0 +1,23 @@
+import { clsx } from 'clsx';
+import { type ComponentProps } from 'react';
+
+type ContainerSize = 'default' | 'narrow';
+
+const sizeClasses: Record<ContainerSize, string> = {
+  default: 'max-w-container',
+  narrow: 'max-w-container-narrow',
+};
+
+export type ContainerProps = ComponentProps<'div'> & {
+  size?: ContainerSize;
+};
+
+/** Horizontally centred, width-constrained wrapper with responsive gutters. */
+export function Container({ size = 'default', className, ...props }: ContainerProps) {
+  return (
+    <div
+      className={clsx('mx-auto w-full px-gutter md:px-gutter-md', sizeClasses[size], className)}
+      {...props}
+    />
+  );
+}
