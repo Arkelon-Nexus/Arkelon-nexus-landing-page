@@ -7,6 +7,8 @@ export interface PostSummary {
   title: string;
   excerpt: string;
   coverMediaId: string | null;
+  /** Topic slug (see src/content/blog-topics.ts). */
+  category: string;
   publishedAt: string;
   readingMinutes: number;
 }
@@ -31,6 +33,8 @@ export interface EditablePost {
   excerpt: string;
   contentHtml: string;
   coverMediaId: string | null;
+  category: string;
+  featured: boolean;
   status: PostStatus;
   publishedAt: string | null;
   updatedAt: string;

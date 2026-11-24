@@ -69,25 +69,29 @@ export const coreValuesAcronym = coreValues.map((value) => `${value.letter}.`).j
 
 export const team: readonly TeamMember[] = [
   {
-    role: 'Principal Surveyor/ Managing Director',
     slug: 'noah-obafemi',
-    name: 'Surv. Noah Olujimi Obafemi, MSC, MBA, MNIS',
+    role: 'Principal Surveyor/ Managing Director',
+    name: 'Surv. Noah Obafemi, MSC, MBA, MNIS',
   },
   {
-    role: 'Head of Projects/ Positioning Engineer',
     slug: 'semiu-opeyemi',
+    role: 'Head of Projects/ Positioning Engineer',
     name: 'Semiu Opeyemi, ANIS',
   },
   {
-    role: 'Administrative Officer/ Support Assistant',
     slug: 'oluwatofunmi-obafemi',
+    role: 'Administrative Officer/ Support Assistant',
     name: 'Mrs. Oluwatofunmi Obafemi, MIT',
   },
   {
-    role: 'Software Engineer/ Technology Consultant',
     slug: 'victor-olayinka',
+    role: 'Software Engineer/ Technology Consultant',
     name: 'Victor Olayinka',
   },
-  { role: 'Hydrographic Surveyor', slug: 'kunle-adebayo', name: 'Kunle Adebayo' },
-  { role: 'Survey Assistant', slug: 'gideon-yeyeolu', name: 'Gideon Yeyeolu' },
+  { slug: 'deborah-omotuyi', role: 'Corporate PR Lead', name: 'Deborah Omotuyi' },
+  {
+    slug: 'emmanuel-lewu',
+    role: 'Consultancy Accountant/ Financial Advisor',
+    name: 'Emmanuel Lewu, ACA, ANIM',
+  },
 ];

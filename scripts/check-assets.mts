@@ -13,21 +13,18 @@ import path from 'node:path';
 import { team } from '../src/content/company.ts';
 import {
   brandMedia,
-  featuredProductImage,
   heroMedia,
   insights,
   partners,
   productCategoryImage,
+  productHeroImage,
   productImage,
   sectionMedia,
   serviceImage,
   teamMemberImage,
 } from '../src/content/media.ts';
-import {
-  getCategoryProducts,
-  getFeaturedProduct,
-  productCategories,
-} from '../src/content/products.ts';
+import { productSpecs } from '../src/content/product-specs.ts';
+import { getCategoryProducts, getProduct, productCategories } from '../src/content/products.ts';
 import { services } from '../src/content/services.ts';
 import type { ImageAsset } from '../src/types/media.ts';
 
@@ -55,9 +52,12 @@ partners.forEach((item) => addSlot('Partners', item.image));
 team.forEach((member) => addSlot('Team', teamMemberImage(member)));
 for (const category of productCategories) {
   addSlot('Product categories', productCategoryImage(category));
-  const featured = getFeaturedProduct(category);
-  if (featured) addSlot('Featured product banners', featuredProductImage(featured));
   getCategoryProducts(category).forEach((product) => addSlot('Products', productImage(product)));
+}
+
+for (const slug of Object.keys(productSpecs)) {
+  const product = getProduct(slug);
+  if (product) addSlot('Product page heroes', productHeroImage(product));
 }
 
 let missing = 0;

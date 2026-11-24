@@ -8,11 +8,6 @@ import type { Product, ProductCategory } from '@/types/content';
 const productList: readonly Product[] = [
   // Geospatial
   {
-    slug: 'horus-gnss-receiver',
-    name: 'Horus Visual & Laser GNSS Receiver',
-    tagline: 'Redefining Measurement With Vision',
-  },
-  {
     slug: 'orion-one-gnss-receiver',
     name: 'Orion ONE GNSS Receiver',
     tagline: 'Visual, Laser, IMU Never Just Surveying',
@@ -156,11 +151,6 @@ const productList: readonly Product[] = [
 
   // Agriculture
   {
-    slug: 'sagro200-auto-steering-system',
-    name: 'SAgro200 Auto-Steering System',
-    tagline: 'Smart Antenna Design, Simplify Your Farming',
-  },
-  {
     slug: 'sagro180-auto-steering-system',
     name: 'SAgro180 Auto-Steering System',
     tagline: 'Smart Auto-Steering, Minimal Setup, Maximum Efficiency',
@@ -267,15 +257,13 @@ const productList: readonly Product[] = [
   },
 ];
 
-/** Categories in products-hub order. */
+/** Categories in products-hub order; product order follows the design. */
 export const productCategories: readonly ProductCategory[] = [
   {
     slug: 'geospatial',
     title: 'Geospatial',
     heading: 'Geospatial',
-    featuredProductSlug: 'horus-gnss-receiver',
     productSlugs: [
-      'orion-one-gnss-receiver',
       'orion-one-laser-gnss-receiver',
       'orion-one-ar-gnss-receiver',
       'x1-gnss-receiver',
@@ -285,26 +273,26 @@ export const productCategories: readonly ProductCategory[] = [
       'z1-gnss-receiver',
       'z1-lite-gnss-receiver',
       'y1-gnss-receiver',
-      'p2-plus-gnss-receiver',
+      'orion-one-gnss-receiver',
       'p2-gnss-receiver',
-      'sfaira-one-plus-gnss-receiver',
+      'p2-plus-gnss-receiver',
       'sfaira-one-gnss-receiver',
-      'n1-gnss-receiver',
+      'sfaira-one-plus-gnss-receiver',
       'sv100-gnss-receiver',
       'sv100-dual-gnss-receiver',
       'fog100-gnss-ins-receiver',
       'sv100-ins-d-gnss-receiver',
+      'n1-gnss-receiver',
     ],
   },
   {
     slug: 'monitoring-and-infrastructure',
     title: 'Monitoring & Infrastructure',
     heading: 'Monitoring & Infrastructure',
-    featuredProductSlug: 'n1-gnss-receiver',
     productSlugs: [
-      'sv100-gnss-receiver',
       'singularcaster-ntrip-caster-platform',
       'mr5000-monitoring-radar',
+      'sv100-gnss-receiver',
     ],
   },
   {
@@ -326,21 +314,20 @@ export const productCategories: readonly ProductCategory[] = [
     slug: 'agriculture',
     title: 'Agriculture',
     heading: 'Precision Agriculture',
-    featuredProductSlug: 'sagro200-auto-steering-system',
     productSlugs: [
-      'sv100-gnss-receiver',
       'sagro180-auto-steering-system',
       'sagro150-auto-steering-system',
+      'sv100-gnss-receiver',
       'sagro100-auto-steering-system',
       'sl100-gnss-land-leveling-system',
       'sagro10-gnss-guidance-system',
+      's20-gnss-receiver',
+      'sem2-electric-motor',
       'smart-base-station',
       's300-gnss-receiver',
       's200-gnss-receiver',
-      'sem2-electric-motor',
-      'd1-d-external-datalink',
       'd1-l-external-datalink',
-      's20-gnss-receiver',
+      'd1-d-external-datalink',
     ],
   },
   {
@@ -394,12 +381,11 @@ export function getCategoryProducts(category: ProductCategory): Product[] {
   return category.productSlugs.map(requireProduct);
 }
 
-export function getFeaturedProduct(category: ProductCategory): Product | undefined {
-  return category.featuredProductSlug ? requireProduct(category.featuredProductSlug) : undefined;
+export function getProduct(slug: string): Product | undefined {
+  return productsBySlug.get(slug);
 }
 
 // Fail the build, not the visitor: every category reference must resolve.
 for (const category of productCategories) {
   getCategoryProducts(category);
-  getFeaturedProduct(category);
 }

@@ -1,8 +1,9 @@
 import 'server-only';
 
-import { and, count, desc, eq, ne } from 'drizzle-orm';
+import { and, count, desc, eq, inArray, ne, type SQL } from 'drizzle-orm';
 import { unstable_cache } from 'next/cache';
 
+import { topicsForFilter } from '@/content/blog-topics';
 import { getDb, isDatabaseConfigured } from '@/db/client';
 import { adminUsers, posts } from '@/db/schema';
 import type { PostPage, PostSummary, PublishedPost } from '@/types/blog';
@@ -21,6 +22,7 @@ const summaryColumns = {
   title: posts.title,
   excerpt: posts.excerpt,
   coverMediaId: posts.coverMediaId,
+  category: posts.category,
   publishedAt: posts.publishedAt,
   contentHtml: posts.contentHtml,
 };
@@ -31,6 +33,7 @@ type SummaryRow = {
   title: string;
   excerpt: string;
   coverMediaId: string | null;
+  category: string;
   publishedAt: Date | null;
   contentHtml: string;
 };
@@ -42,6 +45,7 @@ function toSummary(row: SummaryRow): PostSummary {
     title: row.title,
     excerpt: row.excerpt,
     coverMediaId: row.coverMediaId,
+    category: row.category,
     publishedAt: (row.publishedAt ?? new Date()).toISOString(),
     readingMinutes: readingMinutes(htmlToPlainText(row.contentHtml)),
   };
@@ -58,18 +62,31 @@ async function withDatabase<T>(fallback: T, query: () => Promise<T>): Promise<T>
   return query();
 }
 
+export interface PostPageOptions {
+  page: number;
+  /** Filter tab slug (see blog-topics.ts); omit for all posts. */
+  filter?: string;
+  /** Post shown separately (the featured one), left out of the grid. */
+  excludeId?: string;
+}
+
 export const getPublishedPostsPage = unstable_cache(
-  (page: number): Promise<PostPage> =>
+  ({ page, filter, excludeId }: PostPageOptions): Promise<PostPage> =>
     withDatabase({ posts: [], page: 1, totalPages: 1 }, async () => {
       const db = await getDb();
-      const [totals] = await db.select({ total: count() }).from(posts).where(isPublished);
+      const conditions: SQL[] = [isPublished];
+      if (filter) conditions.push(inArray(posts.category, topicsForFilter(filter)));
+      if (excludeId) conditions.push(ne(posts.id, excludeId));
+      const where = and(...conditions);
+
+      const [totals] = await db.select({ total: count() }).from(posts).where(where);
       const totalPages = Math.max(1, Math.ceil((totals?.total ?? 0) / POSTS_PER_PAGE));
       const currentPage = Math.min(Math.max(1, page), totalPages);
 
       const rows = await db
         .select(summaryColumns)
         .from(posts)
-        .where(isPublished)
+        .where(where)
         .orderBy(desc(posts.publishedAt))
         .limit(POSTS_PER_PAGE)
         .offset((currentPage - 1) * POSTS_PER_PAGE);
@@ -77,6 +94,23 @@ export const getPublishedPostsPage = unstable_cache(
       return { posts: rows.map(toSummary), page: currentPage, totalPages };
     }),
   ['blog-posts-page'],
+  { tags: [POSTS_TAG], revalidate: CACHE_SECONDS },
+);
+
+/** The post marked as featured, or the newest post when none is. */
+export const getFeaturedPost = unstable_cache(
+  (): Promise<PostSummary | null> =>
+    withDatabase(null, async () => {
+      const db = await getDb();
+      const [row] = await db
+        .select(summaryColumns)
+        .from(posts)
+        .where(isPublished)
+        .orderBy(desc(posts.featured), desc(posts.publishedAt))
+        .limit(1);
+      return row ? toSummary(row) : null;
+    }),
+  ['blog-featured-post'],
   { tags: [POSTS_TAG], revalidate: CACHE_SECONDS },
 );
 

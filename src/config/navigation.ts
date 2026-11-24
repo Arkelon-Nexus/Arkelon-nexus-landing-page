@@ -9,7 +9,19 @@ export const routes = {
   projects: '/projects',
   contact: '/contact',
   blog: '/blog',
+  talkToSales: '/talk-to-sales',
 } as const;
+
+/** Talk To Sales, pre-filled for a product (from product cards). */
+/** Product detail page (only for products with a spec sheet). */
+export function productHref(categorySlug: string, productSlug: string): string {
+  return `${routes.products}/${categorySlug}/${productSlug}`;
+}
+
+export function productInquiryHref(categorySlug: string, productName: string): string {
+  const query = new URLSearchParams({ category: categorySlug, product: productName });
+  return `${routes.talkToSales}?${query.toString()}`;
+}
 
 export function productCategoryHref(categorySlug: string): string {
   return `${routes.products}/${categorySlug}`;
@@ -37,7 +49,7 @@ export const footerNavigation: readonly NavLinkGroup[] = [
       { label: 'About Us', href: routes.about },
       { label: 'Our Services', href: routes.services },
       { label: 'Products/ Equipment', href: routes.products },
-      { label: 'Blog', href: routes.blog },
+      { label: 'Blogs & News', href: routes.blog },
     ],
   },
   {

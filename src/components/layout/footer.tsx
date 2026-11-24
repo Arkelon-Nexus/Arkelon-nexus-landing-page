@@ -45,12 +45,18 @@ export function Footer() {
             <div className="sm:col-span-2 lg:col-span-1">
               <h2 className="text-title-large font-medium text-heading-inverse">Contact</h2>
               <address className="mt-4 space-y-3 not-italic">
-                <p className="flex items-start gap-3">
-                  <Mail aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
-                  <a href={`mailto:${contactDetails.email}`} className={linkClassName}>
-                    {contactDetails.email}
-                  </a>
-                </p>
+                <div>
+                  <Mail aria-hidden="true" className="size-5" />
+                  <ul className="mt-1 space-y-0.5">
+                    {contactDetails.emails.map((email) => (
+                      <li key={email}>
+                        <a href={`mailto:${email}`} className={linkClassName}>
+                          {email}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <p className="flex items-start gap-3">
                   <Phone aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
                   <span className="flex flex-wrap gap-x-2 text-body-medium">

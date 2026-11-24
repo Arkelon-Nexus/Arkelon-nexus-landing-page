@@ -25,7 +25,7 @@ export function TeamSection() {
                     imageClassName="transition-transform duration-slow ease-standard group-hover:scale-105"
                   />
                   <h3 className="mt-6 text-title-large font-bold text-accent">{member.role}</h3>
-                  <p className="mt-3 text-body-medium text-body">{member.name}</p>
+                  <p className="mt-4 text-title-large font-medium text-heading">{member.name}</p>
                 </div>
               </TiltCard>
             </Reveal>

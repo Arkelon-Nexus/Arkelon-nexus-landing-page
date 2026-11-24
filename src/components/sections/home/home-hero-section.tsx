@@ -16,7 +16,7 @@ export function HomeHeroSection() {
     >
       <Reveal from="left" delay={0.55} amount={0}>
         <p className="mt-6 text-title-large font-medium italic text-accent-warm lg:mt-10">
-          ... Emerging towards Excellence
+          ... Innovation Without Boundaries
         </p>
       </Reveal>
       <Reveal from="bottom" delay={0.75} amount={0}>

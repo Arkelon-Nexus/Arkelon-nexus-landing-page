@@ -4,6 +4,7 @@ import { CheckCircle2, Eye } from 'lucide-react';
 import { useActionState, useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
+import { blogTopics, DEFAULT_TOPIC } from '@/content/blog-topics';
 import { savePostAction } from '@/lib/blog/actions';
 import type { EditablePost, PostStatus } from '@/types/blog';
 import { initialFormState } from '@/types/forms';
@@ -30,6 +31,8 @@ export function PostEditor({ post, initialNotice }: PostEditorProps) {
   const [excerpt, setExcerpt] = useState(post?.excerpt ?? '');
   const [coverMediaId, setCoverMediaId] = useState(post?.coverMediaId ?? null);
   const [contentHtml, setContentHtml] = useState(post?.contentHtml ?? '');
+  const [category, setCategory] = useState(post?.category ?? DEFAULT_TOPIC);
+  const [featured, setFeatured] = useState(post?.featured ?? false);
   const [isDirty, setIsDirty] = useState(false);
 
   const status: PostStatus = post?.status ?? 'draft';
@@ -181,6 +184,43 @@ export function PostEditor({ post, initialNotice }: PostEditorProps) {
 
         <div className="space-y-6 rounded-card bg-surface p-5 shadow-card">
           <CoverImageField value={coverMediaId} onChange={markDirty(setCoverMediaId)} />
+
+          <div>
+            <label htmlFor="category" className={labelClassName}>
+              Topic
+            </label>
+            <select
+              id="category"
+              name="category"
+              value={category}
+              onChange={(event) => markDirty(setCategory)(event.target.value)}
+              className={fieldClassName}
+            >
+              {blogTopics.map((topic) => (
+                <option key={topic.slug} value={topic.slug}>
+                  {topic.label}
+                </option>
+              ))}
+            </select>
+            <p className={hintClassName}>Shown on the post card and used by the blog filters.</p>
+          </div>
+
+          <label className="flex items-start gap-3 text-body-medium text-heading">
+            <input
+              type="checkbox"
+              name="featured"
+              checked={featured}
+              onChange={(event) => markDirty(setFeatured)(event.target.checked)}
+              className="mt-1 size-4 accent-primary"
+            />
+            <span>
+              Feature this post
+              <span className={`block ${hintClassName}`}>
+                Shows it as the large &ldquo;Featured insight&rdquo; at the top of the blog. Only
+                one post is featured at a time.
+              </span>
+            </span>
+          </label>
 
           <div>
             <label htmlFor="excerpt" className={labelClassName}>

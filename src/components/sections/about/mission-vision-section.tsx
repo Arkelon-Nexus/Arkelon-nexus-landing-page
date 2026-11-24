@@ -18,7 +18,7 @@ export function MissionVisionSection() {
           <Reveal key={statement.id} from={alternatingSide(index)} delay={index * 0.1}>
             <article aria-labelledby={statement.id}>
               <SectionHeading id={statement.id} title={statement.title} align="center" />
-              <p className="mt-10 flex min-h-56 items-center rounded-bl-leaf rounded-tr-leaf bg-secondary p-8 text-body-large text-body shadow-card transition duration-base ease-standard hover:-translate-y-1 hover:shadow-raised md:text-justify lg:p-10">
+              <p className="mt-10 flex min-h-56 items-center justify-center rounded-bl-leaf rounded-tr-leaf bg-secondary p-8 text-center text-body-large text-body shadow-card transition duration-base ease-standard hover:-translate-y-1 hover:shadow-raised lg:p-10">
                 {statement.text}
               </p>
             </article>

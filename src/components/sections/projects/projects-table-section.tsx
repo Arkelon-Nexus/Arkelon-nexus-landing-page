@@ -27,9 +27,14 @@ export function ProjectsTableSection() {
   return (
     <Section spacing="lg" aria-labelledby="projects-table-title">
       <Container>
-        <h2 id="projects-table-title" className="sr-only">
-          Top Selected Projects
-        </h2>
+        <Reveal from="left">
+          <h2
+            id="projects-table-title"
+            className="mb-6 text-headline-small font-bold uppercase text-heading-navy lg:mb-8"
+          >
+            Selected Project Experience
+          </h2>
+        </Reveal>
 
         <Reveal from="bottom" amount={0.05} className="hidden lg:block">
           <table

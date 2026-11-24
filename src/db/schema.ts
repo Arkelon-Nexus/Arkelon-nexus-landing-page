@@ -1,4 +1,5 @@
 import {
+  boolean,
   customType,
   index,
   integer,
@@ -69,6 +70,10 @@ export const posts = pgTable(
     /** Sanitised HTML produced by the admin editor. */
     contentHtml: text('content_html').notNull().default(''),
     coverMediaId: uuid('cover_media_id').references(() => media.id, { onDelete: 'set null' }),
+    /** Topic slug from src/content/blog-topics.ts. */
+    category: text('category').notNull().default('surveying'),
+    /** Shown as the "Featured insight" on /blog (at most one post). */
+    featured: boolean('featured').notNull().default(false),
     status: postStatus('status').notNull().default('draft'),
     publishedAt: timestamp('published_at', { withTimezone: true }),
     authorId: uuid('author_id').references(() => adminUsers.id, { onDelete: 'set null' }),

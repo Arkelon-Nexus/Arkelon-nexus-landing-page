@@ -4,11 +4,12 @@ import { type ReactNode } from 'react';
 import { AnimatedText } from '@/components/motion/animated-text';
 import { HeroParallaxContent, HeroParallaxLayer } from '@/components/motion/hero-parallax';
 import { ScrollCue } from '@/components/motion/scroll-cue';
+import { AppLink } from '@/components/ui/app-link';
 import { Container } from '@/components/ui/container';
 import { MediaFrame } from '@/components/ui/media-frame';
 import type { ImageAsset } from '@/types/media';
 
-type HeroSize = 'home' | 'page' | 'band';
+type HeroSize = 'home' | 'page' | 'short' | 'band';
 
 interface PageHeroProps {
   title: string;
@@ -18,6 +19,8 @@ interface PageHeroProps {
   size?: HeroSize;
   /** Anchor of the next section; renders an animated "scroll down" cue. */
   scrollCueHref?: string;
+  /** Trail above the title, ending at the current page (rendered unlinked). */
+  breadcrumbs?: readonly { label: string; href?: string }[];
   /** Extra content under the title (tagline, call to action). */
   children?: ReactNode;
 }
@@ -25,6 +28,7 @@ interface PageHeroProps {
 const sizeClasses: Record<HeroSize, string> = {
   home: 'min-h-hero-compact lg:min-h-hero-home',
   page: 'min-h-hero-compact lg:min-h-hero-page',
+  short: 'min-h-hero-compact lg:min-h-hero-short',
   band: 'py-section lg:py-section-lg',
 };
 
@@ -33,7 +37,14 @@ const sizeClasses: Record<HeroSize, string> = {
  * zoom and scrolls at a slower rate than the page (parallax); the title rises in
  * word by word and the copy drifts away as the hero scrolls out.
  */
-export function PageHero({ title, image, size = 'page', scrollCueHref, children }: PageHeroProps) {
+export function PageHero({
+  title,
+  image,
+  size = 'page',
+  scrollCueHref,
+  breadcrumbs,
+  children,
+}: PageHeroProps) {
   return (
     <section
       data-surface="inverse"
@@ -58,6 +69,24 @@ export function PageHero({ title, image, size = 'page', scrollCueHref, children 
 
       <Container className="py-section">
         <HeroParallaxContent>
+          {breadcrumbs ? (
+            <nav aria-label="Breadcrumb" className="mb-6">
+              <ol className="flex flex-wrap items-center gap-2 text-body-medium text-body-inverse">
+                {breadcrumbs.map((crumb, index) => (
+                  <li key={crumb.label} className="flex items-center gap-2">
+                    {index > 0 ? <span aria-hidden="true">/</span> : null}
+                    {crumb.href ? (
+                      <AppLink href={crumb.href} className="hover:underline">
+                        {crumb.label}
+                      </AppLink>
+                    ) : (
+                      <span aria-current="page">{crumb.label}</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          ) : null}
           <h1 className="max-w-xl text-wrap text-display-small font-bold text-heading-inverse md:text-display-medium md:font-bold lg:text-display-large lg:font-bold">
             <AnimatedText text={title} delay={0.15} stagger={0.09} />
           </h1>

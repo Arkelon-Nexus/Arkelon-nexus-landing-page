@@ -22,6 +22,10 @@ export const heroMedia = {
   products: { src: '/images/hero/products', alt: 'Surveyor taking a GNSS reading by a stream' },
   projects: { src: '/images/hero/projects', alt: 'Arkelon Nexus field team aboard a survey boat' },
   contact: { src: '/images/hero/contact', alt: 'Business handshake' },
+  blog: {
+    src: '/images/hero/blog',
+    alt: 'Surveyor sighting through a total station on a construction site',
+  },
 } satisfies Record<string, ImageAsset>;
 
 export const sectionMedia = {
@@ -99,8 +103,8 @@ export function productImage(product: Product): ImageAsset {
   return { src: `/images/products/${product.slug}`, alt: product.name };
 }
 
-export function featuredProductImage(product: Product): ImageAsset {
-  return { src: `/images/products/featured/${product.slug}`, alt: product.name };
+export function productHeroImage(product: Product): ImageAsset {
+  return { src: `/images/products/heroes/${product.slug}`, alt: product.name };
 }
 
 export function productCategoryImage(category: ProductCategory): ImageAsset {

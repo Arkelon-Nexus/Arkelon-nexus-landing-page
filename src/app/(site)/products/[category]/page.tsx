@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { ProductCategorySection } from '@/components/sections/products/product-category-section';
 import { PageHero } from '@/components/sections/shared/page-hero';
-import { productCategoryHref } from '@/config/navigation';
+import { productCategoryHref, routes } from '@/config/navigation';
 import { heroMedia } from '@/content/media';
 import { getCategoryProducts, getProductCategory, productCategories } from '@/content/products';
 import { createPageMetadata } from '@/lib/metadata';
@@ -41,7 +41,15 @@ export default async function ProductCategoryPage(props: PageProps<'/products/[c
   return (
     <>
       {/* The design repeats the hub hero on every category page. */}
-      <PageHero title="Products/Equipment" image={heroMedia.products} />
+      <PageHero
+        title="Products/Equipment"
+        image={heroMedia.products}
+        breadcrumbs={[
+          { label: 'Home', href: routes.home },
+          { label: 'Products/Equipment', href: routes.products },
+          { label: category.title },
+        ]}
+      />
       <ProductCategorySection category={category} />
     </>
   );

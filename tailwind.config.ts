@@ -94,6 +94,7 @@ const config = {
         heading: {
           DEFAULT: palette.grey[900],
           inverse: palette.white,
+          navy: palette.brand.navy, // projects page heading
         },
         body: {
           DEFAULT: palette.grey[900],
@@ -183,6 +184,8 @@ const config = {
         // Hero bands measured from the design: home 765px, inner pages 562px.
         'hero-home': '47.8125rem',
         'hero-page': '35.125rem',
+        // Blog hero: 419px in the design.
+        'hero-short': '26.1875rem',
         // Responsive adaptation (no mobile frames): hero height on small screens.
         'hero-compact': '26rem',
         // Header logo: ~92px square in the design.
@@ -202,6 +205,8 @@ const config = {
         // Footer: logo | link columns; links: Features | Services | Contact.
         footer: 'auto 1fr',
         'footer-links': 'auto auto 1fr',
+        // Contact details: the left column (Call / Email) holds the long addresses.
+        'contact-info': 'minmax(0, 1.35fr) minmax(0, 1fr)',
         // Admin post editor: writing area | settings sidebar.
         editor: '1fr 20rem',
       },
@@ -221,6 +226,7 @@ const config = {
         category: '4 / 3', // products hub cards
         product: '4 / 3', // product card image area
         featured: '16 / 9', // featured product banner
+        'blog-card': '2 / 1', // blog card covers
       },
 
       width: {
@@ -246,6 +252,8 @@ const config = {
         'hero-scrim':
           'linear-gradient(90deg, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.25) 55%, rgb(0 0 0 / 0) 100%)',
         'tile-scrim': 'linear-gradient(180deg, rgb(0 0 0 / 0.15) 0%, rgb(0 0 0 / 0.45) 100%)',
+        // Talk To Sales: the tinted band stops behind the first row of form fields.
+        'form-band': `linear-gradient(180deg, ${palette.tint.blue} 0 7rem, ${palette.white} 7rem)`,
         // Brand band for headers and covers that have no photograph.
         'brand-band': `linear-gradient(135deg, ${palette.brand.footer} 0%, ${palette.brand.royal} 55%, ${palette.brand.blue} 100%)`,
       },

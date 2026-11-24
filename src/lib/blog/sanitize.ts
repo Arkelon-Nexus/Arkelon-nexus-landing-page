@@ -44,8 +44,10 @@ export function sanitizePostHtml(html: string): string {
     transformTags: {
       a: (tagName, attribs) => {
         const href = attribs.href ?? '';
-        // Anything that isn't a web, mail, phone or on-site link becomes plain text.
-        if (!SAFE_HREF.test(href)) return { tagName: 'span', attribs: {} };
+        // Anything that isn't a web, mail, phone or on-site link loses its address and so
+        // becomes inert text. The tag name must stay `a`: renaming it here makes
+        // sanitize-html emit a mismatched closing tag for the next link.
+        if (!SAFE_HREF.test(href)) return { tagName, attribs: {} };
         const isExternal = /^https?:\/\//i.test(href);
         const linkAttributes: Record<string, string> = isExternal
           ? { href, target: '_blank', rel: 'noopener noreferrer' }

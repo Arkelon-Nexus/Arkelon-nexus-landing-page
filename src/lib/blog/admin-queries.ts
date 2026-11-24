@@ -39,6 +39,8 @@ export async function getPostForEditing(id: string): Promise<EditablePost | null
     excerpt: row.excerpt,
     contentHtml: row.contentHtml,
     coverMediaId: row.coverMediaId,
+    category: row.category,
+    featured: row.featured,
     status: row.status,
     publishedAt: row.publishedAt?.toISOString() ?? null,
     updatedAt: row.updatedAt.toISOString(),

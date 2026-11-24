@@ -14,15 +14,25 @@ export interface SocialLink {
 }
 
 export const contactDetails = {
-  email: 'arkelon.nexus@gmail.com',
+  /** General enquiries; the contact form sends here. */
+  email: 'info@arkelonnexus.com',
+  /** Product inquiries (Talk To Sales form). */
+  salesEmail: 'sales@arkelonnexus.com',
+  /** Every published address, in design order. */
+  emails: [
+    'info@arkelonnexus.com',
+    'sales@arkelonnexus.com',
+    'projects@arkelonnexus.com',
+    'arkelon.nexusltd@gmail.com',
+  ],
   phones: [
     { display: '+234 811 555 5132', e164: '+2348115555132' },
     { display: '+234 814 248 3478', e164: '+2348142483478' },
   ] satisfies readonly PhoneNumber[],
   address: {
-    lines: ['No. 6 Olorunisola Street,', 'Alade Bus Stop, Allen,', 'Ikeja, Lagos State, Nigeria.'],
+    lines: ['No. 3 Olorunisola Street,', 'Alade Bus Stop, Allen,', 'Ikeja, Lagos State, Nigeria.'],
     /** Query passed to the embedded map. */
-    mapQuery: '6 Olorunisola Street, Allen, Ikeja, Lagos, Nigeria',
+    mapQuery: '3 Olorunisola Street, Allen, Ikeja, Lagos, Nigeria',
   },
   workingHours: 'Mon - Fri: 8AM - 5PM',
 } as const;

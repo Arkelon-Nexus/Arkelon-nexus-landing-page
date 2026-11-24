@@ -11,7 +11,6 @@ interface ContactItem {
 }
 
 const detailLinkClassName = 'hover:text-primary hover:underline';
-const [emailLocalPart, emailDomain] = contactDetails.email.split('@');
 
 const contactItems: readonly ContactItem[] = [
   {
@@ -39,13 +38,16 @@ const contactItems: readonly ContactItem[] = [
   {
     title: 'Email Us',
     icon: Mail,
-    content: (
-      <a href={`mailto:${contactDetails.email}`} className={detailLinkClassName}>
-        {/* Allow a line break only after the @ in narrow columns. */}
-        {emailLocalPart}@<wbr />
-        {emailDomain}
-      </a>
-    ),
+    content: contactDetails.emails.map((email) => {
+      const [localPart, domain] = email.split('@');
+      return (
+        <a key={email} href={`mailto:${email}`} className={`block ${detailLinkClassName}`}>
+          {/* Allow a line break only after the @ in narrow columns. */}
+          {localPart}@<wbr />
+          {domain}
+        </a>
+      );
+    }),
   },
   { title: 'Working Hours', icon: Clock, content: contactDetails.workingHours },
 ];
@@ -54,7 +56,7 @@ export function ContactInfo() {
   return (
     <div>
       <h3 className="text-headline-large lg:text-display-medium">Contact Info</h3>
-      <dl className="mt-8 grid gap-8 sm:grid-cols-2">
+      <dl className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-contact-info">
         {contactItems.map(({ title, icon: Icon, content }) => (
           <div key={title} className="group">
             <dt className="flex items-center gap-3 text-headline-small text-heading">
@@ -63,7 +65,7 @@ export function ContactInfo() {
               </span>
               {title}
             </dt>
-            <dd className="mt-3 space-y-2 pl-14 text-body-large text-muted">{content}</dd>
+            <dd className="mt-3 space-y-2 pl-14 text-body-large text-muted lg:pl-12">{content}</dd>
           </div>
         ))}
       </dl>

@@ -38,7 +38,16 @@ export interface ProductCategory {
   title: string;
   /** Heading on the category page (may differ, e.g. "Precision Agriculture"). */
   heading: string;
-  /** Product promoted in the large banner at the top of the category page. */
-  featuredProductSlug?: string;
   productSlugs: readonly string[];
+}
+
+export interface ProductSpecRow {
+  label: string;
+  /** One or more lines of value text. */
+  values: readonly string[];
+}
+
+export interface ProductSpecSection {
+  title: string;
+  rows: readonly ProductSpecRow[];
 }

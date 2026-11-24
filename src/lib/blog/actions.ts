@@ -4,6 +4,7 @@ import { and, eq, ne } from 'drizzle-orm';
 import { revalidatePath, updateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 
+import { DEFAULT_TOPIC, isTopic } from '@/content/blog-topics';
 import { getDb } from '@/db/client';
 import { posts } from '@/db/schema';
 import { requireAdmin } from '@/lib/auth/session';
@@ -64,6 +65,9 @@ export async function savePostAction(_previous: FormState, formData: FormData): 
   const coverValue = String(formData.get('coverMediaId') ?? '');
   const coverMediaId = UUID.test(coverValue) ? coverValue : null;
   const excerptInput = String(formData.get('excerpt') ?? '').trim();
+  const categoryInput = String(formData.get('category') ?? '');
+  const category = isTopic(categoryInput) ? categoryInput : DEFAULT_TOPIC;
+  const featured = formData.get('featured') === 'on';
   const slugInput = slugify(String(formData.get('slug') ?? '') || title);
 
   const fieldErrors: Record<string, string> = {};
@@ -104,6 +108,8 @@ export async function savePostAction(_previous: FormState, formData: FormData): 
     excerpt: excerptInput || truncateText(plainText),
     contentHtml,
     coverMediaId,
+    category,
+    featured,
     status,
     publishedAt:
       status === 'published'
@@ -111,6 +117,10 @@ export async function savePostAction(_previous: FormState, formData: FormData): 
         : (existing?.publishedAt ?? null),
     updatedAt: new Date(),
   } as const;
+
+  if (featured) {
+    await db.update(posts).set({ featured: false }).where(eq(posts.featured, true));
+  }
 
   let savedId = postId;
   if (postId) {
