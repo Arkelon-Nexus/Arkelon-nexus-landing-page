@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
 
+import { AuthCard, authLinkClassName, AuthNotice } from '@/components/admin/auth-card';
 import { LoginForm } from '@/components/admin/login-form';
-import { SiteLogo } from '@/components/layout/site-logo';
 import { isDatabaseConfigured } from '@/db/client';
 import { getCurrentAdmin } from '@/lib/auth/session';
+import { countAdmins } from '@/lib/auth/tokens';
 
 export const metadata: Metadata = { title: 'Sign in' };
 
@@ -14,26 +16,40 @@ export default async function AdminLoginPage() {
   await connection();
   const databaseReady = isDatabaseConfigured();
   if (databaseReady && (await getCurrentAdmin())) redirect('/admin');
+  const needsSetup = databaseReady && (await countAdmins()) === 0;
 
   return (
-    <main className="flex flex-1 items-center justify-center px-gutter py-section">
-      <div className="w-full max-w-md rounded-card bg-surface p-8 shadow-raised sm:p-10">
-        <SiteLogo eager className="mx-auto h-20 w-20" />
-        <h1 className="mt-6 text-center text-headline-small text-heading">Blog admin</h1>
-        <p className="mt-2 text-center text-body-medium text-muted">
-          Sign in to write and publish articles.
-        </p>
-        <div className="mt-8">
-          {databaseReady ? (
-            <LoginForm />
-          ) : (
-            <p role="alert" className="rounded-control bg-secondary p-4 text-body-medium text-body">
-              The database is not connected yet. Set <code>DATABASE_URL</code> as described in the
-              README, then reload this page.
+    <AuthCard
+      title="Blog admin"
+      description="Sign in to write and publish articles."
+      footer={
+        databaseReady ? (
+          <>
+            <p>
+              <Link href="/admin/forgot-password" className={authLinkClassName}>
+                Forgot your password?
+              </Link>
             </p>
-          )}
-        </div>
-      </div>
-    </main>
+            {needsSetup ? (
+              <p>
+                No admin account yet?{' '}
+                <Link href="/admin/setup" className={authLinkClassName}>
+                  Set up the owner account
+                </Link>
+              </p>
+            ) : null}
+          </>
+        ) : undefined
+      }
+    >
+      {databaseReady ? (
+        <LoginForm />
+      ) : (
+        <AuthNotice>
+          The database is not connected yet. Set <code>DATABASE_URL</code> as described in the
+          README, then reload this page.
+        </AuthNotice>
+      )}
+    </AuthCard>
   );
 }

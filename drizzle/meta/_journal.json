@@ -15,6 +15,13 @@
       "when": 1795555612106,
       "tag": "0001_blog_topics_featured",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795988397412,
+      "tag": "0002_admin_tokens",
+      "breakpoints": true
     }
   ]
 }

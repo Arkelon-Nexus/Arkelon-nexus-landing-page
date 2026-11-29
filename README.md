@@ -55,7 +55,7 @@ If it is missing, the app falls back to `VERCEL_PROJECT_PRODUCTION_URL` (on Verc
 | `npm run assets:check` | List every image slot and whether its file exists    |
 | `npm run db:migrate`   | Apply database migrations (`drizzle/`)               |
 | `npm run db:generate`  | Create a migration after editing `src/db/schema.ts`  |
-| `npm run admin:create` | Create a blog admin or reset their password          |
+| `npm run admin:create` | Create an admin or reset a password from the CLI     |
 
 ## Folder structure
 
@@ -155,23 +155,32 @@ The blog is managed at **`/admin`**: admins sign in, write articles in a word-pr
 1. Create a free Neon project and copy the **pooled** connection string (Project → Connect).
 2. Put it in `.env.local` as `DATABASE_URL=…` and add the same variable to the hosting provider.
 3. Create the tables: `npm run db:migrate`
-4. Create the first admin: `npm run admin:create -- editor@example.com "Full Name"`. A strong password is generated and printed once. Set `ADMIN_PASSWORD=…` to choose one instead (min. 12 characters). Run the same command again to reset a forgotten password.
-5. Sign in at `/admin/login`.
+4. Set up email ([Resend](https://resend.com)), used for setup, invitation and password-reset links:
+   - `RESEND_API_KEY=re_…` (Resend → API Keys).
+   - In Resend → Domains, add `arkelonnexus.com` and create the DNS records it lists. Until the domain is verified, Resend only delivers to the email address the Resend account was created with.
+   - Optional: `EMAIL_FROM` overrides the sender (default `Arkelon Nexus <noreply@arkelonnexus.com>`).
+5. Set `ADMIN_OWNER_EMAIL=you@example.com`: the person who becomes the first admin.
+6. Open `/admin/setup` (the login page links to it while no admin exists) and press **Send setup link**. The link goes only to `ADMIN_OWNER_EMAIL`, works once and expires in 1 hour. Open it, choose your name and password, and you are signed in. Setup closes for good once an admin exists.
+7. Invite everyone else from the dashboard: **Admins → Invite an admin**. They get an emailed link (single-use, 7 days) to create their account with their own password. The page also shows the link to copy, in case the email does not arrive. Pending invitations can be cancelled, and other admins removed, from the same page.
+
+Forgotten passwords: **Forgot your password?** on the login page emails a reset link (1 hour, single-use). Resetting signs the admin out on every other device.
+
+Passwords are never generated. From a developer machine, `npm run admin:create -- editor@example.com "Full Name"` can still create an admin or reset a password directly (it prompts for the password, or reads `ADMIN_PASSWORD`).
 
 For local development without Neon, use the embedded database: `DATABASE_URL=pglite:./.data/pglite`, then run the same two commands. Data is stored in `.data/` (git-ignored). It is meant for single-process `next dev` only.
 
 ### How it works
 
-| Concern        | Implementation                                                                                                                                                                                                                                                                               |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data access    | Drizzle ORM ([src/db/schema.ts](src/db/schema.ts)); Neon over HTTP in production ([src/db/connect.ts](src/db/connect.ts))                                                                                                                                                                    |
-| Admin sign-in  | Email + password, hashed with scrypt; database-backed sessions in an HTTP-only cookie (7 days). There is no public sign-up: admins are created with the CLI. Failed logins are throttled per email.                                                                                          |
-| Protection     | `src/proxy.ts` redirects signed-out visitors away from `/admin`; every admin page, server action and the upload endpoint verify the session themselves. `/admin` is `noindex` and disallowed in `robots.txt`.                                                                                |
-| Editor         | Tiptap ([src/components/admin](src/components/admin)): headings, lists, quotes, links, images, undo. It warns before leaving with unsaved changes.                                                                                                                                           |
-| Content safety | Article HTML is sanitised on save against a strict allow-list ([src/lib/blog/sanitize.ts](src/lib/blog/sanitize.ts)): no scripts or event handlers, images only from the media library, external links get `rel="noopener noreferrer"`.                                                      |
-| Images         | Uploads (JPG/PNG/WebP/AVIF, ≤ 8 MB) are rotated, resized to ≤ 1920 px and converted to WebP by sharp, then stored in the database and served from `/media/<id>` with immutable caching. Expect roughly 150–400 KB per photo, so Neon's free 0.5 GB comfortably holds over a thousand images. |
-| Caching        | Public reads are cached (`unstable_cache`, tag `posts`). Publishing, unpublishing or deleting calls `updateTag('posts')` + `revalidatePath`, so changes are live on the next request.                                                                                                        |
-| SEO            | Per-article title, description, canonical URL, Open Graph image, `BlogPosting` JSON-LD, and sitemap entries.                                                                                                                                                                                 |
+| Concern        | Implementation                                                                                                                                                                                                                                                                                                                                                 |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Data access    | Drizzle ORM ([src/db/schema.ts](src/db/schema.ts)); Neon over HTTP in production ([src/db/connect.ts](src/db/connect.ts))                                                                                                                                                                                                                                      |
+| Admin sign-in  | Email + password, hashed with scrypt; database-backed sessions in an HTTP-only cookie (7 days). No public sign-up: the first admin comes from the emailed owner setup link, the rest by invitation. Setup, invite and reset links are random single-use tokens (only their SHA-256 hash is stored) that expire. Login, setup and reset requests are throttled. |
+| Protection     | `src/proxy.ts` redirects signed-out visitors away from `/admin`; every admin page, server action and the upload endpoint verify the session themselves. `/admin` is `noindex` and disallowed in `robots.txt`.                                                                                                                                                  |
+| Editor         | Tiptap ([src/components/admin](src/components/admin)): headings, lists, quotes, links, images, undo. It warns before leaving with unsaved changes.                                                                                                                                                                                                             |
+| Content safety | Article HTML is sanitised on save against a strict allow-list ([src/lib/blog/sanitize.ts](src/lib/blog/sanitize.ts)): no scripts or event handlers, images only from the media library, external links get `rel="noopener noreferrer"`.                                                                                                                        |
+| Images         | Uploads (JPG/PNG/WebP/AVIF, ≤ 8 MB) are rotated, resized to ≤ 1920 px and converted to WebP by sharp, then stored in the database and served from `/media/<id>` with immutable caching. Expect roughly 150–400 KB per photo, so Neon's free 0.5 GB comfortably holds over a thousand images.                                                                   |
+| Caching        | Public reads are cached (`unstable_cache`, tag `posts`). Publishing, unpublishing or deleting calls `updateTag('posts')` + `revalidatePath`, so changes are live on the next request.                                                                                                                                                                          |
+| SEO            | Per-article title, description, canonical URL, Open Graph image, `BlogPosting` JSON-LD, and sitemap entries.                                                                                                                                                                                                                                                   |
 
 To change the schema: edit `src/db/schema.ts`, run `npm run db:generate`, review the SQL in `drizzle/`, then `npm run db:migrate`.
 

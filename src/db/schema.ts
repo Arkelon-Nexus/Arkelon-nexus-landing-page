@@ -48,6 +48,26 @@ export const adminSessions = pgTable(
   (table) => [index('admin_sessions_user_idx').on(table.userId)],
 );
 
+export const adminTokenKind = pgEnum('admin_token_kind', ['setup', 'invite', 'reset']);
+
+/**
+ * Single-use emailed links: first-admin setup, invitations and password resets.
+ * Only a SHA-256 hash of each token is stored; the raw token lives in the link.
+ */
+export const adminTokens = pgTable(
+  'admin_tokens',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    kind: adminTokenKind('kind').notNull(),
+    email: text('email').notNull(),
+    invitedBy: uuid('invited_by').references(() => adminUsers.id, { onDelete: 'set null' }),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    usedAt: timestamp('used_at', { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (table) => [index('admin_tokens_kind_email_idx').on(table.kind, table.email)],
+);
+
 /** Uploaded images, already resized and converted to WebP. */
 export const media = pgTable('media', {
   id: uuid('id').primaryKey().defaultRandom(),

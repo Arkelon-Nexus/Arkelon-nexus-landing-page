@@ -14,5 +14,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin', '/admin/((?!login).*)'],
+  // Signed-out pages: sign in, first-admin setup, invitation links and password reset.
+  matcher: ['/admin', '/admin/((?!login|setup|accept|forgot-password|reset-password).*)'],
 };
