@@ -27,8 +27,6 @@ yarn-error.log*
 /.data/
 
 # env files (keep the example committed)
-.env*
-.env.local
 .env.example
 
 # typescript
@@ -36,7 +34,7 @@ yarn-error.log*
 next-env.d.ts
 
 # editors
-.vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
 .idea
+config.bat

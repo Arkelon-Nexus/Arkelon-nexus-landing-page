@@ -1,4 +1,4 @@
-import { ExternalLink, FileText, LogOut, Plus } from 'lucide-react';
+import { ExternalLink, FileText, LogOut, Plus, Users } from 'lucide-react';
 import { type ReactNode } from 'react';
 
 import { SiteLogo } from '@/components/layout/site-logo';
@@ -30,6 +30,10 @@ export default async function DashboardLayout({ children }: { children: ReactNod
             <AppLink href="/admin/posts/new" className={navLinkClassName}>
               <Plus aria-hidden="true" className="size-4" />
               New post
+            </AppLink>
+            <AppLink href="/admin/admins" className={navLinkClassName}>
+              <Users aria-hidden="true" className="size-4" />
+              Admins
             </AppLink>
             <a href="/blog" target="_blank" rel="noopener" className={navLinkClassName}>
               <ExternalLink aria-hidden="true" className="size-4" />

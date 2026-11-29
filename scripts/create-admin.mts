@@ -1,18 +1,16 @@
 /**
- * Creates a blog admin, or resets the password of an existing one.
+ * Creates a blog admin, or resets the password of an existing one (e.g. a
+ * forgotten password) from a developer machine. Admins normally join through the
+ * emailed setup link or a dashboard invitation; see the README.
  *
  *   npm run admin:create -- <email> "<full name>"
  *
- * Password source, in order:
+ * The password is never generated. It comes from, in order:
  *   1. ADMIN_PASSWORD environment variable (for automation).
  *   2. Interactive prompt (hidden input, typed twice) when run in a terminal.
- *      Press Enter at the first prompt to generate one instead.
- *   3. A generated password (letters and digits only, so double-click copies it
- *      whole), printed once.
  *
  * Reads DATABASE_URL from .env.local.
  */
-import { randomInt } from 'node:crypto';
 import { createInterface } from 'node:readline';
 
 import { connectDatabase } from '../src/db/connect.ts';
@@ -39,13 +37,6 @@ if (!databaseUrl) {
   process.exit(1);
 }
 
-const ALPHANUMERIC = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
-
-/** 20 unambiguous letters/digits (~114 bits): no symbols to break double-click selection. */
-function generatePassword(length = 20): string {
-  return Array.from({ length }, () => ALPHANUMERIC[randomInt(ALPHANUMERIC.length)]).join('');
-}
-
 /** Reads a line from the terminal without echoing what is typed. */
 function askHidden(question: string): Promise<string> {
   return new Promise((resolve) => {
@@ -67,34 +58,34 @@ function askHidden(question: string): Promise<string> {
   });
 }
 
-async function choosePassword(): Promise<{ password: string; generated: boolean }> {
+async function choosePassword(): Promise<string> {
   const fromEnv = process.env.ADMIN_PASSWORD;
   if (fromEnv !== undefined) {
     if (fromEnv.length < PASSWORD_MIN_LENGTH) {
       console.error(`ADMIN_PASSWORD must be at least ${PASSWORD_MIN_LENGTH} characters.`);
       process.exit(1);
     }
-    return { password: fromEnv, generated: false };
+    return fromEnv;
   }
 
-  if (!process.stdin.isTTY) return { password: generatePassword(), generated: true };
+  if (!process.stdin.isTTY) {
+    console.error('No terminal to prompt for a password. Set ADMIN_PASSWORD instead.');
+    process.exit(1);
+  }
 
   for (;;) {
-    const first = await askHidden(
-      `Choose a password (min. ${PASSWORD_MIN_LENGTH} characters, or press Enter to generate one): `,
-    );
-    if (first === '') return { password: generatePassword(), generated: true };
+    const first = await askHidden(`Choose a password (min. ${PASSWORD_MIN_LENGTH} characters): `);
     if (first.length < PASSWORD_MIN_LENGTH) {
       console.error(`Too short: use at least ${PASSWORD_MIN_LENGTH} characters.`);
       continue;
     }
     const second = await askHidden('Type it again to confirm: ');
-    if (first === second) return { password: first, generated: false };
+    if (first === second) return first;
     console.error('The passwords did not match. Try again.');
   }
 }
 
-const { password, generated } = await choosePassword();
+const password = await choosePassword();
 
 const db = await connectDatabase(databaseUrl);
 const passwordHash = await hashPassword(password);
@@ -115,9 +106,5 @@ const admin = await db
   });
 
 console.log(`\nAdmin ready: ${email} (${admin?.id})`);
-if (generated) {
-  console.log(`Password:    ${password}`);
-  console.log('Store it in a password manager now; it is not shown again.');
-}
 console.log('Any previous password for this admin no longer works.\n');
 process.exit(0);
