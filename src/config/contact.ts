@@ -38,9 +38,17 @@ export const contactDetails = {
 } as const;
 
 export const socialLinks: readonly SocialLink[] = [
-  { platform: 'facebook', label: 'Facebook' },
-  { platform: 'instagram', label: 'Instagram' },
+  {
+    platform: 'facebook',
+    label: 'Facebook',
+    href: 'https://www.facebook.com/profile.php?id=61551208957514',
+  },
+  { platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/arkelon_nexus/' },
   { platform: 'whatsapp', label: 'WhatsApp' },
-  { platform: 'linkedin', label: 'LinkedIn' },
-  { platform: 'x', label: 'X' },
+  {
+    platform: 'linkedin',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/arkelon-nexus-limited/',
+  },
+  { platform: 'x', label: 'X', href: 'https://x.com/arkelon_nexus' },
 ];

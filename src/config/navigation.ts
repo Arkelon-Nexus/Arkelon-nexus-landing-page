@@ -37,6 +37,7 @@ export const mainNavigation: readonly NavLink[] = [
   { label: 'Our Services', href: routes.services },
   { label: 'Products/Equipment', href: routes.products },
   { label: 'Projects', href: routes.projects },
+  { label: 'Blog', href: routes.blog },
   { label: 'Contact Us', href: routes.contact },
 ];
 

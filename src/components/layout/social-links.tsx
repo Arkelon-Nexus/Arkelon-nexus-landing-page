@@ -6,6 +6,8 @@ import { type SocialLink, socialLinks } from '@/config/contact';
 import { socialIcon } from '@/content/media';
 import { resolveAssetSrc } from '@/lib/assets';
 
+import { SocialIcon } from './social-icon';
+
 type SocialLinksTone = 'default' | 'inverse';
 
 interface SocialLinksProps {
@@ -15,7 +17,7 @@ interface SocialLinksProps {
 
 const textToneClasses: Record<SocialLinksTone, string> = {
   default: 'text-heading hover:text-primary',
-  inverse: 'text-heading-inverse hover:underline',
+  inverse: 'text-heading-inverse hover:opacity-80',
 };
 
 type PublishedSocialLink = SocialLink & { href: string };
@@ -30,8 +32,8 @@ export function hasPublishedSocialLinks(): boolean {
 }
 
 /**
- * Social profile links. Uses the exported brand icon from /public/icons/social when
- * present, otherwise the platform name.
+ * Social profile links. Uses an exported brand icon from /public/icons/social when
+ * present, otherwise the built-in brand glyph.
  */
 export function SocialLinks({ tone = 'default', className }: SocialLinksProps) {
   const published = socialLinks.filter(isPublished);
@@ -46,15 +48,16 @@ export function SocialLinks({ tone = 'default', className }: SocialLinksProps) {
             <AppLink
               href={link.href}
               className={clsx(
-                'flex min-h-11 min-w-11 items-center justify-center text-body-medium',
+                'flex min-h-11 min-w-11 items-center justify-center rounded-control transition-opacity duration-fast',
                 textToneClasses[tone],
               )}
             >
               {iconSrc ? (
-                <Image src={iconSrc} alt={link.label} width={28} height={28} />
+                <Image src={iconSrc} alt="" width={28} height={28} />
               ) : (
-                link.label
+                <SocialIcon platform={link.platform} className="size-6" />
               )}
+              <span className="sr-only">{link.label}</span>
             </AppLink>
           </li>
         );
