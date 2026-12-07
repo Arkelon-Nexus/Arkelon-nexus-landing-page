@@ -1,7 +1,7 @@
 import type { Project } from '@/types/content';
 
-/** "Top Selected Projects" table, in design order. */
-export const projects: readonly Project[] = [
+/** "Selected Project Experience" table (recent work), in design order. */
+export const selectedProjects: readonly Project[] = [
   {
     title: 'Boundary and Topographic Survey of Property and Routes at Ogudu GRA',
     client: 'Private Property / Development Project',
@@ -65,6 +65,10 @@ export const projects: readonly Project[] = [
     period: 'Nov. – Dec. 2024',
     role: 'Bathymetric and monitoring survey support with CAD and GIS-based outputs.',
   },
+];
+
+/** "Technical Experience" table (earlier work by the team), in design order. */
+export const technicalExperience: readonly Project[] = [
   {
     title: 'Bathymetric and Hydrodynamics Survey of Five Cowrie Creek Lagoon',
     client: 'Hydrodynamics Evaluation Project',

@@ -71,7 +71,7 @@ export const team: readonly TeamMember[] = [
   {
     slug: 'noah-obafemi',
     role: 'Principal Surveyor/ Managing Director',
-    name: 'Surv. Noah Obafemi, Msc., MBA, MNIS',
+    name: 'Surv. Noah Obafemi, MSc., MBA, MNIS',
   },
   {
     slug: 'semiu-opeyemi',
@@ -81,17 +81,17 @@ export const team: readonly TeamMember[] = [
   {
     slug: 'oluwatofunmi-obafemi',
     role: 'Administrative Officer/ Support Assistant',
-    name: 'Oluwatofunmi Obafemi, Bsc., MIT',
+    name: 'Oluwatofunmi Obafemi, BSc., MIT',
   },
   {
     slug: 'victor-olayinka',
     role: 'Software Engineer/ Technology Consultant',
-    name: 'Victor Olayinka, Bsc., AWS Cert., Arch.',
+    name: 'Victor Olayinka, BSc., AWS Cert., Arch.',
   },
   {
     slug: 'deborah-omotuyi',
-    role: 'Corporate PR Lead',
-    name: 'Deborah Omotuyi, Bsc., Graphic Cert.',
+    role: 'Corporate Public Relations Lead',
+    name: 'Deborah Omotuyi, BSc., Graphics Cert.',
   },
   {
     slug: 'emmanuel-lewu',

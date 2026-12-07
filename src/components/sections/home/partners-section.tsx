@@ -39,16 +39,41 @@ function MarqueeLap({ duplicate = false }: { duplicate?: boolean }) {
   );
 }
 
+// Below this many logos a scrolling marquee looks repetitive; show a static row.
+const MIN_LOGOS_FOR_MARQUEE = 3;
+
 /**
  * Partner logos as an endless slideshow: a CSS marquee (no JavaScript) that pauses
- * on hover and keyboard focus. With reduced motion, a static row is shown instead.
+ * on hover and keyboard focus. With reduced motion, or with only a few partners, a
+ * static row is shown instead.
  */
 export function PartnersSection() {
+  if (partners.length < MIN_LOGOS_FOR_MARQUEE) {
+    return (
+      <Section spacing="lg" aria-labelledby="partners-title">
+        <Container>
+          <Reveal from="left">
+            <SectionHeading id="partners-title" title="Our Partner" />
+          </Reveal>
+          <Reveal from="bottom" className="mt-12 lg:mt-16">
+            <ul className="flex flex-wrap items-center gap-10">
+              {partners.map((partner) => (
+                <li key={partner.slug}>
+                  <LinkedMediaItem item={partner} sizes="200px" className={logoSize} />
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </Container>
+      </Section>
+    );
+  }
+
   return (
     <Section spacing="lg" aria-labelledby="partners-title">
       <Container>
         <Reveal from="left">
-          <SectionHeading id="partners-title" title="Our Partners" />
+          <SectionHeading id="partners-title" title="Our Partner" />
         </Reveal>
       </Container>
 

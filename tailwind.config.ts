@@ -223,7 +223,8 @@ const config = {
 
       // Image slot proportions, measured from the design.
       aspectRatio: {
-        'hero-slide': '1440 / 765', // home hero slides (text is part of the artwork)
+        'hero-slide': '1440 / 765',
+        'footer-logo': '516 / 270', // horizontal footer logo // home hero slides (text is part of the artwork)
         tile: '9 / 10', // home service tiles
         'tile-compact': '16 / 9', // service tiles in the single-column phone layout
         'logo-card': '16 / 11', // home "Who Are We?" logo card
@@ -297,7 +298,7 @@ const config = {
         base: '250ms',
         slow: '400ms',
         slide: '1500ms', // hero slideshow cross-fade
-        'ken-burns': '9500ms', // slow zoom across the whole time a slide is shown
+        'ken-burns': '6500ms', // slow zoom across the whole time a slide is shown
       },
 
       transitionTimingFunction: {
@@ -326,7 +327,7 @@ const config = {
         'hero-zoom': 'hero-zoom 2.4s cubic-bezier(0.2, 0, 0, 1) both',
         marquee: 'marquee 40s linear infinite',
         // Doubles as the slideshow timer: the slide advances when this animation ends.
-        'slide-progress': 'slide-progress 8s linear forwards',
+        'slide-progress': 'slide-progress 5s linear forwards',
       },
     },
   },

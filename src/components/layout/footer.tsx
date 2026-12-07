@@ -1,12 +1,14 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 
+import { LinkedMediaItem } from '@/components/sections/shared/linked-media-item';
 import { AppLink } from '@/components/ui/app-link';
 import { Container } from '@/components/ui/container';
+import { MediaFrame } from '@/components/ui/media-frame';
 import { contactDetails } from '@/config/contact';
 import { footerNavigation, routes } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
+import { brandMedia, memberships } from '@/content/media';
 
-import { SiteLogo } from './site-logo';
 import { SocialLinks } from './social-links';
 
 const linkClassName = 'text-body-medium text-body-inverse hover:underline';
@@ -21,9 +23,16 @@ export function Footer() {
         <div className="grid gap-10 lg:grid-cols-footer lg:items-center lg:gap-16">
           <AppLink
             href={routes.home}
-            className="w-fit rounded-card bg-surface p-3 shadow-card transition-transform duration-base hover:-translate-y-1"
+            aria-label={`${siteConfig.name} home`}
+            className="w-fit rounded-control transition-transform duration-base hover:-translate-y-1"
           >
-            <SiteLogo className="h-24 w-24 lg:h-28 lg:w-28" />
+            <MediaFrame
+              image={brandMedia.footerLogo}
+              decorative
+              fit="contain"
+              sizes="260px"
+              className="aspect-footer-logo w-56 lg:w-64"
+            />
           </AppLink>
 
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-footer-links lg:gap-12">
@@ -80,8 +89,19 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-10 border-t border-border-inverse/40 pt-6 text-center text-body-large">
-          © {currentYear}. {siteConfig.name} All rights reserved
+        <ul
+          aria-label="Professional memberships"
+          className="mt-10 flex flex-wrap items-center gap-4"
+        >
+          {memberships.map((body) => (
+            <li key={body.slug} className="rounded-control bg-surface p-1.5 shadow-card">
+              <LinkedMediaItem item={body} sizes="64px" className="size-12 lg:size-14" />
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-8 border-t border-border-inverse/40 pt-6 text-center text-body-large">
+          © {currentYear} {siteConfig.name} All rights reserved
         </p>
       </Container>
     </footer>

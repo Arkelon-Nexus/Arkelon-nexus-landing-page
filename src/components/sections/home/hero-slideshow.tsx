@@ -32,7 +32,7 @@ const controlClassName =
  *
  * Timing lives in CSS: the active dot's progress bar runs `animate-slide-progress`
  * and the slide advances when that animation ends, so pausing is just pausing the
- * bar. Each slide holds for 8s (time to read its headline and strapline); a manual
+ * bar. Each slide holds for 5s; a manual
  * change restarts the full interval. Autoplay holds while the slideshow is hovered,
  * focused, scrolled out of view or in a background tab, can be paused with the
  * button (WCAG 2.2.2), and is off by default for visitors who prefer reduced motion.

@@ -16,6 +16,7 @@ import {
   heroMedia,
   homeHeroSlides,
   insights,
+  memberships,
   partners,
   productCategoryImage,
   productHeroImage,
@@ -51,6 +52,7 @@ Object.values(sectionMedia).forEach((asset) => addSlot('Sections', asset));
 services.forEach((service) => addSlot('Services', serviceImage(service)));
 insights.forEach((item) => addSlot('Insights', item.image));
 partners.forEach((item) => addSlot('Partners', item.image));
+memberships.forEach((item) => addSlot('Memberships', item.image));
 team.forEach((member) => addSlot('Team', teamMemberImage(member)));
 for (const category of productCategories) {
   addSlot('Product categories', productCategoryImage(category));
