@@ -46,6 +46,8 @@ export default async function BlogPage(props: PageProps<'/blog'>) {
       <PageHero
         title="Blogs & News"
         image={heroMedia.blog}
+        // The artwork already has its navy overlay; a second scrim would darken it.
+        scrim={false}
         size="short"
         breadcrumbs={[{ label: 'Home', href: routes.home }, { label: 'Blogs & News' }]}
       />

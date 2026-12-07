@@ -32,7 +32,7 @@ export const heroMedia = {
   },
   blog: {
     src: '/images/hero/blog',
-    alt: 'Surveyor sighting through a total station on a construction site',
+    alt: 'Two colleagues reading geospatial articles on a laptop and in a printed review',
   },
 } satisfies Record<string, ImageAsset>;
 
