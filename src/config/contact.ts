@@ -31,6 +31,8 @@ export const contactDetails = {
   ] satisfies readonly PhoneNumber[],
   address: {
     lines: ['No. 3 Olorunisola Street,', 'Alade Bus Stop, Allen,', 'Ikeja, Lagos State, Nigeria.'],
+    /** Compact wording for the narrow Contact Info card (3 short lines, as designed). */
+    cardLines: ['No. 3 Olorunisola Street,', 'Alade B/Stop, Allen,', 'Ikeja, Lagos State.'],
     /** Query passed to the embedded map. */
     mapQuery: '3 Olorunisola Street, Allen, Ikeja, Lagos, Nigeria',
   },

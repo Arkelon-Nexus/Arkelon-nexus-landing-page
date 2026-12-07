@@ -70,29 +70,14 @@ const productList: readonly Product[] = [
     tagline: 'An Entry-Level Network RTK Rover With Professional Performance',
   },
   {
-    slug: 'n1-gnss-receiver',
-    name: 'N1 GNSS Receiver',
-    tagline: 'Reliable & Expert Reference Station',
-  },
-  {
     slug: 'sv100-gnss-receiver',
     name: 'SV100 GNSS Receiver',
     tagline: 'For Your Reference Stations/Portable Base',
   },
   {
-    slug: 'sv100-dual-gnss-receiver',
-    name: 'SV100 Dual GNSS Receiver',
-    tagline: 'Designed For Vehicle Navigation & Machine Guidance',
-  },
-  {
-    slug: 'fog100-gnss-ins-receiver',
-    name: 'FOG100 GNSS+INS Receiver',
-    tagline: 'GNSS Inertial Navigation, No Fear of Signal Outages',
-  },
-  {
-    slug: 'sv100-ins-d-gnss-receiver',
-    name: 'SV100 INS-D GNSS Receiver',
-    tagline: 'Dual GNSS+INS, Stay Precise When Signals Loss',
+    slug: 'sa500-choke-ring-gnss-antenna',
+    name: 'SA500 Choke Ring GNSS Antenna',
+    tagline: 'Designed for monitoring & CORS Network',
   },
 
   // Monitoring & Infrastructure
@@ -278,11 +263,7 @@ export const productCategories: readonly ProductCategory[] = [
       'p2-plus-gnss-receiver',
       'sfaira-one-gnss-receiver',
       'sfaira-one-plus-gnss-receiver',
-      'sv100-gnss-receiver',
-      'sv100-dual-gnss-receiver',
-      'fog100-gnss-ins-receiver',
-      'sv100-ins-d-gnss-receiver',
-      'n1-gnss-receiver',
+      'sa500-choke-ring-gnss-antenna',
     ],
   },
   {
@@ -293,6 +274,7 @@ export const productCategories: readonly ProductCategory[] = [
       'singularcaster-ntrip-caster-platform',
       'mr5000-monitoring-radar',
       'sv100-gnss-receiver',
+      'sa500-choke-ring-gnss-antenna',
     ],
   },
   {

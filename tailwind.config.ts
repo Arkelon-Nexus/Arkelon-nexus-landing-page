@@ -58,6 +58,11 @@ const config = {
     },
     extend: {
       colors: {
+        // Translucent buttons over photography (slideshow arrows, pause, dots).
+        'media-control': {
+          DEFAULT: 'rgb(0 0 0 / 0.38)',
+          hover: 'rgb(0 0 0 / 0.6)',
+        },
         primary: {
           DEFAULT: palette.brand.blue,
           hover: palette.brand.royal,
@@ -206,7 +211,7 @@ const config = {
         footer: 'auto 1fr',
         'footer-links': 'auto auto 1fr',
         // Contact details: the left column (Call / Email) holds the long addresses.
-        'contact-info': 'minmax(0, 1.35fr) minmax(0, 1fr)',
+        'contact-info': 'minmax(0, 1.1fr) minmax(0, 1fr)',
         // Admin post editor: writing area | settings sidebar.
         editor: '1fr 20rem',
       },
@@ -218,6 +223,7 @@ const config = {
 
       // Image slot proportions, measured from the design.
       aspectRatio: {
+        'hero-slide': '1440 / 765', // home hero slides (text is part of the artwork)
         tile: '9 / 10', // home service tiles
         'tile-compact': '16 / 9', // service tiles in the single-column phone layout
         'logo-card': '16 / 11', // home "Who Are We?" logo card
@@ -290,6 +296,8 @@ const config = {
         fast: '150ms',
         base: '250ms',
         slow: '400ms',
+        slide: '1500ms', // hero slideshow cross-fade
+        'ken-burns': '9500ms', // slow zoom across the whole time a slide is shown
       },
 
       transitionTimingFunction: {
@@ -304,6 +312,10 @@ const config = {
           from: { transform: 'scale(1.1)' },
           to: { transform: 'scale(1)' },
         },
+        'slide-progress': {
+          from: { transform: 'scaleX(0)' },
+          to: { transform: 'scaleX(1)' },
+        },
         marquee: {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
@@ -313,6 +325,8 @@ const config = {
       animation: {
         'hero-zoom': 'hero-zoom 2.4s cubic-bezier(0.2, 0, 0, 1) both',
         marquee: 'marquee 40s linear infinite',
+        // Doubles as the slideshow timer: the slide advances when this animation ends.
+        'slide-progress': 'slide-progress 8s linear forwards',
       },
     },
   },

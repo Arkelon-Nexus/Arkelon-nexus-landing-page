@@ -132,14 +132,37 @@ function p2General(withTilt: boolean): ProductSpecSection {
   };
 }
 
-const p2Communication: ProductSpecSection = {
-  title: 'Communication',
-  rows: [
-    { label: '4G', values: ['Support'] },
-    { label: 'Bluetooth', values: ['BT4.2 BR/EDR'] },
-    { label: 'WiFi', values: ['802.11 b/g/n'] },
-  ],
-};
+const P2_4G: ProductSpecRow = { label: '4G', values: ['Support'] };
+const P2_BLUETOOTH: ProductSpecRow = { label: 'Bluetooth', values: ['BT4.2 BR/EDR'] };
+
+/** P2-series radios; the P2 sheet lists Bluetooth first, the P2 Plus lists 4G first. */
+function p2Communication(bluetoothFirst: boolean): ProductSpecSection {
+  return {
+    title: 'Communication',
+    rows: [
+      ...(bluetoothFirst ? [P2_BLUETOOTH, P2_4G] : [P2_4G, P2_BLUETOOTH]),
+      { label: 'WiFi', values: ['802.11 b/g/n'] },
+    ],
+  };
+}
+
+/** Sfaira ONE-series pole receivers; the ONE adds the 60° tilt row, the ONE Plus lists Bluetooth first. */
+function sfairaGeneral(variant: 'one' | 'one-plus'): ProductSpecSection {
+  const bluetooth: ProductSpecRow = { label: 'Bluetooth', values: ['BT4.0'] };
+  const common: ProductSpecRow[] = [
+    { label: 'Battery', values: ['4800 mAh, 16 hours working time'] },
+    { label: 'Size', values: ['Φ50 mm × 149 mm'] },
+    { label: 'Weight', values: ['409g'] },
+    { label: 'Waterproof & Dustproof', values: ['IP65'] },
+  ];
+  return {
+    title: 'General',
+    rows:
+      variant === 'one'
+        ? [{ label: 'Tilt range', values: ['60° tilt range'] }, ...common, bluetooth]
+        : [bluetooth, ...common],
+  };
+}
 
 const p2Functionality: ProductSpecSection = {
   title: 'Functionality',
@@ -1219,11 +1242,41 @@ export const productSpecs: Readonly<Record<string, readonly ProductSpecSection[]
   ],
 
   'orion-one-laser-gnss-receiver': [satellites1408(), orionGeneral, orionCommunication, orionLaser],
-  'sfaira-one-gnss-receiver': [satellites1408(), p2General(true), p2Communication, p2Functionality],
+  'sfaira-one-gnss-receiver': [satellites1408(), sfairaGeneral('one')],
 
-  'p2-gnss-receiver': [satellites1408(), p2General(false), p2Communication, p2Functionality],
+  'sfaira-one-plus-gnss-receiver': [satellites1408(), sfairaGeneral('one-plus')],
 
-  'p2-plus-gnss-receiver': [satellites1408(), p2General(true), p2Communication, p2Functionality],
+  'sa500-choke-ring-gnss-antenna': [
+    {
+      title: 'Satellites Tracking',
+      rows: [
+        { label: 'BDS', values: ['B1, B2, B3'] },
+        { label: 'GPS', values: ['L1, L2, L5'] },
+        { label: 'GLONASS', values: ['G1, G2'] },
+        { label: 'Galileo', values: ['E1, E5a, E5b, AltBoc'] },
+        { label: 'QZSS', values: ['L1, L2C, L5'] },
+      ],
+    },
+    {
+      title: 'LNA Performance',
+      rows: [
+        { label: 'Gain at Zenith', values: ['7dBi'] },
+        { label: 'Phase Center Accuracy', values: ['±1mm'] },
+        { label: 'LNA Gain', values: ['50dB±2dB'] },
+        { label: 'Noise Figure', values: ['≤2dB'] },
+        { label: 'Impedance', values: ['50 Ohm'] },
+      ],
+    },
+  ],
+
+  'p2-gnss-receiver': [satellites1408(), p2General(false), p2Communication(true), p2Functionality],
+
+  'p2-plus-gnss-receiver': [
+    satellites1408(),
+    p2General(true),
+    p2Communication(false),
+    p2Functionality,
+  ],
 
   'orion-one-gnss-receiver': [
     satellites1408(),

@@ -13,20 +13,55 @@ export const brandMedia = {
 
 /** Page hero backgrounds. Decorative (the page title carries the meaning). */
 export const heroMedia = {
-  home: {
-    src: '/images/hero/home',
-    alt: 'Surveyor in a hard hat sighting through a total station',
+  about: { src: '/images/hero/about', alt: 'Arkelon Nexus team meeting around a table' },
+  services: {
+    src: '/images/hero/services',
+    alt: 'Collage of surveying, GIS, precision agriculture and hydrographic survey work',
   },
-  about: { src: '/images/hero/about', alt: 'Surveyor operating a survey instrument' },
-  services: { src: '/images/hero/services', alt: 'Total station overlooking a city waterfront' },
-  products: { src: '/images/hero/products', alt: 'Surveyor taking a GNSS reading by a stream' },
-  projects: { src: '/images/hero/projects', alt: 'Arkelon Nexus field team aboard a survey boat' },
-  contact: { src: '/images/hero/contact', alt: 'Business handshake' },
+  products: {
+    src: '/images/hero/products',
+    alt: 'GNSS receivers, a total station, a field tablet and a laser scanner set up by a river',
+  },
+  projects: {
+    src: '/images/hero/projects',
+    alt: 'Survey team on a riverbank with a total station while a boat runs a bathymetric survey',
+  },
+  contact: {
+    src: '/images/hero/contact',
+    alt: 'Arkelon Nexus consultant advising a client in an office lined with survey equipment',
+  },
   blog: {
     src: '/images/hero/blog',
     alt: 'Surveyor sighting through a total station on a construction site',
   },
 } satisfies Record<string, ImageAsset>;
+
+/**
+ * Home hero slideshow. The headline and strapline are part of each artwork, so the
+ * alt text carries them word for word.
+ */
+export const homeHeroSlides = [
+  {
+    src: '/images/hero/slides/precision-without-limits',
+    alt: 'Precision Without Limits. Reliable surveying, mapping and spatial intelligence for confident decisions.',
+  },
+  {
+    src: '/images/hero/slides/built-on-surveying-heritage',
+    alt: 'Built on Surveying Heritage. Honouring proven field craft as we advance into a smarter geospatial future.',
+  },
+  {
+    src: '/images/hero/slides/from-tradition-to-transformation',
+    alt: 'From Tradition to Transformation. Where surveying heritage meets today’s geospatial technology and tomorrow’s possibilities.',
+  },
+  {
+    src: '/images/hero/slides/innovation-that-works-in-the-field',
+    alt: 'Innovation That Works in the Field. Advanced technologies that improve productivity, accuracy and project outcomes.',
+  },
+  {
+    src: '/images/hero/slides/your-trusted-geospatial-partner',
+    alt: 'Your Trusted Geospatial Partner. Professional services, technology solutions and support for projects across Nigeria.',
+  },
+] as const satisfies readonly ImageAsset[];
 
 export const sectionMedia = {
   homeLogoCard: {
@@ -105,6 +140,17 @@ export function productImage(product: Product): ImageAsset {
 
 export function productHeroImage(product: Product): ImageAsset {
   return { src: `/images/products/heroes/${product.slug}`, alt: product.name };
+}
+
+/**
+ * Optional hero photo for one category page. Drop a file at this path to use it;
+ * until then the page reuses the Products hub hero.
+ */
+export function productCategoryHeroImage(category: ProductCategory): ImageAsset {
+  return {
+    src: `/images/hero/categories/${category.slug}`,
+    alt: `${category.heading} equipment in the field`,
+  };
 }
 
 export function productCategoryImage(category: ProductCategory): ImageAsset {

@@ -14,6 +14,7 @@ import { team } from '../src/content/company.ts';
 import {
   brandMedia,
   heroMedia,
+  homeHeroSlides,
   insights,
   partners,
   productCategoryImage,
@@ -45,6 +46,7 @@ function addSlot(group: string, asset: ImageAsset) {
 
 Object.values(brandMedia).forEach((asset) => addSlot('Brand', asset));
 Object.values(heroMedia).forEach((asset) => addSlot('Heroes', asset));
+homeHeroSlides.forEach((asset) => addSlot('Home hero slides', asset));
 Object.values(sectionMedia).forEach((asset) => addSlot('Sections', asset));
 services.forEach((service) => addSlot('Services', serviceImage(service)));
 insights.forEach((item) => addSlot('Insights', item.image));

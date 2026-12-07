@@ -1,29 +1,27 @@
-import { Reveal } from '@/components/motion/reveal';
-import { ButtonLink } from '@/components/ui/button';
-import { routes } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
-import { heroMedia } from '@/content/media';
+import { homeHeroSlides } from '@/content/media';
+import { resolveAssetSrc } from '@/lib/assets';
 
-import { PageHero } from '../shared/page-hero';
+import { HeroSlideshow, type HeroSlide } from './hero-slideshow';
 
+/** Home hero: a slideshow of designed banners (their headlines are part of the artwork). */
 export function HomeHeroSection() {
+  const slides = homeHeroSlides.flatMap((slide): HeroSlide[] => {
+    const src = resolveAssetSrc(slide.src);
+    return src ? [{ src, alt: slide.alt }] : [];
+  });
+
   return (
-    <PageHero
-      title={siteConfig.tagline}
-      image={heroMedia.home}
-      size="home"
-      scrollCueHref="#who-we-are"
+    <section
+      aria-roledescription="carousel"
+      aria-label="Highlights"
+      data-surface="inverse"
+      className="relative bg-background-inverse"
     >
-      <Reveal from="left" delay={0.55} amount={0}>
-        <p className="mt-6 text-title-large font-medium italic text-accent-warm lg:mt-10">
-          ... Innovation Without Boundaries
-        </p>
-      </Reveal>
-      <Reveal from="bottom" delay={0.75} amount={0}>
-        <ButtonLink href={routes.contact} variant="strong" className="mt-6 lg:mt-8">
-          Contact Us
-        </ButtonLink>
-      </Reveal>
-    </PageHero>
+      <h1 className="sr-only">
+        {siteConfig.name}: {siteConfig.tagline}
+      </h1>
+      <HeroSlideshow slides={slides} />
+    </section>
   );
 }

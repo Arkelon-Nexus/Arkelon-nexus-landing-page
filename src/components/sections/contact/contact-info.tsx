@@ -27,7 +27,7 @@ const contactItems: readonly ContactItem[] = [
     icon: MapPin,
     content: (
       <address className="not-italic">
-        {contactDetails.address.lines.map((line) => (
+        {contactDetails.address.cardLines.map((line) => (
           <span key={line} className="block">
             {line}
           </span>
@@ -65,7 +65,9 @@ export function ContactInfo() {
               </span>
               {title}
             </dt>
-            <dd className="mt-3 space-y-2 pl-14 text-body-large text-muted lg:pl-12">{content}</dd>
+            <dd className="mt-3 space-y-2 pl-14 text-body-large text-muted lg:pl-12 lg:text-body-medium">
+              {content}
+            </dd>
           </div>
         ))}
       </dl>
