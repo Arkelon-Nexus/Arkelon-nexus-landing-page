@@ -17,11 +17,10 @@ export function WhoWeAreSection() {
           <Prose paragraphs={homeIntroParagraphs} className="mt-8 lg:mt-12" />
         </Reveal>
         <Reveal from="zoom" delay={0.15}>
-          <div className="rounded-card bg-surface p-6 shadow-card transition-shadow duration-base hover:shadow-raised lg:p-10">
+          <div className="overflow-hidden rounded-card shadow-card transition-shadow duration-base hover:shadow-raised">
             <MediaFrame
               image={sectionMedia.homeLogoCard}
               sizes="(min-width: 1024px) 480px, 90vw"
-              fit="contain"
               className="aspect-logo-card"
             />
           </div>

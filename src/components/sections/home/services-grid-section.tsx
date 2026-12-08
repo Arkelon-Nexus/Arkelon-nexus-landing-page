@@ -31,7 +31,7 @@ export function ServicesGridSection() {
                     sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
                     decorative
                     placeholderTone="dark"
-                    className="aspect-tile-compact sm:aspect-tile"
+                    className="aspect-service-photo"
                     imageClassName="transition-transform duration-slow ease-standard group-hover:scale-110"
                   >
                     <div className="absolute inset-0 flex items-center justify-center bg-tile-scrim p-6">

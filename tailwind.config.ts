@@ -225,9 +225,9 @@ const config = {
       aspectRatio: {
         'hero-slide': '1440 / 765',
         'footer-logo': '516 / 270', // horizontal footer logo // home hero slides (text is part of the artwork)
-        tile: '9 / 10', // home service tiles
-        'tile-compact': '16 / 9', // service tiles in the single-column phone layout
-        'logo-card': '16 / 11', // home "Who Are We?" logo card
+        // Service photos are shown whole (home tiles and the Services page).
+        'service-photo': '912 / 896',
+        'logo-card': '960 / 668', // home "Who Are We?" logo card
         poster: '4 / 5', // about leadership poster
         showcase: '2 / 1', // "Who we are at work" collage
         category: '4 / 3', // products hub cards

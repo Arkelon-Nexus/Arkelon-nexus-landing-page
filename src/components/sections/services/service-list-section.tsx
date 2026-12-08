@@ -40,7 +40,7 @@ export function ServiceListSection() {
                     <MediaFrame
                       image={serviceImage(service)}
                       sizes="(min-width: 1024px) 440px, 90vw"
-                      className="group aspect-square w-full"
+                      className="group aspect-service-photo w-full"
                       imageClassName="transition-transform duration-slow ease-standard group-hover:scale-105"
                     />
                   </ImageReveal>
