@@ -5,6 +5,8 @@
  */
 declare module 'nodemailer' {
   export interface SmtpOptions {
+    /** Hostname announced to the server (EHLO); defaults to the machine's hostname. */
+    name?: string;
     host: string;
     port: number;
     /** true for implicit TLS (port 465); false to upgrade with STARTTLS (587). */
