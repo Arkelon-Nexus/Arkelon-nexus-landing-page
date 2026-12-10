@@ -1,0 +1,163 @@
+'use server';
+
+import { headers } from 'next/headers';
+
+import { contactDetails } from '@/config/contact';
+import { productCategories } from '@/content/products';
+import { createThrottle } from '@/lib/auth/throttle';
+import { sendEmail, submissionEmail } from '@/lib/email';
+import type { FormState } from '@/types/forms';
+
+import { findEnquiryTopic } from './enquiry-topics';
+
+const MAX_FIELD = 200;
+const MAX_MESSAGE = 5000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// 5 submissions per visitor per 10 minutes, per server instance.
+const submitThrottle = createThrottle(5, 10 * 60 * 1000);
+
+function field(formData: FormData, name: string, max = MAX_FIELD): string {
+  const value = formData.get(name);
+  // Strip control characters (except newlines/tabs) so values cannot break headers.
+  return typeof value === 'string'
+    ? value
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+        .trim()
+        .slice(0, max)
+    : '';
+}
+
+/** Single-line value: no newlines (used in the subject). */
+function line(value: string): string {
+  return value.replace(/\s+/g, ' ');
+}
+
+async function visitorKey(): Promise<string> {
+  const list = await headers();
+  return list.get('x-forwarded-for')?.split(',')[0]?.trim() || list.get('x-real-ip') || 'unknown';
+}
+
+const SENT_LATER: FormState = {
+  status: 'error',
+  message: 'Your message could not be sent right now. Please try again shortly.',
+};
+
+/**
+ * Shared guards: a hidden "website" field that people never fill in (bots do) and a
+ * per-visitor rate limit. Bots get a fake success so they learn nothing.
+ */
+async function guard(formData: FormData): Promise<FormState | null> {
+  if (field(formData, 'website')) return { status: 'success', message: 'Thank you.' };
+  const key = await visitorKey();
+  if (submitThrottle.isLimited(key)) {
+    return {
+      status: 'error',
+      message: 'Too many messages from this connection. Please wait a few minutes and try again.',
+    };
+  }
+  submitThrottle.record(key);
+  return null;
+}
+
+export async function submitContactAction(formData: FormData): Promise<FormState> {
+  const blocked = await guard(formData);
+  if (blocked) return blocked;
+
+  const name = line(field(formData, 'name'));
+  const email = field(formData, 'email');
+  const phone = line(field(formData, 'phone'));
+  const subject = line(field(formData, 'subject'));
+  const message = field(formData, 'message', MAX_MESSAGE);
+  const topic = findEnquiryTopic(field(formData, 'topic'));
+
+  const fieldErrors: Record<string, string> = {};
+  if (!name) fieldErrors.name = 'Enter your name.';
+  if (!EMAIL_PATTERN.test(email)) fieldErrors.email = 'Enter a valid email address.';
+  if (!message) fieldErrors.message = 'Enter a message.';
+  if (Object.keys(fieldErrors).length > 0) {
+    return { status: 'error', message: 'Please fix the highlighted fields.', fieldErrors };
+  }
+
+  const sent = await sendEmail(
+    submissionEmail({
+      to: topic.inbox,
+      replyTo: email,
+      subject: `[Website] ${subject || topic.label} from ${name}`,
+      heading: `New website enquiry: ${topic.label}`,
+      fields: [
+        ['Name', name],
+        ['Email', email],
+        ['Phone', phone || 'Not given'],
+        ['Topic', topic.label],
+        ['Subject', subject || 'Not given'],
+      ],
+      message,
+    }),
+  );
+  if (!sent.ok) return SENT_LATER;
+
+  return {
+    status: 'success',
+    message: 'Thank you. Your message has been sent and our team will get back to you shortly.',
+  };
+}
+
+export async function submitInquiryAction(formData: FormData): Promise<FormState> {
+  const blocked = await guard(formData);
+  if (blocked) return blocked;
+
+  const firstName = line(field(formData, 'firstName'));
+  const lastName = line(field(formData, 'lastName'));
+  const name = `${firstName} ${lastName}`.trim();
+  const email = field(formData, 'email');
+  const customerType = field(formData, 'customerType') === 'company' ? 'Company' : 'Individual';
+  const company = line(field(formData, 'company'));
+  const phone = line(field(formData, 'phone'));
+  const city = line(field(formData, 'city'));
+  const country = line(field(formData, 'country'));
+  const comments = field(formData, 'comments', MAX_MESSAGE);
+  const productName = line(field(formData, 'product'));
+  // Only known categories: the submitted slugs are looked up, never echoed.
+  const ticked = new Set(formData.getAll('products'));
+  const categories = productCategories
+    .filter((category) => ticked.has(category.slug))
+    .map((category) => category.title);
+
+  const fieldErrors: Record<string, string> = {};
+  if (!firstName) fieldErrors.firstName = 'Enter your first name.';
+  if (!lastName) fieldErrors.lastName = 'Enter your last name.';
+  if (!EMAIL_PATTERN.test(email)) fieldErrors.email = 'Enter a valid email address.';
+  if (Object.keys(fieldErrors).length > 0) {
+    return { status: 'error', message: 'Please fix the highlighted fields.', fieldErrors };
+  }
+
+  const sent = await sendEmail(
+    submissionEmail({
+      to: contactDetails.salesEmail,
+      replyTo: email,
+      subject: `[Website] Product inquiry${productName ? `: ${productName}` : ''} from ${name}`,
+      heading: 'New product inquiry',
+      fields: [
+        ['Name', name],
+        [
+          'Customer',
+          customerType === 'Company' ? `Company: ${company || 'Not given'}` : 'Individual',
+        ],
+        ['Email', email],
+        ['Phone', phone || 'Not given'],
+        ['Location', [city, country].filter(Boolean).join(', ') || 'Not given'],
+        ['Product', productName || 'Not specified'],
+        ['Categories', categories.length > 0 ? categories.join(', ') : 'None selected'],
+      ],
+      message: comments || '(No comments)',
+    }),
+  );
+  if (!sent.ok) return SENT_LATER;
+
+  return {
+    status: 'success',
+    message:
+      'Thank you. Your inquiry has been sent to our sales team, who will get back to you shortly.',
+  };
+}

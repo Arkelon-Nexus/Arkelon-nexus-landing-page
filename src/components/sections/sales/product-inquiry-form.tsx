@@ -2,12 +2,13 @@
 
 import { ChevronDown } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
-import { type FormEvent, useState } from 'react';
+import { useState } from 'react';
 
+import { FormStatus, HoneypotField } from '@/components/forms/form-status';
+import { useFormSubmit } from '@/components/forms/use-form-submit';
 import { Button } from '@/components/ui/button';
-import { contactDetails } from '@/config/contact';
 import { countryNames, DEFAULT_COUNTRY } from '@/constants/countries';
-import { buildMailtoHref } from '@/utils/mailto';
+import { submitInquiryAction } from '@/lib/forms/actions';
 
 export interface InquiryCategory {
   slug: string;
@@ -26,15 +27,10 @@ const fieldClassName =
 const choiceClassName = 'flex min-h-11 items-center gap-2 text-body-large text-muted';
 const boxClassName = 'size-4 shrink-0 accent-primary';
 
-function text(formData: FormData, name: string): string {
-  const value = formData.get(name);
-  return typeof value === 'string' ? value.trim() : '';
-}
-
 /**
- * Product inquiry ("Talk To Sales"). Like the contact form it hands the message to
- * the visitor's email app, addressed to the sales inbox. `?category=<slug>` (from a
- * product card) pre-ticks that category and `?product=` names the product.
+ * Product inquiry ("Talk To Sales"), sent through the site's mail server to the
+ * sales inbox. `?category=<slug>` (from a product card) pre-ticks that category and
+ * `?product=` names the product.
  */
 export function ProductInquiryForm({ categories }: ProductInquiryFormProps) {
   const searchParams = useSearchParams();
@@ -42,37 +38,19 @@ export function ProductInquiryForm({ categories }: ProductInquiryFormProps) {
   const productName = searchParams.get('product');
 
   const [customerType, setCustomerType] = useState<CustomerType | null>(null);
-  const [hasOpenedMailClient, setHasOpenedMailClient] = useState(false);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = `${text(formData, 'firstName')} ${text(formData, 'lastName')}`.trim();
-    const company = text(formData, 'company');
-    const selected = categories
-      .filter((category) => formData.getAll('products').includes(category.slug))
-      .map((category) => category.title);
-
-    const lines = [
-      `Name: ${name}`,
-      customerType === 'company' ? `Company: ${company || '(not given)'}` : 'Customer: Individual',
-      `Email: ${text(formData, 'email')}`,
-      text(formData, 'phone') ? `Phone: ${text(formData, 'phone')}` : null,
-      `Location: ${[text(formData, 'city'), text(formData, 'country')].filter(Boolean).join(', ')}`,
-      productName ? `Product: ${productName}` : null,
-      selected.length > 0 ? `Product categories: ${selected.join(', ')}` : null,
-    ].filter((line): line is string => line !== null);
-
-    window.location.href = buildMailtoHref({
-      to: contactDetails.salesEmail,
-      subject: `Product inquiry${productName ? `: ${productName}` : ''} from ${name}`,
-      body: `${text(formData, 'comments')}\n\n---\n${lines.join('\n')}`,
-    });
-    setHasOpenedMailClient(true);
-  }
+  const { state, isPending, onSubmit } = useFormSubmit(submitInquiryAction);
+  const errors = state.fieldErrors ?? {};
 
   return (
-    <form onSubmit={handleSubmit} className="grid max-w-3xl gap-6 sm:grid-cols-2 sm:gap-x-12">
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="relative grid max-w-3xl gap-6 sm:grid-cols-2 sm:gap-x-12"
+    >
+      <HoneypotField />
+      {productName ? (
+        <input type="hidden" name="product" value={productName.slice(0, 200)} />
+      ) : null}
       <div>
         <label htmlFor="inquiry-first-name" className={labelClassName}>
           First Name
@@ -80,11 +58,18 @@ export function ProductInquiryForm({ categories }: ProductInquiryFormProps) {
         <input
           id="inquiry-first-name"
           name="firstName"
+          aria-invalid={errors.firstName ? true : undefined}
+          aria-describedby={errors.firstName ? 'inquiry-first-name-error' : undefined}
           autoComplete="given-name"
           required
           placeholder="First Name"
           className={fieldClassName}
         />
+        {errors.firstName ? (
+          <p id="inquiry-first-name-error" className="mt-1 text-body-small text-danger">
+            {errors.firstName}
+          </p>
+        ) : null}
       </div>
       <div>
         <label htmlFor="inquiry-last-name" className={labelClassName}>
@@ -93,11 +78,18 @@ export function ProductInquiryForm({ categories }: ProductInquiryFormProps) {
         <input
           id="inquiry-last-name"
           name="lastName"
+          aria-invalid={errors.lastName ? true : undefined}
+          aria-describedby={errors.lastName ? 'inquiry-last-name-error' : undefined}
           autoComplete="family-name"
           required
           placeholder="Last Name"
           className={fieldClassName}
         />
+        {errors.lastName ? (
+          <p id="inquiry-last-name-error" className="mt-1 text-body-small text-danger">
+            {errors.lastName}
+          </p>
+        ) : null}
       </div>
 
       <fieldset className="sm:col-span-2">
@@ -137,12 +129,19 @@ export function ProductInquiryForm({ categories }: ProductInquiryFormProps) {
         <input
           id="inquiry-email"
           name="email"
+          aria-invalid={errors.email ? true : undefined}
+          aria-describedby={errors.email ? 'inquiry-email-error' : undefined}
           type="email"
           autoComplete="email"
           required
           placeholder="Email"
           className={fieldClassName}
         />
+        {errors.email ? (
+          <p id="inquiry-email-error" className="mt-1 text-body-small text-danger">
+            {errors.email}
+          </p>
+        ) : null}
       </div>
       <div>
         <label htmlFor="inquiry-phone" className={labelClassName}>
@@ -230,14 +229,16 @@ export function ProductInquiryForm({ categories }: ProductInquiryFormProps) {
       </div>
 
       <div className="sm:col-span-2">
-        <Button type="submit" variant="accent" size="lg" className="mt-4 rounded-card">
-          Submit
+        <Button
+          type="submit"
+          variant="accent"
+          size="lg"
+          disabled={isPending}
+          className="mt-4 rounded-card"
+        >
+          {isPending ? 'Sending…' : 'Submit'}
         </Button>
-        <p aria-live="polite" className="mt-4 text-body-medium text-muted">
-          {hasOpenedMailClient
-            ? `Your email app should now open with your inquiry. If it didn't, email us at ${contactDetails.salesEmail}.`
-            : null}
-        </p>
+        <FormStatus state={state} className="mt-4" />
       </div>
     </form>
   );

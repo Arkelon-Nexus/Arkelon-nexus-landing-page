@@ -1,13 +1,15 @@
 'use client';
 
-import { type FormEvent, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 
+import { FormStatus, HoneypotField } from '@/components/forms/form-status';
+import { useFormSubmit } from '@/components/forms/use-form-submit';
 import { Button } from '@/components/ui/button';
-import { contactDetails } from '@/config/contact';
-import { buildMailtoHref, type ContactMessage, formatContactMessage } from '@/utils/mailto';
+import { submitContactAction } from '@/lib/forms/actions';
+import { enquiryTopics } from '@/lib/forms/enquiry-topics';
 
 interface FieldDefinition {
-  name: keyof ContactMessage;
+  name: 'name' | 'email' | 'phone' | 'subject';
   label: string;
   type: 'text' | 'email' | 'tel';
   autoComplete: string;
@@ -22,44 +24,43 @@ const inputFields: readonly FieldDefinition[] = [
 ];
 
 const fieldClassName =
-  'w-full border border-border-field bg-surface-field px-3 text-body-large text-body placeholder:text-muted-subtle';
-
-function readField(formData: FormData, name: keyof ContactMessage): string {
-  const value = formData.get(name);
-  return typeof value === 'string' ? value.trim() : '';
-}
+  'w-full border border-border-field bg-surface-field px-3 text-body-large text-body placeholder:text-muted-subtle aria-[invalid=true]:border-danger';
 
 /**
- * Contact form that hands the message to the visitor's email client via `mailto:`.
- * There is no server submission; swap `handleSubmit` for a server action when a
- * mail provider is chosen. Labels are visually hidden to match the placeholder-only
- * design while staying accessible.
+ * Contact form. Sends through the site's mail server (see lib/email.ts) to the
+ * inbox for the chosen topic: info@, projects@ or sales@. Labels are visually
+ * hidden to match the placeholder-only design while staying accessible.
  */
 export function ContactForm() {
-  const [hasOpenedMailClient, setHasOpenedMailClient] = useState(false);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-
-    const message: ContactMessage = {
-      name: readField(formData, 'name'),
-      email: readField(formData, 'email'),
-      phone: readField(formData, 'phone'),
-      subject: readField(formData, 'subject'),
-      message: readField(formData, 'message'),
-    };
-
-    window.location.href = buildMailtoHref({
-      to: contactDetails.email,
-      subject: message.subject || `Website enquiry from ${message.name}`,
-      body: formatContactMessage(message),
-    });
-    setHasOpenedMailClient(true);
-  }
+  const { state, isPending, onSubmit } = useFormSubmit(submitContactAction);
+  const errors = state.fieldErrors ?? {};
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={onSubmit} className="relative flex flex-col gap-4" noValidate>
+      <HoneypotField />
+
+      <div className="relative">
+        <label htmlFor="contact-topic" className="sr-only">
+          What is your enquiry about?
+        </label>
+        <select
+          id="contact-topic"
+          name="topic"
+          defaultValue={enquiryTopics[0].value}
+          className={`${fieldClassName} h-14 appearance-none pr-10`}
+        >
+          {enquiryTopics.map((topic) => (
+            <option key={topic.value} value={topic.value}>
+              {topic.label}
+            </option>
+          ))}
+        </select>
+        <ChevronDown
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 text-heading"
+        />
+      </div>
+
       {inputFields.map((field) => (
         <div key={field.name}>
           <label htmlFor={`contact-${field.name}`} className="sr-only">
@@ -72,9 +73,17 @@ export function ContactForm() {
             type={field.type}
             autoComplete={field.autoComplete}
             required={field.required}
+            maxLength={200}
             placeholder={field.label}
+            aria-invalid={errors[field.name] ? true : undefined}
+            aria-describedby={errors[field.name] ? `contact-${field.name}-error` : undefined}
             className={`${fieldClassName} h-14`}
           />
+          {errors[field.name] ? (
+            <p id={`contact-${field.name}-error`} className="mt-1 text-body-small text-danger">
+              {errors[field.name]}
+            </p>
+          ) : null}
         </div>
       ))}
 
@@ -87,20 +96,30 @@ export function ContactForm() {
           name="message"
           required
           rows={10}
+          maxLength={5000}
           placeholder="Message"
+          aria-invalid={errors.message ? true : undefined}
+          aria-describedby={errors.message ? 'contact-message-error' : undefined}
           className={`${fieldClassName} resize-y py-3`}
         />
+        {errors.message ? (
+          <p id="contact-message-error" className="mt-1 text-body-small text-danger">
+            {errors.message}
+          </p>
+        ) : null}
       </div>
 
-      <Button type="submit" variant="accent" size="lg" className="mt-8 self-start">
-        Contact Us
+      <Button
+        type="submit"
+        variant="accent"
+        size="lg"
+        disabled={isPending}
+        className="mt-8 self-start"
+      >
+        {isPending ? 'Sending…' : 'Contact Us'}
       </Button>
 
-      <p aria-live="polite" className="text-body-medium text-muted">
-        {hasOpenedMailClient
-          ? `Your email app should now open with your message. If it didn't, email us at ${contactDetails.email}.`
-          : null}
-      </p>
+      <FormStatus state={state} />
     </form>
   );
 }

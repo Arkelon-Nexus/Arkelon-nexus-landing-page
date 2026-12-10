@@ -36,8 +36,27 @@ npm run dev                  # http://localhost:3000
 | ---------------------- | ---------------------- | ---------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL` | Yes                    | Absolute origin used for canonical, Open Graph, robots, sitemap              |
 | `DATABASE_URL`         | Yes (for the blog)     | Neon Postgres connection string (see [Blog & admin](#blog--admin-dashboard)) |
+| `SMTP_HOST`            | Yes (for the forms)    | Truehost mail server, e.g. `workplace.truehost.cloud` (see [Email](#email))  |
+| `SMTP_PORT`            | No                     | `587` (STARTTLS, Truehost) or `465` (SSL, default)                           |
+| `SMTP_USER`            | Yes (for the forms)    | Mailbox that sends the mail, e.g. `info@arkelonnexus.com`                    |
+| `SMTP_PASS`            | Yes (for the forms)    | That mailbox's password                                                      |
 
 If it is missing, the app falls back to `VERCEL_PROJECT_PRODUCTION_URL` (on Vercel), then `http://localhost:3000`, and the build prints a warning. A malformed value fails the build on purpose. See [src/lib/env.ts](src/lib/env.ts).
+
+## Email
+
+The contact form, the Talk To Sales form and the blog admin links are sent through the arkelonnexus.com mailboxes on **Truehost** (cPanel mail, over SMTP). See [src/lib/email.ts](src/lib/email.ts).
+
+| Form                                 | Delivered to                |
+| ------------------------------------ | --------------------------- |
+| Contact: "General enquiry"           | `info@arkelonnexus.com`     |
+| Contact: "Project or survey request" | `projects@arkelonnexus.com` |
+| Contact: "Equipment and sales"       | `sales@arkelonnexus.com`    |
+| Talk To Sales (product inquiry)      | `sales@arkelonnexus.com`    |
+
+Replying to a submission answers the visitor directly (their address is set as Reply-To). Inboxes and topics live in [src/config/contact.ts](src/config/contact.ts) and [src/lib/forms/enquiry-topics.ts](src/lib/forms/enquiry-topics.ts). Forms have a hidden spam trap and a per-visitor rate limit.
+
+**Setup:** in Truehost cPanel → Email Accounts → the sending mailbox → **Connect Devices**, copy the outgoing (SMTP) server and port, then set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` in `.env.local` and in the hosting provider. Keep `EMAIL_FROM` (optional) on the same address as `SMTP_USER`. For good delivery, make sure SPF and DKIM are enabled for arkelonnexus.com (cPanel → Email Deliverability). If SMTP is not configured, email falls back to Resend when `RESEND_API_KEY` is set.
 
 ## Scripts
 
@@ -155,10 +174,7 @@ The blog is managed at **`/admin`**: admins sign in, write articles in a word-pr
 1. Create a free Neon project and copy the **pooled** connection string (Project → Connect).
 2. Put it in `.env.local` as `DATABASE_URL=…` and add the same variable to the hosting provider.
 3. Create the tables: `npm run db:migrate`
-4. Set up email ([Resend](https://resend.com)), used for setup, invitation and password-reset links:
-   - `RESEND_API_KEY=re_…` (Resend → API Keys).
-   - In Resend → Domains, add `arkelonnexus.com` and create the DNS records it lists. Until the domain is verified, Resend only delivers to the email address the Resend account was created with.
-   - Optional: `EMAIL_FROM` overrides the sender (default `Arkelon Nexus <noreply@arkelonnexus.com>`).
+4. Set up email (see [Email](#email)); it is used for setup, invitation and password-reset links.
 5. Set `ADMIN_OWNER_EMAIL=you@example.com`: the person who becomes the first admin.
 6. Open `/admin/setup` (the login page links to it while no admin exists) and press **Send setup link**. The link goes only to `ADMIN_OWNER_EMAIL`, works once and expires in 1 hour. Open it, choose your name and password, and you are signed in. Setup closes for good once an admin exists.
 7. Invite everyone else from the dashboard: **Admins → Invite an admin**. They get an emailed link (single-use, 7 days) to create their account with their own password. The page also shows the link to copy, in case the email does not arrive. Pending invitations can be cancelled, and other admins removed, from the same page.

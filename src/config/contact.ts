@@ -18,6 +18,8 @@ export const contactDetails = {
   email: 'info@arkelonnexus.com',
   /** Product inquiries (Talk To Sales form). */
   salesEmail: 'sales@arkelonnexus.com',
+  /** Project and survey requests (contact form "Project or survey request"). */
+  projectsEmail: 'projects@arkelonnexus.com',
   /** Every published address, in design order. */
   emails: [
     'info@arkelonnexus.com',
