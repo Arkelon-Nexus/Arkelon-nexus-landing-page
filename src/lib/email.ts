@@ -48,6 +48,9 @@ function getTransport(settings: NonNullable<ReturnType<typeof smtpSettings>>): T
   transport ??= nodemailer.createTransport({
     host: settings.host,
     port: settings.port,
+    // Introduce ourselves as the company domain, not the hosting machine's internal
+    // hostname (e.g. on Vercel), which spam filters treat as suspicious.
+    name: settings.user.split('@')[1] || 'arkelonnexus.com',
     secure: settings.port === 465,
     // On 587, never fall back to an unencrypted connection.
     requireTLS: settings.port !== 465,
