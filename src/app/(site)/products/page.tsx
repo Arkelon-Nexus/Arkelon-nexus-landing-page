@@ -1,4 +1,5 @@
 import { ProductCategoryGridSection } from '@/components/sections/products/product-category-grid-section';
+import { DistributorBanner } from '@/components/sections/shared/distributor-banner';
 import { PageHero } from '@/components/sections/shared/page-hero';
 import { routes } from '@/config/navigation';
 import { heroMedia } from '@/content/media';
@@ -15,6 +16,7 @@ export default function ProductsPage() {
   return (
     <>
       <PageHero title="Products/Equipment" image={heroMedia.products} />
+      <DistributorBanner catalogueHref="#product-categories" />
       <ProductCategoryGridSection />
     </>
   );

@@ -210,6 +210,10 @@ const config = {
         // Footer: logo | link columns; links: Features | Services | Contact.
         footer: 'auto 1fr',
         'footer-links': 'auto auto 1fr',
+        // Legal pages: "On this page" list | policy text.
+        legal: '14rem minmax(0, 1fr)',
+        // Distributor banner: logo | text | button.
+        distributor: 'auto minmax(0, 1fr) auto',
         // Contact details: the left column (Call / Email) holds the long addresses.
         'contact-info': 'minmax(0, 1.1fr) minmax(0, 1fr)',
         // Admin post editor: writing area | settings sidebar.
@@ -224,7 +228,8 @@ const config = {
       // Image slot proportions, measured from the design.
       aspectRatio: {
         'hero-slide': '1440 / 765',
-        'footer-logo': '516 / 270', // horizontal footer logo // home hero slides (text is part of the artwork)
+        'footer-logo': '516 / 270', // horizontal footer logo
+        'distributor-logo': '462 / 84', // Singular XYZ wordmark // home hero slides (text is part of the artwork)
         // Service photos are shown whole (home tiles and the Services page).
         'service-photo': '912 / 896',
         'logo-card': '960 / 668', // home "Who Are We?" logo card

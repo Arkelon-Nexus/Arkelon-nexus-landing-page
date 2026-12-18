@@ -1,12 +1,13 @@
 'use client';
 
 import { ChevronDown } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
 
 import { FormStatus, HoneypotField } from '@/components/forms/form-status';
 import { useFormSubmit } from '@/components/forms/use-form-submit';
 import { Button } from '@/components/ui/button';
 import { submitContactAction } from '@/lib/forms/actions';
-import { enquiryTopics } from '@/lib/forms/enquiry-topics';
+import { enquiryTopics, isEnquiryTopic } from '@/lib/forms/enquiry-topics';
 
 interface FieldDefinition {
   name: 'name' | 'email' | 'phone' | 'subject';
@@ -28,12 +29,16 @@ const fieldClassName =
 
 /**
  * Contact form. Sends through the site's mail server (see lib/email.ts) to the
- * inbox for the chosen topic: info@, projects@ or sales@. Labels are visually
+ * inbox for the chosen topic: info@, projects@ or sales@. `?topic=<value>` preselects
+ * a topic (used by the footer's Business Enquiries links). Labels are visually
  * hidden to match the placeholder-only design while staying accessible.
  */
 export function ContactForm() {
   const { state, isPending, onSubmit } = useFormSubmit(submitContactAction);
   const errors = state.fieldErrors ?? {};
+  // Footer links such as "Technical Support" open the form at /contact?topic=support.
+  const requestedTopic = useSearchParams().get('topic');
+  const initialTopic = isEnquiryTopic(requestedTopic) ? requestedTopic : enquiryTopics[0].value;
 
   return (
     <form onSubmit={onSubmit} className="relative flex flex-col gap-4" noValidate>
@@ -46,7 +51,8 @@ export function ContactForm() {
         <select
           id="contact-topic"
           name="topic"
-          defaultValue={enquiryTopics[0].value}
+          key={initialTopic}
+          defaultValue={initialTopic}
           className={`${fieldClassName} h-14 appearance-none pr-10`}
         >
           {enquiryTopics.map((topic) => (

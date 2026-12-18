@@ -5,7 +5,7 @@ import { AppLink } from '@/components/ui/app-link';
 import { Container } from '@/components/ui/container';
 import { MediaFrame } from '@/components/ui/media-frame';
 import { contactDetails } from '@/config/contact';
-import { footerNavigation, routes } from '@/config/navigation';
+import { footerNavigation, legalNavigation, routes } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
 import { brandMedia, memberships } from '@/content/media';
 
@@ -41,7 +41,7 @@ export function Footer() {
                 <h2 className="text-title-large font-medium text-heading-inverse">{group.title}</h2>
                 <ul className="mt-3 space-y-1">
                   {group.links.map((link) => (
-                    <li key={link.href}>
+                    <li key={link.label}>
                       <AppLink href={link.href} className={linkClassName}>
                         {link.label}
                       </AppLink>
@@ -89,20 +89,35 @@ export function Footer() {
           </div>
         </div>
 
-        <ul
-          aria-label="Professional memberships"
-          className="mt-10 flex flex-wrap items-center gap-4"
-        >
-          {memberships.map((body) => (
-            <li key={body.slug} className="rounded-control bg-surface p-1.5 shadow-card">
-              <LinkedMediaItem item={body} sizes="64px" className="size-12 lg:size-14" />
-            </li>
-          ))}
-        </ul>
+        <div className="mt-10">
+          <ul aria-labelledby="footer-memberships" className="flex flex-wrap items-center gap-4">
+            {memberships.map((body) => (
+              <li key={body.slug} className="rounded-control bg-surface p-1.5 shadow-card">
+                <LinkedMediaItem item={body} sizes="64px" className="size-12 lg:size-14" />
+              </li>
+            ))}
+          </ul>
+          <p id="footer-memberships" className="mt-3 text-body-medium text-body-inverse">
+            Professional &amp; Regulatory Bodies
+          </p>
+        </div>
 
-        <p className="mt-8 border-t border-border-inverse/40 pt-6 text-center text-body-large">
-          © {currentYear} {siteConfig.name} All rights reserved
-        </p>
+        <div className="mt-8 border-t border-border-inverse/40 pt-6 text-center">
+          <p className="text-body-large">
+            © {currentYear} {siteConfig.name} All rights reserved
+          </p>
+          <nav aria-label="Legal" className="mt-2">
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1">
+              {legalNavigation.map((link) => (
+                <li key={link.href}>
+                  <AppLink href={link.href} className={linkClassName}>
+                    {link.label}
+                  </AppLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </Container>
     </footer>
   );

@@ -1,3 +1,5 @@
+import { Suspense } from 'react';
+
 import { Reveal } from '@/components/motion/reveal';
 import { Container } from '@/components/ui/container';
 import { SectionHeading } from '@/components/ui/section-heading';
@@ -30,8 +32,11 @@ export function ContactSection() {
         <div className="grid shadow-card lg:grid-cols-2">
           <Reveal from="left" className="bg-surface-raised p-6 sm:p-8">
             <h3 className="text-headline-large lg:text-display-medium">Send Us A Message</h3>
-            <div className="mt-8">
-              <ContactForm />
+            <div id="contact-form" className="mt-8 scroll-mt-28">
+              {/* useSearchParams (topic preselection) needs a Suspense boundary so the page stays static. */}
+              <Suspense>
+                <ContactForm />
+              </Suspense>
             </div>
           </Reveal>
           <Reveal from="right" delay={0.1} className="bg-surface p-6 sm:p-8">

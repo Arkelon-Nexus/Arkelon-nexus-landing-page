@@ -13,7 +13,12 @@ import { alternatingSide } from '@/utils/motion';
 /** Products hub: one card per category, linking to the category page. */
 export function ProductCategoryGridSection() {
   return (
-    <Section spacing="md" aria-label="Product categories">
+    <Section
+      id="product-categories"
+      spacing="md"
+      aria-label="Product categories"
+      className="scroll-mt-8"
+    >
       <Container>
         <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-y-20">
           {productCategories.map((category, index) => (

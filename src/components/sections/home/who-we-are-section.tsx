@@ -1,8 +1,10 @@
 import { Reveal } from '@/components/motion/reveal';
+import { AppLink } from '@/components/ui/app-link';
 import { Container } from '@/components/ui/container';
 import { MediaFrame } from '@/components/ui/media-frame';
 import { Section } from '@/components/ui/section';
 import { SectionHeading } from '@/components/ui/section-heading';
+import { routes } from '@/config/navigation';
 import { homeIntroParagraphs } from '@/content/company';
 import { sectionMedia } from '@/content/media';
 
@@ -14,7 +16,19 @@ export function WhoWeAreSection() {
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal from="left">
           <SectionHeading id="who-we-are-title" title="Who Are We?" />
-          <Prose paragraphs={homeIntroParagraphs} className="mt-8 lg:mt-12" />
+          <Prose
+            paragraphs={homeIntroParagraphs}
+            className="mt-8 lg:mt-12"
+            trailing={
+              <AppLink
+                href={routes.about}
+                className="whitespace-nowrap font-medium text-primary hover:underline"
+                aria-label="Read more about Arkelon Nexus"
+              >
+                Read more
+              </AppLink>
+            }
+          />
         </Reveal>
         <Reveal from="zoom" delay={0.15}>
           <div className="overflow-hidden rounded-card shadow-card transition-shadow duration-base hover:shadow-raised">

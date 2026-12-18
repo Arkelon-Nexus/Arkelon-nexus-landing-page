@@ -1,4 +1,3 @@
-import { services } from '@/content/services';
 import type { NavLink, NavLinkGroup } from '@/types/navigation';
 
 export const routes = {
@@ -10,6 +9,9 @@ export const routes = {
   contact: '/contact',
   blog: '/blog',
   talkToSales: '/talk-to-sales',
+  privacy: '/privacy-policy',
+  cookies: '/cookie-policy',
+  terms: '/terms-of-use',
 } as const;
 
 /** Talk To Sales, pre-filled for a product (from product cards). */
@@ -41,20 +43,39 @@ export const mainNavigation: readonly NavLink[] = [
   { label: 'Contact Us', href: routes.contact },
 ];
 
-/** Footer link columns, as in the design ("Features" and "Services"). */
+function contactTopicHref(topic: string): string {
+  return `${routes.contact}?topic=${topic}#contact-form`;
+}
+
+/** Footer link columns, as in the design ("Quick Link" and "Business Enquiries"). */
 export const footerNavigation: readonly NavLinkGroup[] = [
   {
-    title: 'Features',
+    title: 'Quick Link',
     links: [
       { label: 'Home', href: routes.home },
       { label: 'About Us', href: routes.about },
       { label: 'Our Services', href: routes.services },
       { label: 'Products/ Equipment', href: routes.products },
+      { label: 'Projects', href: routes.projects },
       { label: 'Blogs & News', href: routes.blog },
+      { label: 'Contact Us', href: routes.contact },
     ],
   },
   {
-    title: 'Services',
-    links: services.map((service) => ({ label: service.title, href: serviceHref(service.slug) })),
+    title: 'Business Enquiries',
+    links: [
+      { label: 'Request a Quotation', href: routes.talkToSales },
+      { label: 'Request Equipment Pricing', href: routes.talkToSales },
+      { label: 'Technical Support', href: contactTopicHref('support') },
+      { label: 'Partnership Opportunities', href: contactTopicHref('partnership') },
+      { label: 'Corporate Resource', href: contactTopicHref('corporate') },
+    ],
   },
+];
+
+/** Links under the footer copyright line. */
+export const legalNavigation: readonly NavLink[] = [
+  { label: 'Privacy Policy', href: routes.privacy },
+  { label: 'Terms of Use', href: routes.terms },
+  { label: 'Cookies Policy', href: routes.cookies },
 ];
