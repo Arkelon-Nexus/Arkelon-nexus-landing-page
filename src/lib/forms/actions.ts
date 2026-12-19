@@ -4,11 +4,12 @@ import { headers } from 'next/headers';
 
 import { contactDetails } from '@/config/contact';
 import { productCategories } from '@/content/products';
+import { services } from '@/content/services';
 import { createThrottle } from '@/lib/auth/throttle';
 import { sendEmail, submissionEmail } from '@/lib/email';
 import type { FormState } from '@/types/forms';
 
-import { findEnquiryTopic } from './enquiry-topics';
+import { findEnquiryTopic, projectSectors } from './enquiry-topics';
 
 const MAX_FIELD = 200;
 const MAX_MESSAGE = 5000;
@@ -67,9 +68,9 @@ export async function submitContactAction(formData: FormData): Promise<FormState
   const name = line(field(formData, 'name'));
   const email = field(formData, 'email');
   const phone = line(field(formData, 'phone'));
-  const subject = line(field(formData, 'subject'));
   const message = field(formData, 'message', MAX_MESSAGE);
-  const topic = findEnquiryTopic(field(formData, 'topic'));
+  // The Subject dropdown picks the topic (and so the inbox).
+  const topic = findEnquiryTopic(field(formData, 'subject'));
 
   const fieldErrors: Record<string, string> = {};
   if (!name) fieldErrors.name = 'Enter your name.';
@@ -83,14 +84,13 @@ export async function submitContactAction(formData: FormData): Promise<FormState
     submissionEmail({
       to: topic.inbox,
       replyTo: email,
-      subject: `[Website] ${subject || topic.label} from ${name}`,
+      subject: `[Website] ${topic.label} from ${name}`,
       heading: `New website enquiry: ${topic.label}`,
       fields: [
         ['Name', name],
         ['Email', email],
         ['Phone', phone || 'Not given'],
-        ['Topic', topic.label],
-        ['Subject', subject || 'Not given'],
+        ['Subject', topic.label],
       ],
       message,
     }),
@@ -136,8 +136,8 @@ export async function submitInquiryAction(formData: FormData): Promise<FormState
     submissionEmail({
       to: contactDetails.salesEmail,
       replyTo: email,
-      subject: `[Website] Product inquiry${productName ? `: ${productName}` : ''} from ${name}`,
-      heading: 'New product inquiry',
+      subject: `[Website] Product enquiry${productName ? `: ${productName}` : ''} from ${name}`,
+      heading: 'New product enquiry',
       fields: [
         ['Name', name],
         [
@@ -158,6 +158,60 @@ export async function submitInquiryAction(formData: FormData): Promise<FormState
   return {
     status: 'success',
     message:
-      'Thank you. Your inquiry has been sent to our sales team, who will get back to you shortly.',
+      'Thank you. Your enquiry has been sent to our sales team, who will get back to you shortly.',
+  };
+}
+
+export async function submitProjectEnquiryAction(formData: FormData): Promise<FormState> {
+  const blocked = await guard(formData);
+  if (blocked) return blocked;
+
+  const title = line(field(formData, 'title'));
+  const serviceSlug = field(formData, 'service');
+  const service = services.find((item) => item.slug === serviceSlug)?.title ?? '';
+  const sectorValue = field(formData, 'sector');
+  const sector = projectSectors.find((item) => item === sectorValue) ?? '';
+  const location = line(field(formData, 'location'));
+  const startDate = line(field(formData, 'startDate'));
+  const email = field(formData, 'email');
+  const country = line(field(formData, 'country'));
+  const city = line(field(formData, 'city'));
+  const scope = field(formData, 'scope', MAX_MESSAGE);
+  const consent = field(formData, 'consent') === 'yes';
+
+  const fieldErrors: Record<string, string> = {};
+  if (!title) fieldErrors.title = 'Enter a project title.';
+  if (!service) fieldErrors.service = 'Choose the service required.';
+  if (!EMAIL_PATTERN.test(email)) fieldErrors.email = 'Enter a valid email address.';
+  if (!scope) fieldErrors.scope = 'Describe the project scope.';
+  if (!consent) fieldErrors.consent = 'Please agree so we can process your enquiry.';
+  if (Object.keys(fieldErrors).length > 0) {
+    return { status: 'error', message: 'Please fix the highlighted fields.', fieldErrors };
+  }
+
+  const sent = await sendEmail(
+    submissionEmail({
+      to: contactDetails.projectsEmail,
+      replyTo: email,
+      subject: `[Website] Project enquiry: ${title}`,
+      heading: 'New project enquiry',
+      fields: [
+        ['Project title', title],
+        ['Service required', service],
+        ['Industry/sector', sector || 'Not given'],
+        ['Project location', location || 'Not given'],
+        ['Expected start/deadline', startDate || 'Not given'],
+        ['Email', email],
+        ['Country / city', [city, country].filter(Boolean).join(', ') || 'Not given'],
+      ],
+      message: scope,
+    }),
+  );
+  if (!sent.ok) return SENT_LATER;
+
+  return {
+    status: 'success',
+    message:
+      'Thank you. Your project enquiry has been sent to our projects team, who will get back to you shortly.',
   };
 }

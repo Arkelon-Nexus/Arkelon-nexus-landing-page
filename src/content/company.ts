@@ -1,9 +1,12 @@
 import type { CoreValue, TeamMember } from '@/types/content';
 
-/** Home page "Who Are We?" copy. */
+/** Home page intro heading and copy. */
+export const homeIntroTitle = 'Transforming Geospatial Intelligence into Real-World Impact';
+
 export const homeIntroParagraphs: readonly string[] = [
-  'ARKELON NEXUS LIMITED was incorporated on 20 July 2023, under the Companies and Allied Matters Act 2020. The company was established in response to the growing demand for accurate geospatial data, reliable positioning technologies, smart infrastructure intelligence, and practical technology deployment support across Africa.',
-  'ARKELON NEXUS LIMITED is a Nigerian geospatial technology and solutions company established to help organisations plan, execute and optimise projects through accurate spatial data, professional surveying and mapping, GIS and spatial intelligence, hydrographic surveying, engineering and construction support, precision agriculture, GNSS and positioning technologies, geospatial consultancy, equipment supply, technical support and capacity development.',
+  'Arkelon Nexus Limited is a technology-driven Nigerian surveying, engineering support and geospatial solutions company committed to helping businesses, governments and institutions make informed decisions through accurate data, innovative technologies and professional expertise.',
+  'From land and hydrographic surveying to spatial intelligence, precision agriculture, equipment solutions and capacity development, we bridge the gap between technology and practical application.',
+  'Our commitment goes beyond delivering services — we create measurable value, empower professionals and support sustainable development.',
 ];
 
 /** About page "Who Are We?" copy. */

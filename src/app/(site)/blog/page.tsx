@@ -1,10 +1,10 @@
-import { BlogCtaSection } from '@/components/blog/blog-cta-section';
 import { blogFilterHref, BlogFilterTabs } from '@/components/blog/blog-filter-tabs';
 import { FeaturedPostCard } from '@/components/blog/featured-post-card';
 import { Pagination } from '@/components/blog/pagination';
 import { PostCard } from '@/components/blog/post-card';
 import { Reveal } from '@/components/motion/reveal';
 import { TiltCard } from '@/components/motion/tilt-card';
+import { CtaSection } from '@/components/sections/shared/cta-section';
 import { PageHero } from '@/components/sections/shared/page-hero';
 import { Container } from '@/components/ui/container';
 import { Section } from '@/components/ui/section';
@@ -101,7 +101,7 @@ export default async function BlogPage(props: PageProps<'/blog'>) {
         </Container>
       </Section>
 
-      <BlogCtaSection />
+      <CtaSection />
     </>
   );
 }

@@ -37,7 +37,7 @@ export async function generateMetadata(
   const { category, product } = found;
   return createPageMetadata({
     title: product.name,
-    description: `${product.name}: ${product.tagline}. Specifications and product inquiry from Arkelon Nexus Limited.`,
+    description: `${product.name}: ${product.tagline}. Specifications and product enquiry from Arkelon Nexus Limited.`,
     path: productHref(category.slug, product.slug),
   });
 }
@@ -54,7 +54,7 @@ export default async function ProductPage(props: PageProps<'/products/[category]
         image={productHeroImage(product)}
         breadcrumbs={[
           { label: 'Home', href: routes.home },
-          { label: 'Products/Equipment', href: routes.products },
+          { label: 'Products & Equipment', href: routes.products },
           { label: category.title, href: productCategoryHref(category.slug) },
           { label: product.name },
         ]}

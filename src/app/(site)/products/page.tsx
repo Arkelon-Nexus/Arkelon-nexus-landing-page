@@ -6,7 +6,7 @@ import { heroMedia } from '@/content/media';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
-  title: 'Products/Equipment',
+  title: 'Products & Equipment',
   description:
     'GNSS receivers, monitoring and infrastructure systems, optical instruments, precision agriculture systems, tablets and controllers, and 3D laser scanners.',
   path: routes.products,
@@ -15,7 +15,7 @@ export const metadata = createPageMetadata({
 export default function ProductsPage() {
   return (
     <>
-      <PageHero title="Products/Equipment" image={heroMedia.products} />
+      <PageHero title="Products & Equipment" image={heroMedia.products} />
       <DistributorBanner catalogueHref="#product-categories" />
       <ProductCategoryGridSection />
     </>

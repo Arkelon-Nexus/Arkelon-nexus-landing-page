@@ -1,3 +1,6 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+
 import { Mail, MapPin, Phone } from 'lucide-react';
 
 import { LinkedMediaItem } from '@/components/sections/shared/linked-media-item';
@@ -8,10 +11,16 @@ import { contactDetails } from '@/config/contact';
 import { footerNavigation, legalNavigation, routes } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
 import { brandMedia, memberships } from '@/content/media';
+import type { NavLink } from '@/types/navigation';
 
 import { SocialLinks } from './social-links';
 
 const linkClassName = 'text-body-medium text-body-inverse hover:underline';
+
+// Download links (e.g. the company profile) appear only once the file is in /public.
+function isAvailable(link: NavLink): boolean {
+  return !link.download || existsSync(path.join(process.cwd(), 'public', link.href));
+}
 
 export function Footer() {
   // Evaluated at build time for the statically rendered pages.
@@ -40,11 +49,18 @@ export function Footer() {
               <nav key={group.title} aria-label={group.title}>
                 <h2 className="text-title-large font-medium text-heading-inverse">{group.title}</h2>
                 <ul className="mt-3 space-y-1">
-                  {group.links.map((link) => (
+                  {group.links.filter(isAvailable).map((link) => (
                     <li key={link.label}>
-                      <AppLink href={link.href} className={linkClassName}>
-                        {link.label}
-                      </AppLink>
+                      {link.download ? (
+                        <a href={link.href} download className={linkClassName}>
+                          {link.label}
+                          <span className="sr-only"> (PDF download)</span>
+                        </a>
+                      ) : (
+                        <AppLink href={link.href} className={linkClassName}>
+                          {link.label}
+                        </AppLink>
+                      )}
                     </li>
                   ))}
                 </ul>

@@ -61,7 +61,7 @@ export function ProductSpecsSection({
 
         <Reveal from="bottom" className="mt-12">
           <ButtonLink href={inquiryHref} variant="accent" size="lg" className="rounded-none px-5">
-            Product Inquiry
+            Product Enquiry
           </ButtonLink>
         </Reveal>
       </Container>

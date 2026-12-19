@@ -50,6 +50,11 @@ export function ServiceListSection() {
                   <p className="mt-6 text-body-large text-body md:text-justify lg:mt-9">
                     {service.description}
                   </p>
+                  <ul className="mt-6 list-disc space-y-1 pl-5 text-body-large text-body marker:text-primary">
+                    {service.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </Reveal>
               </li>
             );

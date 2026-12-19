@@ -44,7 +44,7 @@ export default function TalkToSalesPage() {
         <div className="bg-background-subtle pt-section lg:pt-section-lg">
           <Container>
             <Reveal from="left">
-              <SectionHeading id="product-inquiry-title" title="Product Inquiry" />
+              <SectionHeading id="product-inquiry-title" title="Product Enquiry" />
             </Reveal>
           </Container>
         </div>

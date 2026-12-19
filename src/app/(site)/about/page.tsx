@@ -2,6 +2,7 @@ import { AboutIntroSection } from '@/components/sections/about/about-intro-secti
 import { CoreValuesSection } from '@/components/sections/about/core-values-section';
 import { MissionVisionSection } from '@/components/sections/about/mission-vision-section';
 import { TeamSection } from '@/components/sections/about/team-section';
+import { CtaSection } from '@/components/sections/shared/cta-section';
 import { PageHero } from '@/components/sections/shared/page-hero';
 import { routes } from '@/config/navigation';
 import { heroMedia } from '@/content/media';
@@ -22,6 +23,7 @@ export default function AboutPage() {
       <MissionVisionSection />
       <CoreValuesSection />
       <TeamSection />
+      <CtaSection />
     </>
   );
 }

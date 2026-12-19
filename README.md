@@ -6,17 +6,23 @@ Marketing website for Arkelon Nexus Limited, implemented from the customer's Fig
 
 ## Technology stack
 
-| Concern    | Choice                                        | Notes                                                                                                     |
-| ---------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Framework  | Next.js 16 (App Router, Turbopack)            | Server Components by default; static prerendering                                                         |
-| UI         | React 19                                      |                                                                                                           |
-| Language   | TypeScript 5.9 (`strict`)                     | Plus `noUncheckedIndexedAccess`, `verbatimModuleSyntax`. TS 7 is not yet supported by `typescript-eslint` |
-| Styling    | Tailwind CSS **3.4** + `tailwind.config.ts`   | Centralised design tokens. Do **not** migrate to v4 without agreement                                     |
-| Icons      | lucide-react                                  | Tree-shaken per icon                                                                                      |
-| Animation  | Framer Motion                                 | `LazyMotion` + `m` to keep the bundle small; respects reduced motion                                      |
-| Class util | clsx                                          |                                                                                                           |
-| Linting    | ESLint 9 (flat config) + `eslint-config-next` | ESLint 10 is not yet supported by the bundled React/a11y/import plugins                                   |
-| Formatting | Prettier 3 + `prettier-plugin-tailwindcss`    | Sorts Tailwind classes automatically                                                                      |
+| Concern                                                           | Choice                                        | Notes                                                                                                     |
+| ----------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Framework                                                         | Next.js 16 (App Router, Turbopack)            | Server Components by default; static prerendering                                                         |
+| UI                                                                | React 19                                      |                                                                                                           |
+| Language                                                          | TypeScript 5.9 (`strict`)                     | Plus `noUncheckedIndexedAccess`, `verbatimModuleSyntax`. TS 7 is not yet supported by `typescript-eslint` |
+| Styling                                                           | Tailwind CSS **3.4** + `tailwind.config.ts`   | Centralised design tokens. Do **not** migrate to v4 without agreement                                     |
+| Icons                                                             | lucide-react                                  | Tree-shaken per icon                                                                                      |
+| Animation                                                         | Framer Motion                                 | `LazyMotion` + `m` to keep the bundle small; respects reduced motion                                      |
+| Class util                                                        | clsx                                          |                                                                                                           |
+| Linting                                                           | ESLint 9 (flat config) + `eslint-config-next` | ESLint 10 is not yet supported by the bundled React/a11y/import plugins                                   |
+| Form                                                              | Delivered to                                  |
+| --------------------------------------------                      | ---------------------------                   |
+| Contact: General enquiry (default)                                | `info@arkelonnexus.com`                       |
+| Contact: Partnership opportunities                                | `info@arkelonnexus.com`                       |
+| Contact: Equipment and sales / Technical support / Request a demo | `sales@arkelonnexus.com`                      |
+| Project Enquiry (`/project-enquiry`)                              | `projects@arkelonnexus.com`                   |
+| Talk To Sales (product enquiry)                                   | `sales@arkelonnexus.com`                      |
 
 Dependency versions are pinned exactly in `package.json`.
 
@@ -52,7 +58,7 @@ The contact form, the Talk To Sales form and the blog admin links are sent throu
 | Contact: "General enquiry"           | `info@arkelonnexus.com`     |
 | Contact: "Project or survey request" | `projects@arkelonnexus.com` |
 | Contact: "Equipment and sales"       | `sales@arkelonnexus.com`    |
-| Talk To Sales (product inquiry)      | `sales@arkelonnexus.com`    |
+| Talk To Sales (product enquiry)      | `sales@arkelonnexus.com`    |
 
 Replying to a submission answers the visitor directly (their address is set as Reply-To). Inboxes and topics live in [src/config/contact.ts](src/config/contact.ts) and [src/lib/forms/enquiry-topics.ts](src/lib/forms/enquiry-topics.ts). Forms have a hidden spam trap and a per-visitor rate limit.
 

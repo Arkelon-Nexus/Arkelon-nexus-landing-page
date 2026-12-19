@@ -57,7 +57,7 @@ function getTransport(settings: NonNullable<ReturnType<typeof smtpSettings>>): T
     auth: { user: settings.user, pass: settings.pass },
     connectionTimeout: TIMEOUT_MS,
     greetingTimeout: TIMEOUT_MS,
-    socketTimeout: TIMEOUT_MS * 2,
+    socketTimeout: TIMEOUT_MS,
   });
   return transport;
 }

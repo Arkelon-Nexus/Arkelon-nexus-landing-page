@@ -4,6 +4,10 @@ export interface Service {
   /** Describes the service photo (used where the photo carries meaning). */
   imageAlt: string;
   description: string;
+  /** Short teaser for the home service cards (ends with "… Learn more"). */
+  summary: string;
+  /** Bullet list on the Services page. */
+  highlights: readonly string[];
 }
 
 export interface Project {

@@ -65,6 +65,34 @@ export const homeHeroSlides = [
   },
 ] as const satisfies readonly ImageAsset[];
 
+/** Home "Industries We Serve" cards; the headline and tagline are part of each artwork. */
+export const industries = [
+  {
+    src: '/images/industries/infrastructure-and-construction',
+    alt: 'Infrastructure & Construction: precision geospatial solutions for sustainable development',
+  },
+  {
+    src: '/images/industries/oil-gas-and-energy',
+    alt: 'Oil, Gas & Energy: powering a sustainable future',
+  },
+  {
+    src: '/images/industries/water-marine-and-coastal',
+    alt: 'Water, Marine & Coastal: protecting our waters and coastlines',
+  },
+  {
+    src: '/images/industries/land-development-and-real-estate',
+    alt: 'Land Development & Real Estate: building spaces, creating value',
+  },
+  {
+    src: '/images/industries/agriculture-and-agribusiness',
+    alt: 'Agriculture & Agribusiness: cultivating growth, feeding the future',
+  },
+  {
+    src: '/images/industries/government-institutions-and-utilities',
+    alt: 'Government, Institutions & Utilities: serving public needs with precision',
+  },
+] as const satisfies readonly ImageAsset[];
+
 export const sectionMedia = {
   homeLogoCard: {
     src: '/images/sections/home-logo-card',

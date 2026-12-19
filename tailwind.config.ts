@@ -181,6 +181,8 @@ const config = {
         gutter: '1.25rem',
         'gutter-md': '2rem',
         'section-sm': '3.5rem',
+        // Distributor banner: logo column (w-56) + gap, so the benefits align with the text.
+        'distributor-offset': '16.5rem',
         section: '5rem',
         'section-lg': '9rem',
         // Header: 151px in the 1440px design; the compact value is used below `lg` (no mobile frames yet).
@@ -213,7 +215,7 @@ const config = {
         // Legal pages: "On this page" list | policy text.
         legal: '14rem minmax(0, 1fr)',
         // Distributor banner: logo | text | button.
-        distributor: 'auto minmax(0, 1fr) auto',
+        distributor: 'auto minmax(0, 1fr)',
         // Contact details: the left column (Call / Email) holds the long addresses.
         'contact-info': 'minmax(0, 1.1fr) minmax(0, 1fr)',
         // Admin post editor: writing area | settings sidebar.
@@ -227,9 +229,10 @@ const config = {
 
       // Image slot proportions, measured from the design.
       aspectRatio: {
-        'hero-slide': '1440 / 765',
+        'hero-slide': '1440 / 765', // home hero slides (text is part of the artwork)
         'footer-logo': '516 / 270', // horizontal footer logo
-        'distributor-logo': '462 / 84', // Singular XYZ wordmark // home hero slides (text is part of the artwork)
+        'distributor-logo': '462 / 84', // Singular XYZ wordmark
+        industry: '720 / 312', // home "Industries We Serve" cards
         // Service photos are shown whole (home tiles and the Services page).
         'service-photo': '912 / 896',
         'logo-card': '960 / 668', // home "Who Are We?" logo card

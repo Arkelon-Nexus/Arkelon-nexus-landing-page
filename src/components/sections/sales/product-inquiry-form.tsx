@@ -5,8 +5,8 @@ import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 
 import { FormStatus, HoneypotField } from '@/components/forms/form-status';
+import { SubmitButton } from '@/components/forms/submit-button';
 import { useFormSubmit } from '@/components/forms/use-form-submit';
-import { Button } from '@/components/ui/button';
 import { countryNames, DEFAULT_COUNTRY } from '@/constants/countries';
 import { submitInquiryAction } from '@/lib/forms/actions';
 
@@ -28,7 +28,7 @@ const choiceClassName = 'flex min-h-11 items-center gap-2 text-body-large text-m
 const boxClassName = 'size-4 shrink-0 accent-primary';
 
 /**
- * Product inquiry ("Talk To Sales"), sent through the site's mail server to the
+ * Product enquiry ("Talk To Sales"), sent through the site's mail server to the
  * sales inbox. `?category=<slug>` (from a product card) pre-ticks that category and
  * `?product=` names the product.
  */
@@ -229,15 +229,7 @@ export function ProductInquiryForm({ categories }: ProductInquiryFormProps) {
       </div>
 
       <div className="sm:col-span-2">
-        <Button
-          type="submit"
-          variant="accent"
-          size="lg"
-          disabled={isPending}
-          className="mt-4 rounded-card"
-        >
-          {isPending ? 'Sending…' : 'Submit'}
-        </Button>
+        <SubmitButton isPending={isPending} className="mt-4 rounded-card" />
         <FormStatus state={state} className="mt-4" />
       </div>
     </form>

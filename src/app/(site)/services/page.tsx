@@ -1,4 +1,5 @@
 import { ServiceListSection } from '@/components/sections/services/service-list-section';
+import { CtaSection } from '@/components/sections/shared/cta-section';
 import { PageHero } from '@/components/sections/shared/page-hero';
 import { routes } from '@/config/navigation';
 import { heroMedia } from '@/content/media';
@@ -16,6 +17,7 @@ export default function ServicesPage() {
     <>
       <PageHero title="Our Services" image={heroMedia.services} />
       <ServiceListSection />
+      <CtaSection />
     </>
   );
 }

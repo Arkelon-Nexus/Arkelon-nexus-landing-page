@@ -28,7 +28,7 @@ export async function generateMetadata(
     .map((product) => product.name);
 
   return createPageMetadata({
-    title: `${category.heading} | Products/Equipment`,
+    title: `${category.heading} | Products & Equipment`,
     description: `${category.heading} equipment supplied and supported by Arkelon Nexus Limited, including ${productNames.join(', ')}.`,
     path: productCategoryHref(category.slug),
   });
@@ -46,11 +46,11 @@ export default async function ProductCategoryPage(props: PageProps<'/products/[c
   return (
     <>
       <PageHero
-        title="Products/Equipment"
+        title="Products & Equipment"
         image={heroImage}
         breadcrumbs={[
           { label: 'Home', href: routes.home },
-          { label: 'Products/Equipment', href: routes.products },
+          { label: 'Products & Equipment', href: routes.products },
           { label: category.title },
         ]}
       />

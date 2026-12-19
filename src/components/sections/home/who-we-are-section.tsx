@@ -5,7 +5,7 @@ import { MediaFrame } from '@/components/ui/media-frame';
 import { Section } from '@/components/ui/section';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { routes } from '@/config/navigation';
-import { homeIntroParagraphs } from '@/content/company';
+import { homeIntroParagraphs, homeIntroTitle } from '@/content/company';
 import { sectionMedia } from '@/content/media';
 
 import { Prose } from '../shared/prose';
@@ -15,7 +15,7 @@ export function WhoWeAreSection() {
     <Section id="who-we-are" tone="subtle" spacing="lg" aria-labelledby="who-we-are-title">
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal from="left">
-          <SectionHeading id="who-we-are-title" title="Who Are We?" />
+          <SectionHeading id="who-we-are-title" title={homeIntroTitle} />
           <Prose
             paragraphs={homeIntroParagraphs}
             className="mt-8 lg:mt-12"
@@ -23,9 +23,8 @@ export function WhoWeAreSection() {
               <AppLink
                 href={routes.about}
                 className="whitespace-nowrap font-medium text-primary hover:underline"
-                aria-label="Read more about Arkelon Nexus"
               >
-                Read more
+                Discover Who We Are <span aria-hidden="true">→</span>
               </AppLink>
             }
           />

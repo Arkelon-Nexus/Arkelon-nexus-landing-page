@@ -9,6 +9,7 @@ export const routes = {
   contact: '/contact',
   blog: '/blog',
   talkToSales: '/talk-to-sales',
+  projectEnquiry: '/project-enquiry',
   privacy: '/privacy-policy',
   cookies: '/cookie-policy',
   terms: '/terms-of-use',
@@ -37,13 +38,17 @@ export const mainNavigation: readonly NavLink[] = [
   { label: 'Home', href: routes.home },
   { label: 'About Us', href: routes.about },
   { label: 'Our Services', href: routes.services },
-  { label: 'Products/Equipment', href: routes.products },
+  { label: 'Products & Equipment', href: routes.products },
   { label: 'Projects', href: routes.projects },
   { label: 'Blog', href: routes.blog },
   { label: 'Contact Us', href: routes.contact },
 ];
 
-function contactTopicHref(topic: string): string {
+/** The company profile download. Add the PDF at public/documents/ to show the footer link. */
+export const corporateResourceHref = '/documents/arkelon-nexus-company-profile.pdf';
+
+/** Contact form with a subject preselected (e.g. "Request a demo"). */
+export function contactTopicHref(topic: string): string {
   return `${routes.contact}?topic=${topic}#contact-form`;
 }
 
@@ -55,7 +60,7 @@ export const footerNavigation: readonly NavLinkGroup[] = [
       { label: 'Home', href: routes.home },
       { label: 'About Us', href: routes.about },
       { label: 'Our Services', href: routes.services },
-      { label: 'Products/ Equipment', href: routes.products },
+      { label: 'Products & Equipment', href: routes.products },
       { label: 'Projects', href: routes.projects },
       { label: 'Blogs & News', href: routes.blog },
       { label: 'Contact Us', href: routes.contact },
@@ -68,7 +73,8 @@ export const footerNavigation: readonly NavLinkGroup[] = [
       { label: 'Request Equipment Pricing', href: routes.talkToSales },
       { label: 'Technical Support', href: contactTopicHref('support') },
       { label: 'Partnership Opportunities', href: contactTopicHref('partnership') },
-      { label: 'Corporate Resource', href: contactTopicHref('corporate') },
+      { label: 'Request a Demo', href: contactTopicHref('demo') },
+      { label: 'Corporate Resource', href: corporateResourceHref, download: true },
     ],
   },
 ];

@@ -1,33 +1,15 @@
 import { contactDetails } from '@/config/contact';
 
-/** Contact-form topics and the inbox each one is delivered to. */
+/**
+ * Contact-form subjects and the inbox each one is delivered to. Project requests have
+ * their own Project Enquiry form (projects@); corporate resources are a download.
+ */
 export const enquiryTopics = [
   { value: 'general', label: 'General enquiry', inbox: contactDetails.email },
-  {
-    value: 'project',
-    label: 'Project or survey request',
-    inbox: contactDetails.projectsEmail,
-  },
-  {
-    value: 'equipment',
-    label: 'Equipment and sales',
-    inbox: contactDetails.salesEmail,
-  },
-  {
-    value: 'support',
-    label: 'Technical support',
-    inbox: contactDetails.salesEmail,
-  },
-  {
-    value: 'partnership',
-    label: 'Partnership opportunities',
-    inbox: contactDetails.email,
-  },
-  {
-    value: 'corporate',
-    label: 'Corporate resources',
-    inbox: contactDetails.email,
-  },
+  { value: 'equipment', label: 'Equipment and sales', inbox: contactDetails.salesEmail },
+  { value: 'support', label: 'Technical support', inbox: contactDetails.salesEmail },
+  { value: 'partnership', label: 'Partnership opportunities', inbox: contactDetails.email },
+  { value: 'demo', label: 'Request a demo', inbox: contactDetails.salesEmail },
 ] as const;
 
 export type EnquiryTopic = (typeof enquiryTopics)[number]['value'];
@@ -39,3 +21,14 @@ export function isEnquiryTopic(value: string | null): value is EnquiryTopic {
 export function findEnquiryTopic(value: string) {
   return enquiryTopics.find((topic) => topic.value === value) ?? enquiryTopics[0];
 }
+
+/** Sectors for the Project Enquiry form (the "Industries We Serve" on the home page). */
+export const projectSectors = [
+  'Infrastructure & Construction',
+  'Oil, Gas & Energy',
+  'Water, Marine & Coastal',
+  'Land Development & Real Estate',
+  'Agriculture & Agribusiness',
+  'Government, Institutions & Utilities',
+  'Other',
+] as const;

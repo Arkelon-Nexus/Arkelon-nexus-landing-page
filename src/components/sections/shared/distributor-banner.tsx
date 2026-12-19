@@ -1,17 +1,27 @@
+import { BadgeCheck, GraduationCap, Headset, ShieldCheck, type LucideIcon } from 'lucide-react';
+
 import { Reveal } from '@/components/motion/reveal';
 import { ButtonLink } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
 import { MediaFrame } from '@/components/ui/media-frame';
+import { routes } from '@/config/navigation';
 import { partners } from '@/content/media';
 
 interface DistributorBannerProps {
-  /** Where "Explore Catalogue" goes: the Products page, or the category grid on it. */
+  /** Where "Discover Our Technologies" goes: the Products page, or its category grid. */
   catalogueHref: string;
 }
 
+const benefits: readonly { label: string; icon: LucideIcon }[] = [
+  { label: 'Genuine Technology', icon: BadgeCheck },
+  { label: 'Manufacturer Warranty', icon: ShieldCheck },
+  { label: 'Professional Training', icon: GraduationCap },
+  { label: 'After-Sales Support', icon: Headset },
+];
+
 /**
- * "Official authorised distributor" card for Singular XYZ, shown under the home and
- * Products heroes.
+ * "Strategic technology partnership" card for Singular XYZ, shown under the home and
+ * Products & Equipment heroes.
  */
 export function DistributorBanner({ catalogueHref }: DistributorBannerProps) {
   const singularXyz = partners[0];
@@ -20,37 +30,60 @@ export function DistributorBanner({ catalogueHref }: DistributorBannerProps) {
     <section aria-labelledby="distributor-title" className="py-10 lg:py-12">
       <Container>
         <Reveal from="bottom">
-          <div className="grid items-center gap-6 rounded-card border-l-8 border-primary-strong bg-surface-raised p-6 shadow-raised sm:p-8 md:grid-cols-distributor md:gap-8">
-            {singularXyz ? (
-              <MediaFrame
-                image={singularXyz.image}
-                sizes="220px"
-                fit="contain"
-                className="aspect-distributor-logo w-44 lg:w-52"
-              />
-            ) : null}
-            <div>
-              <p className="inline-block rounded-full bg-accent-warm/10 px-3 py-1 text-label-large uppercase tracking-wide text-accent-warm">
-                Official authorised distributor
-              </p>
-              <h2
-                id="distributor-title"
-                className="mt-3 text-title-large font-bold text-heading lg:text-headline-small lg:font-bold"
-              >
-                Exclusive authorised distributor of Singular XYZ products in Nigeria
-              </h2>
-              <p className="mt-2 text-body-medium text-body">
-                Genuine GNSS, optical laser &amp; precision agriculture solutions with full OEM
-                warranty
-              </p>
+          <div className="rounded-card border-l-8 border-primary-strong bg-surface-raised p-6 shadow-raised sm:p-8 lg:p-10">
+            <div className="grid items-center gap-6 md:grid-cols-distributor md:gap-10">
+              {singularXyz ? (
+                <MediaFrame
+                  image={singularXyz.image}
+                  sizes="240px"
+                  fit="contain"
+                  className="aspect-distributor-logo w-44 lg:w-56"
+                />
+              ) : null}
+              <div>
+                <p className="inline-block rounded-full bg-secondary px-3 py-1 text-label-large uppercase tracking-wide text-primary">
+                  Strategic technology partnership
+                </p>
+                <h2
+                  id="distributor-title"
+                  className="mt-3 text-title-large font-bold text-heading lg:text-headline-small lg:font-bold"
+                >
+                  Bringing Global Innovation Closer to You.
+                </h2>
+                <p className="mt-2 text-body-medium font-medium text-heading">
+                  Nigeria&apos;s Exclusive Authorised Distributor of SingularXYZ Products &amp;
+                  Solutions.
+                </p>
+                <p className="mt-2 text-body-medium text-body">
+                  Through our partnership with SingularXYZ, we empower professionals, businesses and
+                  industries with advanced geospatial technologies, practical expertise and reliable
+                  local support.
+                </p>
+              </div>
             </div>
-            <ButtonLink
-              href={catalogueHref}
-              variant="strong"
-              className="justify-self-start md:justify-self-end"
-            >
-              Explore Catalogue
-            </ButtonLink>
+
+            <div className="mt-6 border-t border-border pt-6 md:ml-distributor-offset">
+              <ul className="grid gap-4 sm:grid-cols-2 sm:gap-x-12">
+                {benefits.map(({ label, icon: Icon }) => (
+                  <li key={label} className="flex items-center gap-3 text-body-medium text-body">
+                    <Icon aria-hidden="true" className="size-5 shrink-0 text-accent-green" />
+                    {label}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex flex-wrap gap-4">
+                <ButtonLink href={catalogueHref} variant="strong">
+                  Discover Our Technologies
+                </ButtonLink>
+                <ButtonLink
+                  href={routes.contact}
+                  variant="ghost"
+                  className="border border-border-strong"
+                >
+                  Talk to Our Experts
+                </ButtonLink>
+              </div>
+            </div>
           </div>
         </Reveal>
       </Container>

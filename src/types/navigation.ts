@@ -2,6 +2,8 @@
 export interface NavLink {
   label: string;
   href: string;
+  /** A file to download rather than a page; shown only once the file exists in /public. */
+  download?: boolean;
 }
 
 /** A titled group of links, as rendered in multi-column footers. */
