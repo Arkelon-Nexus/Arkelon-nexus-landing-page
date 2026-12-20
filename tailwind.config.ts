@@ -231,6 +231,7 @@ const config = {
       aspectRatio: {
         'hero-slide': '1440 / 765', // home hero slides (text is part of the artwork)
         'distributor-logo': '462 / 84', // Singular XYZ wordmark
+        'logo-mark': '142 / 134', // compass mark from the logo
         industry: '720 / 312', // home "Industries We Serve" cards
         // Service photos are shown whole (home tiles and the Services page).
         'service-photo': '912 / 896',
