@@ -36,11 +36,11 @@ export function Footer() {
             className="w-fit rounded-control transition-transform duration-base hover:-translate-y-1"
           >
             <MediaFrame
-              image={brandMedia.footerLogo}
+              image={brandMedia.logoInverse}
               decorative
               fit="contain"
-              sizes="260px"
-              className="aspect-footer-logo w-56 lg:w-64"
+              sizes="160px"
+              className="aspect-square w-32 lg:w-36"
             />
           </AppLink>
 

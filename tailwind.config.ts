@@ -230,7 +230,6 @@ const config = {
       // Image slot proportions, measured from the design.
       aspectRatio: {
         'hero-slide': '1440 / 765', // home hero slides (text is part of the artwork)
-        'footer-logo': '516 / 270', // horizontal footer logo
         'distributor-logo': '462 / 84', // Singular XYZ wordmark
         industry: '720 / 312', // home "Industries We Serve" cards
         // Service photos are shown whole (home tiles and the Services page).

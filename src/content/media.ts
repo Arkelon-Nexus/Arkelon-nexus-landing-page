@@ -9,8 +9,8 @@ import type { ImageAsset } from '@/types/media';
 
 export const brandMedia = {
   logo: { src: '/logos/arkelon-nexus-logo', alt: 'Arkelon Nexus Limited' },
-  /** Horizontal logo drawn on the footer blue (#1638a7), so it blends into the footer. */
-  footerLogo: { src: '/logos/arkelon-nexus-footer', alt: 'Arkelon Nexus Limited' },
+  /** Same logo with the "ARKELON NEXUS LIMITED" text in white, for the blue footer. */
+  logoInverse: { src: '/logos/arkelon-nexus-logo-inverse', alt: 'Arkelon Nexus Limited' },
 } satisfies Record<string, ImageAsset>;
 
 /** Page hero backgrounds. Decorative (the page title carries the meaning). */
