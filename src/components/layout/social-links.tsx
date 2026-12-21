@@ -40,7 +40,7 @@ export function SocialLinks({ tone = 'default', className }: SocialLinksProps) {
   if (published.length === 0) return null;
 
   return (
-    <ul className={clsx('flex flex-wrap items-center gap-6', className)}>
+    <ul className={clsx('flex flex-wrap items-center gap-3', className)}>
       {published.map((link) => {
         const iconSrc = resolveAssetSrc(socialIcon(link.platform, link.label).src);
         return (

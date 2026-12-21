@@ -188,6 +188,7 @@ const config = {
         // Header: 151px in the 1440px design; the compact value is used below `lg` (no mobile frames yet).
         'nav-height': '9.4375rem',
         'nav-height-compact': '4.5rem',
+        'nav-height-md': '5rem', // tablets (md), still using the menu button
         // Hero bands measured from the design: home 765px, inner pages 562px.
         'hero-home': '47.8125rem',
         'hero-page': '35.125rem',
@@ -231,7 +232,7 @@ const config = {
       aspectRatio: {
         'hero-slide': '1440 / 765', // home hero slides (text is part of the artwork)
         'distributor-logo': '462 / 84', // Singular XYZ wordmark
-        'logo-mark': '142 / 134', // compass mark from the logo
+        'footer-logo': '401 / 254', // footer logo
         industry: '720 / 312', // home "Industries We Serve" cards
         // Service photos are shown whole (home tiles and the Services page).
         'service-photo': '912 / 896',

@@ -1,7 +1,6 @@
 export interface SiteConfig {
   /** Registered company name, used in titles, metadata and the copyright line. */
   name: string;
-  rcNumber: string;
   /** Brand tagline shown on the logo and hero. */
   tagline: string;
   /** Default meta description. */

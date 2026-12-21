@@ -29,35 +29,41 @@ export function Footer() {
   return (
     <footer data-surface="inverse" className="bg-background-inverse text-body-inverse">
       <Container className="pb-8 pt-section-sm">
-        <div className="grid gap-10 lg:grid-cols-footer lg:items-center lg:gap-16">
-          <AppLink
-            href={routes.home}
-            aria-label={`${siteConfig.name} home`}
-            className="flex w-fit items-center gap-3 rounded-control transition-transform duration-base hover:-translate-y-1"
-          >
-            <MediaFrame
-              image={brandMedia.logoMark}
-              decorative
-              fit="contain"
-              sizes="120px"
-              className="aspect-logo-mark w-20 shrink-0 lg:w-24"
-            />
-            {/* Live text (not baked into the image) so it stays sharp and readable on the blue. */}
-            <span className="flex flex-col">
-              <span className="text-title-large font-bold uppercase leading-tight tracking-wide text-heading-inverse">
-                Arkelon
-                <br />
-                Nexus
-                <br />
-                Limited
-              </span>
-              <span className="mt-1 text-label-medium font-medium text-heading-inverse">
-                RC: {siteConfig.rcNumber}
-              </span>
-            </span>
-          </AppLink>
+        <div className="grid gap-10 lg:grid-cols-footer lg:gap-16">
+          {/* Logo with the professional bodies underneath, as one column. */}
+          <div className="flex flex-col items-center gap-6 sm:items-start lg:items-center lg:self-start">
+            <AppLink
+              href={routes.home}
+              aria-label={`${siteConfig.name} home`}
+              className="w-fit rounded-control transition-transform duration-base hover:-translate-y-1"
+            >
+              {/* The footer version of the logo, drawn on the footer blue (#1638a7). */}
+              <MediaFrame
+                image={brandMedia.footerLogo}
+                decorative
+                fit="contain"
+                sizes="(min-width: 1024px) 320px, 260px"
+                className="aspect-footer-logo w-64 lg:w-80"
+              />
+            </AppLink>
+            <div className="flex flex-col items-center">
+              <ul
+                aria-labelledby="footer-memberships"
+                className="flex flex-wrap justify-center gap-3"
+              >
+                {memberships.map((body) => (
+                  <li key={body.slug} className="bg-surface p-1 shadow-card">
+                    <LinkedMediaItem item={body} sizes="72px" className="size-14 lg:size-16" />
+                  </li>
+                ))}
+              </ul>
+              <p id="footer-memberships" className="mt-3 text-body-medium text-body-inverse">
+                Professional &amp; Regulatory Bodies
+              </p>
+            </div>
+          </div>
 
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-footer-links lg:gap-12">
+          <div className="grid gap-10 sm:grid-cols-2 lg:gap-12 xl:grid-cols-footer-links">
             {footerNavigation.map((group) => (
               <nav key={group.title} aria-label={group.title}>
                 <h2 className="text-title-large font-medium text-heading-inverse">{group.title}</h2>
@@ -80,7 +86,7 @@ export function Footer() {
               </nav>
             ))}
 
-            <div className="sm:col-span-2 lg:col-span-1">
+            <div className="sm:col-span-2 xl:col-span-1">
               <h2 className="text-title-large font-medium text-heading-inverse">Contact</h2>
               <address className="mt-4 space-y-3 not-italic">
                 <div>
@@ -116,19 +122,6 @@ export function Footer() {
               <SocialLinks tone="inverse" className="mt-4" />
             </div>
           </div>
-        </div>
-
-        <div className="mt-10">
-          <ul aria-labelledby="footer-memberships" className="flex flex-wrap items-center gap-4">
-            {memberships.map((body) => (
-              <li key={body.slug} className="rounded-control bg-surface p-1.5 shadow-card">
-                <LinkedMediaItem item={body} sizes="64px" className="size-12 lg:size-14" />
-              </li>
-            ))}
-          </ul>
-          <p id="footer-memberships" className="mt-3 text-body-medium text-body-inverse">
-            Professional &amp; Regulatory Bodies
-          </p>
         </div>
 
         <div className="mt-8 border-t border-border-inverse/40 pt-6 text-center">

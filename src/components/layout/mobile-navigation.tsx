@@ -10,6 +10,8 @@ import { AppLink } from '@/components/ui/app-link';
 import type { NavLink } from '@/types/navigation';
 import { isActivePath } from '@/utils/navigation';
 
+import { NavLinkIcon } from './nav-link-icon';
+
 interface MobileNavigationProps {
   items: readonly NavLink[];
 }
@@ -83,12 +85,13 @@ export function MobileNavigation({ items }: MobileNavigationProps) {
                       onClick={closeMenu}
                       aria-current={isActive ? 'page' : undefined}
                       className={clsx(
-                        'block rounded-control px-3 py-3 text-body-large',
+                        'flex items-center gap-2 rounded-control px-3 py-3 text-body-large',
                         isActive
                           ? 'bg-primary text-primary-foreground'
                           : 'text-heading hover:bg-secondary',
                       )}
                     >
+                      <NavLinkIcon icon={item.icon} />
                       {item.label}
                     </AppLink>
                   </li>

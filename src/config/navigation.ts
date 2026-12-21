@@ -41,7 +41,7 @@ export const mainNavigation: readonly NavLink[] = [
   { label: 'Products & Equipment', href: routes.products },
   { label: 'Projects', href: routes.projects },
   { label: 'Blog', href: routes.blog },
-  { label: 'Contact Us', href: routes.contact },
+  { label: 'Contact Us', href: routes.contact, icon: 'phone' },
 ];
 
 /** The company profile download. Add the PDF at public/documents/ to show the footer link. */

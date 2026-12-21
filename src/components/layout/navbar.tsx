@@ -13,9 +13,9 @@ import { SiteLogo } from './site-logo';
 export function Navbar() {
   return (
     <header className="sticky top-0 z-header border-b border-border bg-background lg:static">
-      <Container className="flex h-nav-height-compact items-center justify-between gap-6 lg:h-nav-height">
+      <Container className="flex h-nav-height-compact items-center justify-between gap-6 md:h-nav-height-md lg:h-nav-height">
         <AppLink href={routes.home} className="shrink-0 rounded-control">
-          <SiteLogo eager className="h-14 w-24 lg:h-logo lg:w-32" />
+          <SiteLogo eager className="h-14 w-24 md:h-16 md:w-28 lg:h-logo lg:w-32" />
         </AppLink>
 
         <DesktopNavigation items={mainNavigation} />
