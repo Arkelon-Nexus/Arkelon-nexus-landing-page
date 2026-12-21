@@ -1,10 +1,12 @@
 import { clsx } from 'clsx';
 import { type ComponentProps } from 'react';
 
-type ContainerSize = 'default' | 'narrow';
+type ContainerSize = 'default' | 'wide' | 'narrow';
 
 const sizeClasses: Record<ContainerSize, string> = {
   default: 'max-w-container 3xl:max-w-container-wide',
+  // Uses the wide column from laptops (xl) up, e.g. the four-column footer.
+  wide: 'max-w-container xl:max-w-container-wide',
   narrow: 'max-w-container-narrow',
 };
 

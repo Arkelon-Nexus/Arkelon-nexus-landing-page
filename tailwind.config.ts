@@ -223,9 +223,10 @@ const config = {
       },
 
       gridTemplateColumns: {
-        // Footer: logo | link columns; links: Features | Services | Contact.
-        footer: 'auto 1fr',
-        'footer-links': 'auto auto 1fr',
+        // Footer: logo column | link columns.
+        footer: 'auto minmax(0, 1fr)',
+        // Footer link columns: Quick Link | Business Enquiries | Contact (spare width spread between them).
+        'footer-links': 'repeat(3, auto)',
         // Legal pages: "On this page" list | policy text.
         legal: '14rem minmax(0, 1fr)',
         // Distributor banner: logo | text | button.
