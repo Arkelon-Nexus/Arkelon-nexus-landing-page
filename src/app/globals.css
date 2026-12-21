@@ -7,6 +7,27 @@
  * utilities backed by the tokens in tailwind.config.ts.
  */
 @layer base {
+  /*
+   * Everything is sized in rem, so raising the root size on very wide screens scales
+   * the whole site (text, spacing, content width) instead of leaving a laptop-sized
+   * column in the middle of a 2K/4K display.
+   */
+  @media (min-width: theme('screens.3xl')) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  @media (min-width: theme('screens.4xl')) {
+    html {
+      font-size: 137.5%;
+    }
+  }
+  @media (min-width: theme('screens.5xl')) {
+    html {
+      font-size: 200%;
+    }
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;

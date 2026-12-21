@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 
 import { FormStatus, HoneypotField } from '@/components/forms/form-status';
+import { PhoneField } from '@/components/forms/phone-field';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { useFormSubmit } from '@/components/forms/use-form-submit';
 import { countryNames, DEFAULT_COUNTRY } from '@/constants/countries';
@@ -147,14 +148,7 @@ export function ProductInquiryForm({ categories }: ProductInquiryFormProps) {
         <label htmlFor="inquiry-phone" className={labelClassName}>
           Phone
         </label>
-        <input
-          id="inquiry-phone"
-          name="phone"
-          type="tel"
-          autoComplete="tel"
-          placeholder="Phone"
-          className={fieldClassName}
-        />
+        <PhoneField id="inquiry-phone" fieldClassName={fieldClassName} />
       </div>
 
       <div>

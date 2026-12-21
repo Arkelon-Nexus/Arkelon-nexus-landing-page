@@ -4,15 +4,16 @@ import { ChevronDown } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 
 import { FormStatus, HoneypotField } from '@/components/forms/form-status';
+import { PhoneField } from '@/components/forms/phone-field';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { useFormSubmit } from '@/components/forms/use-form-submit';
 import { submitContactAction } from '@/lib/forms/actions';
 import { enquiryTopics, isEnquiryTopic } from '@/lib/forms/enquiry-topics';
 
 interface FieldDefinition {
-  name: 'name' | 'email' | 'phone';
+  name: 'name' | 'email';
   label: string;
-  type: 'text' | 'email' | 'tel';
+  type: 'text' | 'email';
   autoComplete: string;
   required: boolean;
 }
@@ -20,7 +21,6 @@ interface FieldDefinition {
 const inputFields: readonly FieldDefinition[] = [
   { name: 'name', label: 'Name', type: 'text', autoComplete: 'name', required: true },
   { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', required: true },
-  { name: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel', required: false },
 ];
 
 const fieldClassName =
@@ -68,6 +68,13 @@ export function ContactForm() {
           ) : null}
         </div>
       ))}
+
+      <div>
+        <label htmlFor="contact-phone" className="sr-only">
+          Phone
+        </label>
+        <PhoneField id="contact-phone" fieldClassName={`${fieldClassName} h-14`} />
+      </div>
 
       <div className="relative">
         <label htmlFor="contact-subject" className="sr-only">

@@ -55,6 +55,10 @@ const config = {
       lg: '1024px',
       xl: '1280px',
       '2xl': '1536px',
+      // Large desktop monitors, 1440p/ultrawide and 4K screens.
+      '3xl': '1920px',
+      '4xl': '2560px',
+      '5xl': '3840px',
     },
     extend: {
       colors: {
@@ -141,6 +145,11 @@ const config = {
         'headline-medium': ['1.75rem', { lineHeight: '2.25rem', fontWeight: '400' }],
         'headline-small': ['1.5rem', { lineHeight: '2rem', fontWeight: '400' }],
         'title-large': ['1.375rem', { lineHeight: '1.75rem', fontWeight: '400' }],
+        // Header links from 1920px up: one step above body-large so the links fill the wider header.
+        'nav-wide': [
+          '1.125rem',
+          { lineHeight: '1.75rem', letterSpacing: '0.03125rem', fontWeight: '400' },
+        ],
         'title-medium': [
           '1rem',
           { lineHeight: '1.5rem', letterSpacing: '0.009375rem', fontWeight: '500' },
@@ -198,6 +207,8 @@ const config = {
         'hero-compact': '26rem',
         // Header logo: ~92px square in the design.
         logo: '5.75rem',
+        // Larger header logo from 1920px up, so it keeps pace with the wider header.
+        'logo-wide': '7.5rem',
         // Contact page map: 595px tall in the design.
         map: '37.1875rem',
       },
@@ -205,6 +216,8 @@ const config = {
       maxWidth: {
         // 1128px content column (156px side margins at 1440px) + 2 × 32px gutters.
         container: '74.5rem',
+        // Wider content column from 1920px up (the root font size also grows there).
+        'container-wide': '90rem',
         'container-narrow': '48rem',
         prose: '65ch',
       },
@@ -232,7 +245,7 @@ const config = {
       aspectRatio: {
         'hero-slide': '1440 / 765', // home hero slides (text is part of the artwork)
         'distributor-logo': '462 / 84', // Singular XYZ wordmark
-        'footer-logo': '401 / 254', // footer logo
+        'footer-logo': '374 / 227', // footer logo
         industry: '720 / 312', // home "Industries We Serve" cards
         // Service photos are shown whole (home tiles and the Services page).
         'service-photo': '912 / 896',

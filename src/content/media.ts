@@ -144,13 +144,15 @@ export const partners: readonly LinkedMedia[] = [
 ];
 
 /** Professional bodies the company belongs to (shown as badges in the footer). */
-export const memberships: readonly LinkedMedia[] = [
+export const memberships: readonly (LinkedMedia & { role: string })[] = [
   {
     slug: 'nis',
+    role: 'Professional institution',
     image: { src: '/logos/partners/nis', alt: 'Nigerian Institution of Surveyors' },
   },
   {
     slug: 'appsn',
+    role: 'Professional association',
     image: {
       src: '/logos/partners/appsn',
       alt: 'Association of Private Practicing Surveyors of Nigeria',
@@ -158,6 +160,7 @@ export const memberships: readonly LinkedMedia[] = [
   },
   {
     slug: 'surcon',
+    role: 'Statutory regulator',
     image: { src: '/logos/partners/surcon', alt: 'Surveyors Council of Nigeria' },
   },
 ];

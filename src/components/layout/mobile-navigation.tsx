@@ -91,8 +91,8 @@ export function MobileNavigation({ items }: MobileNavigationProps) {
                           : 'text-heading hover:bg-secondary',
                       )}
                     >
-                      <NavLinkIcon icon={item.icon} />
                       {item.label}
+                      <NavLinkIcon icon={item.icon} />
                     </AppLink>
                   </li>
                 );

@@ -3,6 +3,7 @@
 import { headers } from 'next/headers';
 
 import { contactDetails } from '@/config/contact';
+import { dialCodes } from '@/constants/countries';
 import { productCategories } from '@/content/products';
 import { services } from '@/content/services';
 import { createThrottle } from '@/lib/auth/throttle';
@@ -32,6 +33,17 @@ function field(formData: FormData, name: string, max = MAX_FIELD): string {
 /** Single-line value: no newlines (used in the subject). */
 function line(value: string): string {
   return value.replace(/\s+/g, ' ');
+}
+
+/** Joins the country-code dropdown and the number, e.g. "+234 8012345678". */
+function phoneNumber(formData: FormData): string {
+  const number = line(field(formData, 'phone', 30)).replace(/[^\d\s()+-]/g, '');
+  if (!number) return '';
+  if (number.startsWith('+')) return number;
+  const iso = field(formData, 'phoneCountry', 2);
+  const dial = dialCodes.find((country) => country.iso === iso)?.dial ?? '';
+  // Drop the trunk "0" written in local format (0801… → +234 801…).
+  return dial ? `${dial} ${number.replace(/^0+/, '')}` : number;
 }
 
 async function visitorKey(): Promise<string> {
@@ -67,7 +79,7 @@ export async function submitContactAction(formData: FormData): Promise<FormState
 
   const name = line(field(formData, 'name'));
   const email = field(formData, 'email');
-  const phone = line(field(formData, 'phone'));
+  const phone = phoneNumber(formData);
   const message = field(formData, 'message', MAX_MESSAGE);
   // The Subject dropdown picks the topic (and so the inbox).
   const topic = findEnquiryTopic(field(formData, 'subject'));
@@ -113,7 +125,7 @@ export async function submitInquiryAction(formData: FormData): Promise<FormState
   const email = field(formData, 'email');
   const customerType = field(formData, 'customerType') === 'company' ? 'Company' : 'Individual';
   const company = line(field(formData, 'company'));
-  const phone = line(field(formData, 'phone'));
+  const phone = phoneNumber(formData);
   const city = line(field(formData, 'city'));
   const country = line(field(formData, 'country'));
   const comments = field(formData, 'comments', MAX_MESSAGE);

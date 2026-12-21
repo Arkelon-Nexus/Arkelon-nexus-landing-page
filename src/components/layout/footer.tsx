@@ -31,7 +31,7 @@ export function Footer() {
       <Container className="pb-8 pt-section-sm">
         <div className="grid gap-10 lg:grid-cols-footer lg:gap-16">
           {/* Logo with the professional bodies underneath, as one column. */}
-          <div className="flex flex-col items-center gap-6 sm:items-start lg:items-center lg:self-start">
+          <div className="flex flex-col items-start gap-6 lg:items-center lg:self-start">
             <AppLink
               href={routes.home}
               aria-label={`${siteConfig.name} home`}
@@ -46,24 +46,24 @@ export function Footer() {
                 className="aspect-footer-logo w-64 lg:w-80"
               />
             </AppLink>
-            <div className="flex flex-col items-center">
-              <ul
-                aria-labelledby="footer-memberships"
-                className="flex flex-wrap justify-center gap-3"
-              >
-                {memberships.map((body) => (
-                  <li key={body.slug} className="bg-surface p-1 shadow-card">
+            <ul
+              aria-label="Professional and regulatory bodies"
+              className="flex flex-wrap items-start gap-4 lg:justify-center"
+            >
+              {memberships.map((body) => (
+                <li key={body.slug} className="flex w-20 flex-col items-center text-center lg:w-24">
+                  <span className="bg-surface p-1 shadow-card">
                     <LinkedMediaItem item={body} sizes="72px" className="size-14 lg:size-16" />
-                  </li>
-                ))}
-              </ul>
-              <p id="footer-memberships" className="mt-3 text-body-medium text-body-inverse">
-                Professional &amp; Regulatory Bodies
-              </p>
-            </div>
+                  </span>
+                  <span className="mt-2 text-label-medium leading-tight text-body-inverse">
+                    {body.role}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-2 lg:gap-12 xl:grid-cols-footer-links">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:gap-12 xl:grid-cols-footer-links">
             {footerNavigation.map((group) => (
               <nav key={group.title} aria-label={group.title}>
                 <h2 className="text-title-large font-medium text-heading-inverse">{group.title}</h2>
@@ -86,7 +86,7 @@ export function Footer() {
               </nav>
             ))}
 
-            <div className="sm:col-span-2 xl:col-span-1">
+            <div className="col-span-2 xl:col-span-1">
               <h2 className="text-title-large font-medium text-heading-inverse">Contact</h2>
               <address className="mt-4 space-y-3 not-italic">
                 <div>

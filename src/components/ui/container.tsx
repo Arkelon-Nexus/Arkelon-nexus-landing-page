@@ -4,7 +4,7 @@ import { type ComponentProps } from 'react';
 type ContainerSize = 'default' | 'narrow';
 
 const sizeClasses: Record<ContainerSize, string> = {
-  default: 'max-w-container',
+  default: 'max-w-container 3xl:max-w-container-wide',
   narrow: 'max-w-container-narrow',
 };
 
