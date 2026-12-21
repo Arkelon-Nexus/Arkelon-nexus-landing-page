@@ -33,23 +33,27 @@ export function Footer() {
           <AppLink
             href={routes.home}
             aria-label={`${siteConfig.name} home`}
-            className="flex w-fit flex-col items-center rounded-control text-center transition-transform duration-base hover:-translate-y-1"
+            className="flex w-fit items-center gap-3 rounded-control transition-transform duration-base hover:-translate-y-1"
           >
             <MediaFrame
               image={brandMedia.logoMark}
               decorative
               fit="contain"
               sizes="120px"
-              className="aspect-logo-mark w-24 lg:w-28"
+              className="aspect-logo-mark w-20 shrink-0 lg:w-24"
             />
             {/* Live text (not baked into the image) so it stays sharp and readable on the blue. */}
-            <span className="mt-2 text-title-large font-bold uppercase leading-tight tracking-wide text-heading-inverse">
-              Arkelon Nexus
-              <br />
-              Limited
-            </span>
-            <span className="mt-1 text-label-medium font-medium text-heading-inverse">
-              RC: {siteConfig.rcNumber}
+            <span className="flex flex-col">
+              <span className="text-title-large font-bold uppercase leading-tight tracking-wide text-heading-inverse">
+                Arkelon
+                <br />
+                Nexus
+                <br />
+                Limited
+              </span>
+              <span className="mt-1 text-label-medium font-medium text-heading-inverse">
+                RC: {siteConfig.rcNumber}
+              </span>
             </span>
           </AppLink>
 

@@ -48,7 +48,7 @@ export const socialLinks: readonly SocialLink[] = [
     href: 'https://www.facebook.com/profile.php?id=61551208957514',
   },
   { platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/arkelon_nexus/' },
-  { platform: 'whatsapp', label: 'WhatsApp' },
+  { platform: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/2348142483478' },
   {
     platform: 'linkedin',
     label: 'LinkedIn',
