@@ -47,25 +47,37 @@ export function Footer() {
                 className="aspect-footer-logo w-64 lg:w-56 xl:w-48 2xl:w-64"
               />
             </AppLink>
-            <ul
-              aria-label="Professional and regulatory bodies"
-              className="flex flex-wrap items-start gap-4 lg:gap-3 2xl:gap-4"
-            >
-              {memberships.map((body) => (
-                <li key={body.slug} className="flex w-20 flex-col items-start xl:w-16 2xl:w-20">
-                  <span className="bg-surface p-1 shadow-card">
-                    <LinkedMediaItem
-                      item={body}
-                      sizes="72px"
-                      className="size-14 xl:size-12 2xl:size-14"
-                    />
-                  </span>
-                  <span className="mt-2 text-label-medium leading-tight text-body-inverse xl:text-label-small 2xl:text-label-medium">
-                    {body.role}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            {/* Professional & Regulatory Framework: heading centred over the three bodies. */}
+            <div className="flex flex-col items-center">
+              <h2
+                id="footer-framework"
+                className="text-center text-body-medium font-normal text-body-inverse xl:text-body-small 2xl:text-body-medium"
+              >
+                Professional &amp; Regulatory Framework
+              </h2>
+              <ul
+                aria-labelledby="footer-framework"
+                className="mt-2 flex flex-wrap items-start justify-center gap-4 lg:gap-3 2xl:gap-4"
+              >
+                {memberships.map((body) => (
+                  <li
+                    key={body.slug}
+                    className="flex w-20 flex-col items-center text-center xl:w-16 2xl:w-20"
+                  >
+                    <span className="bg-surface p-1 shadow-card">
+                      <LinkedMediaItem
+                        item={body}
+                        sizes="72px"
+                        className="size-14 xl:size-12 2xl:size-14"
+                      />
+                    </span>
+                    <span className="mt-1.5 text-body-small leading-tight text-body-inverse xl:text-label-small xl:font-normal 2xl:text-body-small">
+                      {body.role}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-footer-links lg:justify-between lg:gap-x-8 xl:gap-x-5 2xl:gap-x-10">
@@ -132,7 +144,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-border-inverse/40 pt-6 text-center">
+        <div className="mt-8 border-t border-border-inverse/40 pt-4">
+          <p className="max-w-sm text-body-small text-body-inverse lg:text-center">
+            Committed to professional ethics, applicable regulatory requirements and recognised
+            industry standards.
+          </p>
+        </div>
+
+        <div className="mt-4 text-center">
           <p className="text-body-large">
             © {currentYear} {siteConfig.name} All rights reserved
           </p>

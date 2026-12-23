@@ -17,7 +17,7 @@ import { createPageMetadata } from '@/lib/metadata';
 import { staggerDelay } from '@/utils/motion';
 
 export const metadata = createPageMetadata({
-  title: 'Blogs & News',
+  title: 'News & Insights',
   description:
     'Field guides, project stories and practical insights on surveying, GIS, hydrography, GNSS, precision agriculture and training from Arkelon Nexus Limited.',
   path: routes.blog,
@@ -44,12 +44,12 @@ export default async function BlogPage(props: PageProps<'/blog'>) {
   return (
     <>
       <PageHero
-        title="Blogs & News"
+        title="News & Insights"
         image={heroMedia.blog}
         // The artwork already has its navy overlay; a second scrim would darken it.
         scrim={false}
         size="short"
-        breadcrumbs={[{ label: 'Home', href: routes.home }, { label: 'Blogs & News' }]}
+        breadcrumbs={[{ label: 'Home', href: routes.home }, { label: 'News & Insights' }]}
       />
 
       {featured ? (

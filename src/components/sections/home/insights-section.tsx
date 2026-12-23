@@ -14,7 +14,7 @@ export function InsightsSection() {
     <Section spacing="sm" aria-labelledby="insights-title">
       <Container>
         <Reveal from="left">
-          <SectionHeading id="insights-title" title="Insights" />
+          <SectionHeading id="insights-title" title="News, Insights & Innovations" />
         </Reveal>
         <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
           {insights.map((insight, index) => (

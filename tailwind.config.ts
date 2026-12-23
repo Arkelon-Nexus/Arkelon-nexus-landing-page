@@ -222,6 +222,11 @@ const config = {
         prose: '65ch',
       },
 
+      borderWidth: {
+        // Thick brand stripe on the left of the distributor banner (Figma).
+        stripe: '1.5rem',
+      },
+
       gridTemplateColumns: {
         // Footer: logo column | link columns.
         footer: 'auto minmax(0, 1fr)',

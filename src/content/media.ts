@@ -68,20 +68,20 @@ export const homeHeroSlides = [
 /** Home "Industries We Serve" cards; the headline and tagline are part of each artwork. */
 export const industries = [
   {
+    src: '/images/industries/land-development-and-real-estate-cadastral',
+    alt: 'Land Development & Real Estate (Cadastral): building spaces, creating value',
+  },
+  {
     src: '/images/industries/infrastructure-and-construction',
     alt: 'Infrastructure & Construction: precision geospatial solutions for sustainable development',
   },
   {
+    src: '/images/industries/water-marine-coasts-and-ports',
+    alt: 'Water, Marine, Coasts & Ports: mapping our waters and coastlines',
+  },
+  {
     src: '/images/industries/oil-gas-and-energy',
     alt: 'Oil, Gas & Energy: powering a sustainable future',
-  },
-  {
-    src: '/images/industries/water-marine-and-coastal',
-    alt: 'Water, Marine & Coastal: protecting our waters and coastlines',
-  },
-  {
-    src: '/images/industries/land-development-and-real-estate',
-    alt: 'Land Development & Real Estate: building spaces, creating value',
   },
   {
     src: '/images/industries/agriculture-and-agribusiness',
@@ -147,12 +147,12 @@ export const partners: readonly LinkedMedia[] = [
 export const memberships: readonly (LinkedMedia & { role: string })[] = [
   {
     slug: 'nis',
-    role: 'Professional institution',
+    role: 'Professional Institution',
     image: { src: '/logos/partners/nis', alt: 'Nigerian Institution of Surveyors' },
   },
   {
     slug: 'appsn',
-    role: 'Professional association',
+    role: 'Professional Association',
     image: {
       src: '/logos/partners/appsn',
       alt: 'Association of Private Practicing Surveyors of Nigeria',
@@ -160,7 +160,7 @@ export const memberships: readonly (LinkedMedia & { role: string })[] = [
   },
   {
     slug: 'surcon',
-    role: 'Statutory regulator',
+    role: 'Statutory Regulator',
     image: { src: '/logos/partners/surcon', alt: 'Surveyors Council of Nigeria' },
   },
 ];
