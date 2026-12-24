@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { Mail, MapPin, Phone } from 'lucide-react';
 
+import { CookieSettings } from '@/components/consent/cookie-settings';
 import { LinkedMediaItem } from '@/components/sections/shared/linked-media-item';
 import { AppLink } from '@/components/ui/app-link';
 import { Container } from '@/components/ui/container';
@@ -16,6 +17,9 @@ import type { NavLink } from '@/types/navigation';
 import { SocialLinks } from './social-links';
 
 const linkClassName = 'text-body-medium text-body-inverse hover:underline';
+
+// Only the company-domain addresses are published in the footer (no personal Gmail).
+const footerEmails = contactDetails.emails.filter((email) => email.endsWith('@arkelonnexus.com'));
 
 // Download links (e.g. the company profile) appear only once the file is in /public.
 function isAvailable(link: NavLink): boolean {
@@ -109,7 +113,7 @@ export function Footer() {
                 <div>
                   <Mail aria-hidden="true" className="size-5" />
                   <ul className="mt-1 space-y-0.5">
-                    {contactDetails.emails.map((email) => (
+                    {footerEmails.map((email) => (
                       <li key={email}>
                         <a href={`mailto:${email}`} className={linkClassName}>
                           {email}
@@ -164,6 +168,9 @@ export function Footer() {
                   </AppLink>
                 </li>
               ))}
+              <li>
+                <CookieSettings className={linkClassName} />
+              </li>
             </ul>
           </nav>
         </div>

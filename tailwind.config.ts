@@ -195,7 +195,9 @@ const config = {
         section: '5rem',
         'section-lg': '9rem',
         // Header: 151px in the 1440px design; the compact value is used below `lg` (no mobile frames yet).
-        'nav-height': '9.4375rem',
+        // Desktop header: about 92px, per the client's 85–100px brief.
+        'nav-height': '5.75rem',
+        'top-bar': '2.5rem',
         'nav-height-compact': '4.5rem',
         'nav-height-md': '5rem', // tablets (md), still using the menu button
         // Hero bands measured from the design: home 765px, inner pages 562px.
@@ -205,10 +207,6 @@ const config = {
         'hero-short': '26.1875rem',
         // Responsive adaptation (no mobile frames): hero height on small screens.
         'hero-compact': '26rem',
-        // Header logo: ~92px square in the design.
-        logo: '5.75rem',
-        // Larger header logo from 1920px up, so it keeps pace with the wider header.
-        'logo-wide': '7.5rem',
         // Contact page map: 595px tall in the design.
         map: '37.1875rem',
       },

@@ -31,8 +31,20 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    /* Keeps anchored sections clear of the sticky header. */
-    scroll-padding-top: theme('spacing.nav-height-compact');
+    /* Keeps anchored sections clear of the sticky header (top bar + header row). */
+    scroll-padding-top: calc(theme('spacing.nav-height-compact') + theme('spacing.top-bar'));
+  }
+
+  @media (min-width: theme('screens.md')) {
+    html {
+      scroll-padding-top: calc(theme('spacing.nav-height-md') + theme('spacing.top-bar'));
+    }
+  }
+
+  @media (min-width: theme('screens.lg')) {
+    html {
+      scroll-padding-top: calc(theme('spacing.nav-height') + theme('spacing.top-bar'));
+    }
   }
 
   body {

@@ -31,6 +31,8 @@ export const contactDetails = {
     { display: '+234 811 555 5132', e164: '+2348115555132' },
     { display: '+234 814 248 3478', e164: '+2348142483478' },
   ] satisfies readonly PhoneNumber[],
+  /** Short location for the header top bar. */
+  city: 'Lagos, Nigeria',
   address: {
     lines: ['No. 3 Olorunisola Street,', 'Alade Bus Stop, Allen,', 'Ikeja, Lagos State, Nigeria.'],
     /** Compact wording for the narrow Contact Info card (3 short lines, as designed). */

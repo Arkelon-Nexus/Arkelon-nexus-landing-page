@@ -52,10 +52,10 @@ export function contactTopicHref(topic: string): string {
   return `${routes.contact}?topic=${topic}#contact-form`;
 }
 
-/** Footer link columns, as in the design ("Quick Link" and "Business Enquiries"). */
+/** Footer link columns: "Quick Links" and "Business Enquiries". */
 export const footerNavigation: readonly NavLinkGroup[] = [
   {
-    title: 'Quick Link',
+    title: 'Quick Links',
     links: [
       { label: 'Home', href: routes.home },
       { label: 'About Us', href: routes.about },
@@ -69,7 +69,8 @@ export const footerNavigation: readonly NavLinkGroup[] = [
   {
     title: 'Business Enquiries',
     links: [
-      { label: 'Request a Quotation', href: routes.talkToSales },
+      // Project quotations go to the project enquiry form (projects@); pricing stays with sales.
+      { label: 'Request a Quotation', href: routes.projectEnquiry },
       { label: 'Request Equipment Pricing', href: routes.talkToSales },
       { label: 'Technical Support', href: contactTopicHref('support') },
       { label: 'Partnership Opportunities', href: contactTopicHref('partnership') },

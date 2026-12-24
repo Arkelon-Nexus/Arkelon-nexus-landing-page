@@ -5,3 +5,8 @@
 export function buildGoogleMapsEmbedUrl(query: string, zoom = 15): string {
   return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${zoom}&output=embed`;
 }
+
+/** Ordinary Google Maps search link (opens the full map; no embed, no cookies on our site). */
+export function buildGoogleMapsLink(query: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
