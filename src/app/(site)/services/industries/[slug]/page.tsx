@@ -38,7 +38,8 @@ export default async function IndustryPage(props: PageProps<'/services/industrie
     <>
       <PageHero
         title={industry.title}
-        size="band"
+        image={industry.image}
+        size="short"
         breadcrumbs={[
           { label: 'Home', href: routes.home },
           { label: 'Services', href: routes.services },

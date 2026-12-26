@@ -39,15 +39,14 @@ export function IndustryDetail({ industry }: { industry: Industry }) {
             <h3 className="mt-8 text-title-large text-heading">Who we support</h3>
             <p className="mt-3 text-body-large text-body">{industry.audience}</p>
           </div>
-          <figure className="mx-auto w-full max-w-industry-photo lg:mt-2">
+          <div className="mx-auto w-full max-w-industry-photo lg:mt-2">
             <MediaFrame
               image={industry.image}
               eager
               sizes="(min-width: 1024px) 560px, 92vw"
               className="aspect-industry-photo w-full rounded-card shadow-card"
             />
-            <figcaption className="mt-2 text-body-small text-muted">Illustrative image.</figcaption>
-          </figure>
+          </div>
         </Container>
       </Section>
 
