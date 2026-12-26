@@ -1,29 +1,30 @@
-import { ImageReveal } from '@/components/motion/image-reveal';
-import { Reveal } from '@/components/motion/reveal';
+import { ArrowRight } from 'lucide-react';
+
+import { AppLink } from '@/components/ui/app-link';
 import { Container } from '@/components/ui/container';
-import { MediaFrame } from '@/components/ui/media-frame';
 import { Section } from '@/components/ui/section';
 import { SectionHeading } from '@/components/ui/section-heading';
+import { routes } from '@/config/navigation';
 import { aboutIntroParagraphs } from '@/content/company';
-import { sectionMedia } from '@/content/media';
 
-import { Prose } from '../shared/prose';
-
+/** "Who We Are": short, left-aligned introduction (the MD's message follows directly). */
 export function AboutIntroSection() {
   return (
-    <Section tone="subtle" spacing="lg" aria-labelledby="about-intro-title">
-      <Container className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-        <Reveal from="left">
-          <SectionHeading id="about-intro-title" title="Who Are We?" />
-          <Prose paragraphs={aboutIntroParagraphs} className="mt-8 lg:mt-12" />
-        </Reveal>
-        <ImageReveal from="right" delay={0.1} className="lg:mt-24">
-          <MediaFrame
-            image={sectionMedia.aboutPoster}
-            sizes="(min-width: 1024px) 520px, 90vw"
-            className="mx-auto aspect-poster w-full max-w-md shadow-raised lg:max-w-none"
-          />
-        </ImageReveal>
+    <Section spacing="lg" aria-labelledby="about-intro-title">
+      <Container>
+        <SectionHeading id="about-intro-title" title="Who We Are" animated={false} />
+        <div className="mt-8 max-w-container-narrow space-y-5 text-body-large text-body lg:mt-10">
+          {aboutIntroParagraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <AppLink
+          href={routes.services}
+          className="mt-8 inline-flex items-center gap-2 rounded-control text-title-medium font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          Explore Our Services
+          <ArrowRight aria-hidden="true" className="size-5" />
+        </AppLink>
       </Container>
     </Section>
   );

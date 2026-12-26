@@ -48,7 +48,7 @@ export const selectedProjects: readonly Project[] = [
     title: 'Bathymetric Survey and Chart Preparation for Prime Meridian Waterfront',
     client: 'Prime Meridian Waterfront',
     location: 'Badagry, Lagos',
-    period: 'May 2026',
+    period: 'May 2025',
     role: 'Bathymetric charts, geospatial outputs and waterfront planning deliverables using CAD, ArcGIS Pro, Surfer and Excel.',
   },
   {

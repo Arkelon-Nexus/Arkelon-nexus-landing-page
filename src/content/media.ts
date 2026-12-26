@@ -76,9 +76,10 @@ export const sectionMedia = {
     src: '/images/sections/who-we-are-at-work',
     alt: 'Who we are at work: Arkelon Nexus teams on hydrographic surveys, bathymetric operations, GNSS control, engineering surveys and field data acquisition',
   },
-  aboutPoster: {
-    src: '/images/sections/md-message',
-    alt: 'A message from the Managing Director: “Precision is not simply how we measure. It is how we create value, earn trust and move industries forward.” Surv. Noah Obafemi, Managing Director & Principal Surveyor, Arkelon Nexus Limited. Precision Without Limits.',
+  /** Managing Director's portrait for the About page message (cropped from the supplied MD artwork). */
+  mdPortrait: {
+    src: '/images/sections/md-portrait',
+    alt: 'Surv. Noah Obafemi, Managing Director and Principal Surveyor',
   },
 } satisfies Record<string, ImageAsset>;
 

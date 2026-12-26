@@ -41,7 +41,13 @@ export interface CoreValue {
 export interface TeamMember {
   slug: string;
   name: string;
+  /** Post-nominal qualifications, shown separately from the name. */
+  credentials: string;
   role: string;
+  /** One-line scope of contribution. */
+  summary: string;
+  /** Optional longer profile, shown in an expandable panel. */
+  bio?: string;
 }
 
 export interface Product {

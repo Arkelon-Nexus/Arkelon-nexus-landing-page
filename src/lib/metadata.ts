@@ -8,18 +8,29 @@ interface PageMetadataOptions {
   description?: string;
   /** Route path, used for the canonical and Open Graph URLs. */
   path: string;
+  /** Use `title` as the full document title (no " | site name" suffix). */
+  absoluteTitle?: boolean;
 }
 
 /**
  * Per-page metadata with a page-specific canonical URL. Open Graph objects are
  * replaced (not merged) by Next.js, so the full object is built here every time.
  */
-export function createPageMetadata({ title, description, path }: PageMetadataOptions): Metadata {
+export function createPageMetadata({
+  title,
+  description,
+  path,
+  absoluteTitle = false,
+}: PageMetadataOptions): Metadata {
   const resolvedDescription = description ?? siteConfig.description;
-  const socialTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
+  const socialTitle = title
+    ? absoluteTitle
+      ? title
+      : `${title} | ${siteConfig.name}`
+    : siteConfig.name;
 
   return {
-    ...(title ? { title } : {}),
+    ...(title ? { title: absoluteTitle ? { absolute: title } : title } : {}),
     description: resolvedDescription,
     alternates: { canonical: path },
     openGraph: {

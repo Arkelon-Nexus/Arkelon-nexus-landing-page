@@ -252,7 +252,7 @@ const config = {
         // Service photos are shown whole (home tiles and the Services page).
         'service-photo': '912 / 896',
         'logo-card': '960 / 668', // home "Who Are We?" logo card
-        poster: '3 / 2', // About Us: Managing Director's message poster (1536 × 1024)
+        'md-portrait': '612 / 1024', // About Us: Managing Director's portrait (mobile)
         'header-logo': '436 / 240', // horizontal header logo
         showcase: '2 / 1', // "Who we are at work" collage
         category: '4 / 3', // products hub cards

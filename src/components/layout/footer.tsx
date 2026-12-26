@@ -51,8 +51,9 @@ export function Footer() {
                 className="aspect-footer-logo w-64 lg:w-56 xl:w-48 2xl:w-64"
               />
             </AppLink>
-            {/* Professional & Regulatory Framework: heading centred over the three bodies. */}
-            <div className="flex flex-col items-center">
+            {/* Professional & Regulatory Framework: heading and ethics note centred on the three
+                bodies. 17rem is the badges' natural width, so the note wraps to match them. */}
+            <div className="flex w-[17rem] flex-col items-center lg:w-auto lg:self-stretch">
               <h2
                 id="footer-framework"
                 className="text-center text-body-medium font-normal text-body-inverse xl:text-body-small 2xl:text-body-medium"
@@ -81,6 +82,11 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
+              {/* Zero width on laptops so the note never widens the logo column. */}
+              <p className="mt-4 text-center text-body-small text-body-inverse lg:w-0 lg:min-w-full xl:text-label-small xl:font-normal 2xl:text-body-small">
+                Committed to professional ethics, applicable regulatory requirements and recognised
+                industry standards.
+              </p>
             </div>
           </div>
 
@@ -148,14 +154,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-border-inverse/40 pt-4">
-          <p className="max-w-sm text-body-small text-body-inverse lg:text-center">
-            Committed to professional ethics, applicable regulatory requirements and recognised
-            industry standards.
-          </p>
-        </div>
-
-        <div className="mt-4 text-center">
+        <div className="mt-8 border-t border-border-inverse/40 pt-4 text-center">
           <p className="text-body-large">
             © {currentYear} {siteConfig.name} All rights reserved
           </p>

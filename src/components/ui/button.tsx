@@ -3,7 +3,8 @@ import { type ComponentProps } from 'react';
 
 import { AppLink, type AppLinkProps } from './app-link';
 
-export type ButtonVariant = 'primary' | 'strong' | 'accent' | 'secondary' | 'ghost' | 'inverse';
+export type ButtonVariant =
+  'primary' | 'strong' | 'accent' | 'secondary' | 'ghost' | 'inverse' | 'outline-inverse';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonStyleProps {
@@ -26,6 +27,9 @@ const variantClasses: Record<ButtonVariant, string> = {
   ghost: 'bg-transparent text-heading hover:bg-secondary active:bg-secondary-hover',
   /** White button for dark bars (e.g. the header top bar). */
   inverse: 'bg-surface text-primary-strong hover:bg-secondary active:bg-secondary-hover',
+  /** Outlined white button for dark panels. */
+  'outline-inverse':
+    'border border-border-inverse bg-transparent text-heading-inverse hover:bg-surface/10 active:bg-surface/20',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
