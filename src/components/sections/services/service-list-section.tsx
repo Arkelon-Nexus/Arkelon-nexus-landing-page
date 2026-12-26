@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
+import { ArrowRight } from 'lucide-react';
 
-import { ImageReveal } from '@/components/motion/image-reveal';
-import { Reveal } from '@/components/motion/reveal';
+import { AppLink } from '@/components/ui/app-link';
 import { Container } from '@/components/ui/container';
 import { MediaFrame } from '@/components/ui/media-frame';
 import { Section } from '@/components/ui/section';
@@ -10,15 +10,18 @@ import { serviceImage } from '@/content/media';
 import { services } from '@/content/services';
 
 /**
- * Alternating image/text rows. Each row is an anchor target (`/services#<slug>`)
- * for the Home tiles and footer links. Image and text enter from opposite sides.
- * On small screens the image always comes first.
+ * The nine services as alternating image/text rows. Each row is an anchor target
+ * (`/services#<slug>`) for the navigator, Home tiles, footer and industry pages.
+ *
+ * Content is rendered visible (no scroll-triggered hiding), so fast scrolling and
+ * anchor jumps never land on a blank block. On small screens the order is heading,
+ * image, then scope; on desktop the image sits beside the text, alternating sides.
  */
 export function ServiceListSection() {
   return (
     <Section spacing="lg" aria-label="Our services">
       <Container>
-        <ul className="space-y-16 lg:space-y-14">
+        <ul className="space-y-16 lg:space-y-24">
           {services.map((service, index) => {
             const imageOnRight = index % 2 === 1;
             const titleId = `${service.slug}-title`;
@@ -27,11 +30,27 @@ export function ServiceListSection() {
                 key={service.slug}
                 id={service.slug}
                 aria-labelledby={titleId}
-                className="grid scroll-mt-24 items-start gap-8 lg:grid-cols-2 lg:gap-24"
+                className="grid scroll-mt-6 gap-x-24 gap-y-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]"
               >
-                <div className={clsx(imageOnRight && 'lg:order-last')}>
-                  <ImageReveal
-                    from={imageOnRight ? 'right' : 'left'}
+                <div
+                  className={clsx(
+                    'lg:row-start-1',
+                    imageOnRight ? 'lg:col-start-1' : 'lg:col-start-2',
+                  )}
+                >
+                  <SectionHeading id={titleId} title={service.title} animated={false} />
+                  <p className="mt-6 text-title-large font-medium text-primary-strong">
+                    {service.tagline}
+                  </p>
+                </div>
+
+                <div
+                  className={clsx(
+                    'lg:row-span-2 lg:row-start-1',
+                    imageOnRight ? 'lg:col-start-2' : 'lg:col-start-1',
+                  )}
+                >
+                  <div
                     className={clsx(
                       'w-full max-w-md overflow-hidden rounded-card shadow-card',
                       imageOnRight && 'lg:ml-auto',
@@ -39,23 +58,49 @@ export function ServiceListSection() {
                   >
                     <MediaFrame
                       image={serviceImage(service)}
-                      sizes="(min-width: 1024px) 440px, 90vw"
+                      sizes="(min-width: 1024px) 448px, (min-width: 640px) 448px, 92vw"
                       className="group aspect-service-photo w-full"
                       imageClassName="transition-transform duration-slow ease-standard group-hover:scale-105"
                     />
-                  </ImageReveal>
+                  </div>
                 </div>
-                <Reveal from={imageOnRight ? 'left' : 'right'} delay={0.2}>
-                  <SectionHeading id={titleId} title={service.title} />
-                  <p className="mt-6 text-body-large text-body md:text-justify lg:mt-9">
-                    {service.description}
-                  </p>
-                  <ul className="mt-6 list-disc space-y-1 pl-5 text-body-large text-body marker:text-primary">
+
+                <div
+                  className={clsx(
+                    'lg:row-start-2',
+                    imageOnRight ? 'lg:col-start-1' : 'lg:col-start-2',
+                  )}
+                >
+                  <p className="text-body-large text-body">{service.description}</p>
+                  <h3 className="mt-6 text-title-medium text-heading">What we offer</h3>
+                  <ul className="mt-3 list-disc space-y-1 pl-5 text-body-large text-body marker:text-primary">
                     {service.highlights.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                </Reveal>
+                  <p className="mt-6 text-body-large text-body">
+                    <strong className="font-semibold text-heading">Typical deliverables: </strong>
+                    {service.deliverables}
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <AppLink
+                      href={service.cta.href}
+                      className="inline-flex items-center gap-2 rounded-control text-title-medium font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      {service.cta.label}
+                      <ArrowRight aria-hidden="true" className="size-5" />
+                    </AppLink>
+                    {service.related?.map((link) => (
+                      <AppLink
+                        key={link.label}
+                        href={link.href}
+                        className="rounded-control text-body-large text-body underline underline-offset-4 hover:text-primary"
+                      >
+                        {link.label}
+                      </AppLink>
+                    ))}
+                  </div>
+                </div>
               </li>
             );
           })}

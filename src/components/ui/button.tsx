@@ -10,10 +10,12 @@ export interface ButtonStyleProps {
   variant?: ButtonVariant;
   size?: ButtonSize;
   fullWidth?: boolean;
+  /** Let a long label wrap onto two lines on narrow screens instead of overflowing. */
+  wrap?: boolean;
 }
 
 const baseClasses =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control transition duration-fast ease-standard active:scale-95 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50';
+  'inline-flex items-center justify-center gap-2 rounded-control transition duration-fast ease-standard active:scale-95 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50';
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: 'bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active',
@@ -32,15 +34,22 @@ const sizeClasses: Record<ButtonSize, string> = {
   lg: 'h-12 px-6 text-body-large',
 };
 
+// Same sizes as a minimum height, for labels that may wrap.
+const wrapSizeClasses: Record<ButtonSize, string> = {
+  sm: 'min-h-9 px-4 py-1.5 text-label-large',
+  md: 'min-h-11 px-5 py-2 text-body-large',
+  lg: 'min-h-12 px-6 py-2.5 text-body-large',
+};
+
 /** Shared class builder so `<Button>` and `<ButtonLink>` always look identical. */
 export function buttonClassName(
-  { variant = 'primary', size = 'md', fullWidth = false }: ButtonStyleProps = {},
+  { variant = 'primary', size = 'md', fullWidth = false, wrap = false }: ButtonStyleProps = {},
   className?: string,
 ): string {
   return clsx(
     baseClasses,
     variantClasses[variant],
-    sizeClasses[size],
+    wrap ? ['text-center', wrapSizeClasses[size]] : ['whitespace-nowrap', sizeClasses[size]],
     fullWidth && 'w-full',
     className,
   );
@@ -52,6 +61,7 @@ export function Button({
   variant,
   size,
   fullWidth,
+  wrap,
   className,
   type = 'button',
   ...props
@@ -59,7 +69,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={buttonClassName({ variant, size, fullWidth }, className)}
+      className={buttonClassName({ variant, size, fullWidth, wrap }, className)}
       {...props}
     />
   );
@@ -68,8 +78,18 @@ export function Button({
 export type ButtonLinkProps = AppLinkProps & ButtonStyleProps;
 
 /** A link styled as a button. Use for navigation; use `<Button>` for actions. */
-export function ButtonLink({ variant, size, fullWidth, className, ...props }: ButtonLinkProps) {
+export function ButtonLink({
+  variant,
+  size,
+  fullWidth,
+  wrap,
+  className,
+  ...props
+}: ButtonLinkProps) {
   return (
-    <AppLink className={buttonClassName({ variant, size, fullWidth }, className)} {...props} />
+    <AppLink
+      className={buttonClassName({ variant, size, fullWidth, wrap }, className)}
+      {...props}
+    />
   );
 }

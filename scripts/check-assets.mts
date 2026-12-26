@@ -11,11 +11,11 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 import { team } from '../src/content/company.ts';
+import { industries } from '../src/content/industries.ts';
 import {
   brandMedia,
   heroMedia,
   homeHeroSlides,
-  industries,
   insights,
   memberships,
   partners,
@@ -49,7 +49,8 @@ function addSlot(group: string, asset: ImageAsset) {
 Object.values(brandMedia).forEach((asset) => addSlot('Brand', asset));
 Object.values(heroMedia).forEach((asset) => addSlot('Heroes', asset));
 homeHeroSlides.forEach((asset) => addSlot('Home hero slides', asset));
-industries.forEach((asset) => addSlot('Industries', asset));
+industries.forEach((industry) => addSlot('Industries', industry.cardImage));
+industries.forEach((industry) => addSlot('Industry pages', industry.image));
 Object.values(sectionMedia).forEach((asset) => addSlot('Sections', asset));
 services.forEach((service) => addSlot('Services', serviceImage(service)));
 insights.forEach((item) => addSlot('Insights', item.image));

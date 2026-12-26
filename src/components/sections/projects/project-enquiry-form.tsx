@@ -29,8 +29,13 @@ function errorProps(name: string, message?: string) {
   } as const;
 }
 
+interface ProjectEnquiryFormProps {
+  /** Sector option to preselect (e.g. from an industry page link). */
+  initialSector?: string;
+}
+
 /** Project Enquiry form; sent through the site's mail server to projects@. */
-export function ProjectEnquiryForm() {
+export function ProjectEnquiryForm({ initialSector = '' }: ProjectEnquiryFormProps) {
   const { state, isPending, onSubmit } = useFormSubmit(submitProjectEnquiryAction);
   const errors = state.fieldErrors ?? {};
 
@@ -96,7 +101,7 @@ export function ProjectEnquiryForm() {
           <select
             id="project-sector"
             name="sector"
-            defaultValue=""
+            defaultValue={initialSector}
             className={`${fieldClassName} appearance-none pr-10`}
           >
             <option value="">Select sector</option>

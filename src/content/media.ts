@@ -9,8 +9,8 @@ import type { ImageAsset } from '@/types/media';
 
 export const brandMedia = {
   logo: { src: '/logos/arkelon-nexus-logo', alt: 'Arkelon Nexus Limited' },
-  /** Compass mark alone (cropped from the logo), shown beside the text name in the header. */
-  mark: { src: '/logos/arkelon-nexus-mark', alt: '' },
+  /** Horizontal logo (compass with the name beside it), used in the header. */
+  horizontalLogo: { src: '/logos/arkelon-nexus-horizontal', alt: 'Arkelon Nexus Limited' },
   /** White-on-blue footer logo; its background is the footer blue (#1638a7). */
   footerLogo: { src: '/logos/arkelon-nexus-footer', alt: 'Arkelon Nexus Limited' },
 } satisfies Record<string, ImageAsset>;
@@ -67,34 +67,6 @@ export const homeHeroSlides = [
   },
 ] as const satisfies readonly ImageAsset[];
 
-/** Home "Industries We Serve" cards; the headline and tagline are part of each artwork. */
-export const industries = [
-  {
-    src: '/images/industries/land-development-and-real-estate-cadastral',
-    alt: 'Land Development & Real Estate (Cadastral): building spaces, creating value',
-  },
-  {
-    src: '/images/industries/infrastructure-and-construction',
-    alt: 'Infrastructure & Construction: precision geospatial solutions for sustainable development',
-  },
-  {
-    src: '/images/industries/water-marine-coasts-and-ports',
-    alt: 'Water, Marine, Coasts & Ports: mapping our waters and coastlines',
-  },
-  {
-    src: '/images/industries/oil-gas-and-energy',
-    alt: 'Oil, Gas & Energy: powering a sustainable future',
-  },
-  {
-    src: '/images/industries/agriculture-and-agribusiness',
-    alt: 'Agriculture & Agribusiness: cultivating growth, feeding the future',
-  },
-  {
-    src: '/images/industries/government-institutions-and-utilities',
-    alt: 'Government, Institutions & Utilities: serving public needs with precision',
-  },
-] as const satisfies readonly ImageAsset[];
-
 export const sectionMedia = {
   homeLogoCard: {
     src: '/images/sections/home-logo-card',
@@ -105,8 +77,8 @@ export const sectionMedia = {
     alt: 'Who we are at work: Arkelon Nexus teams on hydrographic surveys, bathymetric operations, GNSS control, engineering surveys and field data acquisition',
   },
   aboutPoster: {
-    src: '/images/sections/about-leadership-poster',
-    alt: 'Arkelon Nexus Limited poster: Professionalism you can trust. Leadership that delivers.',
+    src: '/images/sections/md-message',
+    alt: 'A message from the Managing Director: “Precision is not simply how we measure. It is how we create value, earn trust and move industries forward.” Surv. Noah Obafemi, Managing Director & Principal Surveyor, Arkelon Nexus Limited. Precision Without Limits.',
   },
 } satisfies Record<string, ImageAsset>;
 
@@ -169,8 +141,14 @@ export const memberships: readonly (LinkedMedia & { role: string })[] = [
 
 // Convention-based slots for collections: the file name is the item's slug.
 
+// Replaced artwork gets a new file name so image caches never serve the old version.
+const serviceImageFiles: Partial<Record<string, string>> = {
+  'equipment-supply-and-technical-support': 'equipment-supply-and-technical-support-v2',
+};
+
 export function serviceImage(service: Service): ImageAsset {
-  return { src: `/images/services/${service.slug}`, alt: service.imageAlt };
+  const file = serviceImageFiles[service.slug] ?? service.slug;
+  return { src: `/images/services/${file}`, alt: service.imageAlt };
 }
 
 export function productImage(product: Product): ImageAsset {

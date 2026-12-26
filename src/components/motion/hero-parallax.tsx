@@ -24,11 +24,15 @@ export function HeroParallaxLayer({ children }: { children: ReactNode }) {
   );
 }
 
-/** Hero copy that drifts up and fades as the hero scrolls away. */
+/**
+ * Hero copy that drifts up and fades as the hero scrolls away. The effect starts only
+ * once the copy reaches the top of the viewport, so taller hero copy (subheading,
+ * paragraph, buttons) is fully opaque when the page loads.
+ */
 export function HeroParallaxContent({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 40%', 'end start'] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [0, -90]);
   const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
 

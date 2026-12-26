@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
 
-import { productCategoryHref, routes } from '@/config/navigation';
+import { industryHref, productCategoryHref, routes } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
+import { industries } from '@/content/industries';
 import { productCategories } from '@/content/products';
 import { getPublishedSlugs } from '@/lib/blog/queries';
 
@@ -13,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths = [
     ...Object.values(routes),
     ...productCategories.map((category) => productCategoryHref(category.slug)),
+    ...industries.map((industry) => industryHref(industry.slug)),
   ];
   const posts = await getPublishedSlugs();
 

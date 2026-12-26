@@ -14,7 +14,7 @@ interface DesktopNavigationProps {
 }
 
 const linkBaseClassName =
-  'flex items-center gap-2 whitespace-nowrap rounded-control px-2 py-2 text-body-medium transition-colors duration-fast xl:px-2.5 2xl:px-3 2xl:py-2.5 2xl:text-body-large 3xl:px-4 3xl:py-3 3xl:text-nav-wide';
+  'flex items-center gap-1.5 whitespace-nowrap rounded-control px-2 py-1.5 text-body-medium transition-colors duration-fast xl:px-2.5 2xl:py-2 3xl:px-3 3xl:text-body-large';
 
 /**
  * Large-screen navigation (lg and up; the mobile menu covers smaller widths): the
@@ -30,7 +30,7 @@ export function DesktopNavigation({ items }: DesktopNavigationProps) {
   return (
     <nav
       aria-label="Main"
-      className="hidden flex-1 items-center gap-4 lg:flex lg:pl-4 xl:gap-8 xl:pl-10 2xl:gap-10 2xl:pl-16 3xl:gap-12"
+      className="hidden flex-1 items-center gap-4 lg:flex lg:pl-4 xl:gap-6 xl:pl-10 2xl:gap-8 2xl:pl-16 3xl:gap-10"
     >
       {/* Main links */}
       <div className="flex-1">

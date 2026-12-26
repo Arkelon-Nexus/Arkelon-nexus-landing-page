@@ -15,6 +15,8 @@ export interface SectionHeadingProps {
   align?: HeadingAlign;
   /** Set this and reference it from the parent `<Section aria-labelledby>`. */
   id?: string;
+  /** Word-by-word entrance for string titles. Turn off where content must never be hidden. */
+  animated?: boolean;
   className?: string;
 }
 
@@ -37,12 +39,13 @@ export function SectionHeading({
   as: Heading = 'h2',
   align = 'start',
   id,
+  animated = true,
   className,
 }: SectionHeadingProps) {
   return (
     <div className={clsx('max-w-container-narrow', alignClasses[align], className)}>
       <Heading id={id} className={titleClasses[Heading]}>
-        {typeof title === 'string' ? <AnimatedText text={title} /> : title}
+        {animated && typeof title === 'string' ? <AnimatedText text={title} /> : title}
       </Heading>
       <HeadingRule align={align} className="mt-4 md:mt-5" />
       {description ? <p className="mt-6 text-body-large text-body md:mt-9">{description}</p> : null}

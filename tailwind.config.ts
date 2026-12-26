@@ -145,11 +145,6 @@ const config = {
         'headline-medium': ['1.75rem', { lineHeight: '2.25rem', fontWeight: '400' }],
         'headline-small': ['1.5rem', { lineHeight: '2rem', fontWeight: '400' }],
         'title-large': ['1.375rem', { lineHeight: '1.75rem', fontWeight: '400' }],
-        // Header links from 1920px up: one step above body-large so the links fill the wider header.
-        'nav-wide': [
-          '1.125rem',
-          { lineHeight: '1.75rem', letterSpacing: '0.03125rem', fontWeight: '400' },
-        ],
         'title-medium': [
           '1rem',
           { lineHeight: '1.5rem', letterSpacing: '0.009375rem', fontWeight: '500' },
@@ -217,6 +212,8 @@ const config = {
         // Wider content column from 1920px up (the root font size also grows there).
         'container-wide': '90rem',
         'container-narrow': '48rem',
+        // Industry page images are 764px wide; never upscale them.
+        'industry-photo': '47.75rem',
         prose: '65ch',
       },
 
@@ -251,10 +248,12 @@ const config = {
         'distributor-logo': '462 / 84', // Singular XYZ wordmark
         'footer-logo': '374 / 227', // footer logo
         industry: '720 / 312', // home "Industries We Serve" cards
+        'industry-photo': '764 / 337', // industry page illustrative images
         // Service photos are shown whole (home tiles and the Services page).
         'service-photo': '912 / 896',
         'logo-card': '960 / 668', // home "Who Are We?" logo card
-        poster: '4 / 5', // about leadership poster
+        poster: '3 / 2', // About Us: Managing Director's message poster (1536 × 1024)
+        'header-logo': '436 / 240', // horizontal header logo
         showcase: '2 / 1', // "Who we are at work" collage
         category: '4 / 3', // products hub cards
         product: '4 / 3', // product card image area

@@ -1,5 +1,8 @@
+import { Suspense } from 'react';
+
 import { Reveal } from '@/components/motion/reveal';
 import { ProjectEnquiryForm } from '@/components/sections/projects/project-enquiry-form';
+import { ProjectEnquiryFormFromQuery } from '@/components/sections/projects/project-enquiry-form-from-query';
 import { PageHero } from '@/components/sections/shared/page-hero';
 import { Container } from '@/components/ui/container';
 import { SectionHeading } from '@/components/ui/section-heading';
@@ -31,7 +34,10 @@ export default function ProjectEnquiryPage() {
         <div className="bg-form-band pb-section pt-10">
           <Container>
             <Reveal from="bottom" amount={0.05}>
-              <ProjectEnquiryForm />
+              {/* The query-aware form needs Suspense to keep the page static; the plain form is the fallback. */}
+              <Suspense fallback={<ProjectEnquiryForm />}>
+                <ProjectEnquiryFormFromQuery />
+              </Suspense>
             </Reveal>
           </Container>
         </div>

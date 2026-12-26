@@ -34,6 +34,16 @@ export function serviceHref(serviceSlug: string): string {
   return `${routes.services}#${serviceSlug}`;
 }
 
+/** Industry landing page under Our Services. */
+export function industryHref(industrySlug: string): string {
+  return `${routes.services}/industries/${industrySlug}`;
+}
+
+/** Project Enquiry form with the industry's sector preselected. */
+export function projectEnquirySectorHref(industrySlug: string): string {
+  return `${routes.projectEnquiry}?sector=${industrySlug}`;
+}
+
 export const mainNavigation: readonly NavLink[] = [
   { label: 'Home', href: routes.home },
   { label: 'About Us', href: routes.about },

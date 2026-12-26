@@ -10,6 +10,7 @@ export const enquiryTopics = [
   { value: 'support', label: 'Technical support', inbox: contactDetails.salesEmail },
   { value: 'partnership', label: 'Partnership opportunities', inbox: contactDetails.email },
   { value: 'demo', label: 'Request a demo', inbox: contactDetails.salesEmail },
+  { value: 'training', label: 'Training programmes', inbox: contactDetails.email },
 ] as const;
 
 export type EnquiryTopic = (typeof enquiryTopics)[number]['value'];
@@ -32,3 +33,17 @@ export const projectSectors = [
   'Government, Institutions & Utilities',
   'Other',
 ] as const;
+
+/** Industry page slug → sector option, for `/project-enquiry?sector=<slug>` links. */
+const sectorBySlug: Record<string, (typeof projectSectors)[number]> = {
+  'infrastructure-construction': 'Infrastructure & Construction',
+  'oil-gas-energy': 'Oil, Gas & Energy',
+  'water-marine-coastal': 'Water, Marine & Coastal',
+  'land-development-real-estate': 'Land Development & Real Estate',
+  'agriculture-agribusiness': 'Agriculture & Agribusiness',
+  'government-institutions-utilities': 'Government, Institutions & Utilities',
+};
+
+export function sectorFromSlug(slug: string | null): string {
+  return (slug && sectorBySlug[slug]) || '';
+}

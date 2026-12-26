@@ -1,13 +1,27 @@
+export interface ServiceLink {
+  label: string;
+  href: string;
+}
+
 export interface Service {
+  /** Anchor id on the Services page (/services#<slug>); never rename. */
   slug: string;
   title: string;
+  /** One-line value statement under the Services page heading. */
+  tagline: string;
   /** Describes the service photo (used where the photo carries meaning). */
   imageAlt: string;
   description: string;
   /** Short teaser for the home service cards (ends with "… Learn more"). */
   summary: string;
-  /** Bullet list on the Services page. */
+  /** "What we offer" bullet list on the Services page. */
   highlights: readonly string[];
+  /** "Typical deliverables" sentence on the Services page. */
+  deliverables: string;
+  /** The service's main call to action. */
+  cta: ServiceLink;
+  /** Optional secondary links shown after the call to action. */
+  related?: readonly ServiceLink[];
 }
 
 export interface Project {

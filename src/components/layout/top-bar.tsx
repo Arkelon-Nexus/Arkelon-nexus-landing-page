@@ -14,8 +14,8 @@ const linkClassName = `${itemClassName} hover:underline`;
  * button are shown.
  */
 export function TopBar() {
-  // The second published number, as in the client's reference (falls back to the first).
-  const phone = contactDetails.phones[1] ?? contactDetails.phones[0];
+  // The client's mobile line (+234 811 555 5132), the first published number.
+  const phone = contactDetails.phones[0];
 
   return (
     <div data-surface="inverse" className="bg-background-inverse text-body-inverse">

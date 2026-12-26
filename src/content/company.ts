@@ -79,7 +79,7 @@ export const team: readonly TeamMember[] = [
   {
     slug: 'semiu-opeyemi',
     role: 'Head of Projects/ Positioning Engineer',
-    name: 'Semiu Opeyemi Olakan, ANIS',
+    name: 'Semiu Opeyemi Olalekan, ANIS',
   },
   {
     slug: 'oluwatofunmi-obafemi',
