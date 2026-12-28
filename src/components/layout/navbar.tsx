@@ -15,7 +15,10 @@ export function Navbar() {
     <div className="sticky top-0 z-header">
       <TopBar />
       <header className="border-b border-border bg-background">
-        <Container className="flex h-nav-height-compact items-center justify-between gap-6 md:h-nav-height-md lg:h-nav-height">
+        <Container
+          size="wide"
+          className="flex h-nav-height-compact items-center justify-between gap-6 md:h-nav-height-md lg:h-nav-height"
+        >
           <div className="shrink-0">
             <HeaderBrand />
           </div>

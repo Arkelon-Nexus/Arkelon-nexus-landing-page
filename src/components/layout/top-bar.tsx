@@ -19,7 +19,7 @@ export function TopBar() {
 
   return (
     <div data-surface="inverse" className="bg-background-inverse text-body-inverse">
-      <Container className="flex h-top-bar items-center gap-4 text-body-small md:gap-8">
+      <Container size="wide" className="flex h-top-bar items-center gap-4 text-body-small md:gap-8">
         <ul className="flex flex-1 items-center justify-between gap-4">
           <li className={`hidden md:flex ${itemClassName}`}>
             <MapPin aria-hidden="true" className="size-4 shrink-0" />

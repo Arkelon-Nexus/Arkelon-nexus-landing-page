@@ -763,6 +763,35 @@ export const productSpecs: Readonly<Record<string, readonly ProductSpecSection[]
     },
   ],
 
+  'sagro200-auto-steering-system': [
+    {
+      title: 'S200 GNSS Receiver',
+      rows: [
+        { label: 'Signal Tracking', values: ['GPS/BDS/GAL/GLO/QZSS'] },
+        { label: 'Channel', values: ['1408'] },
+        { label: 'RTK Accuracy', values: ['8mm+1ppm Horizontally', '15mm+1ppm Vertically'] },
+        { label: 'Waterproof & Dustproof', values: ['IP67'] },
+      ],
+    },
+    {
+      title: 'SEM2 Electric Motor',
+      rows: [
+        { label: 'Rated Speed', values: ['100rpm'] },
+        { label: 'Dimension', values: ['Φ181.5mm * 60.4mm'] },
+        { label: 'Rated torque', values: ['9 N*M'] },
+      ],
+    },
+    {
+      title: 'GNSS Tablet',
+      rows: [
+        { label: 'Screen', values: ['10.1" touch screen, 1280 × 800 pixels'] },
+        { label: 'CPU', values: ['Quad-Core 2GHz'] },
+        { label: 'Communication', values: ['4G/Bluetooth/WiFi/CAN/USB/Serial port'] },
+        { label: 'Memory', values: ['2G RAM + 16G ROM, Upgradable'] },
+      ],
+    },
+  ],
+
   'sagro180-auto-steering-system': [
     {
       title: 'S300 GNSS Receiver',
@@ -1239,6 +1268,51 @@ export const productSpecs: Readonly<Record<string, readonly ProductSpecSection[]
     orionCommunication,
     orionVisual,
     orionLaser,
+  ],
+
+  'horus-visual-laser-gnss-receiver': [
+    satellites1408([{ label: 'SBAS', values: ['WAAS, EGNOS, MSAS, GAGAN, SDCM'] }]),
+    {
+      title: 'Accuracy',
+      rows: [
+        { label: 'RTK', values: ['8mm+1ppm Horizontally', '15mm+1ppm Vertically'] },
+        {
+          label: 'Static Post-processing',
+          values: ['2.5mm+0.5ppm Horizontally', '5mm+0.5ppm Vertically'],
+        },
+        { label: 'Tilt Surveying', values: ['< ±2.5cm, within 60° Tilt Range'] },
+        { label: 'Visual Surveying', values: ['2–5 cm @ 2–20 m range, typical'] },
+        { label: 'AR Stakeout', values: ['8mm+1ppm Horizontally', '15mm+1ppm Vertically'] },
+        { label: 'Laser tilt surveying', values: ['3 cm @ 10 m range, typical'] },
+      ],
+    },
+    {
+      title: 'Hardware',
+      rows: [
+        { label: 'Platform', values: ['Quad-core 1.5GHz CPU, 2.0Tops NPU'] },
+        { label: 'Laser Sensor', values: ['Class 3R, avoid direct eye exposure', 'Range: 120m*'] },
+        { label: 'Camera', values: ['Dual-camera with 2MP global shutter', 'Frame: 25 fps'] },
+        { label: 'Communication', values: ['UHF/Bluetooth/NFC/WiFi/Type-C USB'] },
+        { label: 'Storage', values: ['8 GB'] },
+        { label: 'Front panel', values: ['3 LED indicators & 1 power button'] },
+      ],
+    },
+    {
+      title: 'General',
+      rows: [
+        { label: 'WebUI', values: ['Accessible via Wi-Fi'] },
+        {
+          label: 'Battery',
+          values: [
+            '6600 mAh, up to 12 hours working time',
+            'Fast charge of 3.5 hours charging time',
+          ],
+        },
+        { label: 'Size', values: ['Φ133 mm × 72 mm'] },
+        { label: 'Weight', values: ['720g'] },
+        { label: 'Waterproof & Dustproof', values: ['IP67'] },
+      ],
+    },
   ],
 
   'orion-one-laser-gnss-receiver': [satellites1408(), orionGeneral, orionCommunication, orionLaser],

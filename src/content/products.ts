@@ -8,6 +8,11 @@ import type { Product, ProductCategory } from '@/types/content';
 const productList: readonly Product[] = [
   // Geospatial
   {
+    slug: 'horus-visual-laser-gnss-receiver',
+    name: 'Horus Visual & Laser GNSS Receiver',
+    tagline: 'Redefining measurement with vision',
+  },
+  {
     slug: 'orion-one-gnss-receiver',
     name: 'Orion ONE GNSS Receiver',
     tagline: 'Visual, Laser, IMU Never Just Surveying',
@@ -136,6 +141,11 @@ const productList: readonly Product[] = [
 
   // Agriculture
   {
+    slug: 'sagro200-auto-steering-system',
+    name: 'SAgro200 Auto-Steering System',
+    tagline: 'Smart Antenna Design, Simplify Your Farming',
+  },
+  {
     slug: 'sagro180-auto-steering-system',
     name: 'SAgro180 Auto-Steering System',
     tagline: 'Smart Auto-Steering, Minimal Setup, Maximum Efficiency',
@@ -249,15 +259,16 @@ export const productCategories: readonly ProductCategory[] = [
     title: 'Geospatial',
     heading: 'Geospatial',
     productSlugs: [
+      'horus-visual-laser-gnss-receiver',
       'orion-one-laser-gnss-receiver',
       'orion-one-ar-gnss-receiver',
-      'x1-gnss-receiver',
       'x1-pro-gnss-receiver',
       'x1-lite-gnss-receiver',
       'xbase-gnss-receiver',
       'z1-gnss-receiver',
       'z1-lite-gnss-receiver',
       'y1-gnss-receiver',
+      'x1-gnss-receiver',
       'orion-one-gnss-receiver',
       'p2-gnss-receiver',
       'p2-plus-gnss-receiver',
@@ -297,9 +308,9 @@ export const productCategories: readonly ProductCategory[] = [
     title: 'Agriculture',
     heading: 'Precision Agriculture',
     productSlugs: [
+      'sagro200-auto-steering-system',
       'sagro180-auto-steering-system',
       'sagro150-auto-steering-system',
-      'sv100-gnss-receiver',
       'sagro100-auto-steering-system',
       'sl100-gnss-land-leveling-system',
       'sagro10-gnss-guidance-system',
@@ -310,6 +321,7 @@ export const productCategories: readonly ProductCategory[] = [
       's200-gnss-receiver',
       'd1-l-external-datalink',
       'd1-d-external-datalink',
+      'sv100-gnss-receiver',
     ],
   },
   {

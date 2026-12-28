@@ -18,9 +18,9 @@ const linkBaseClassName =
 
 /**
  * Large-screen navigation (lg and up; the mobile menu covers smaller widths): the
- * middle and right parts of the header. The main links spread evenly across the
- * space beside the logo; the link with an icon (Contact Us) sits on its own at the
- * right, icon after the label. Client-side only to read the current path.
+ * middle and right parts of the header. The main links sit together as one compact
+ * group centred between the logo (far left) and the link with an icon (Contact Us),
+ * which sits on its own at the far right, icon after the label. Client-side only to read the current path.
  */
 export function DesktopNavigation({ items }: DesktopNavigationProps) {
   const pathname = usePathname();
@@ -28,13 +28,10 @@ export function DesktopNavigation({ items }: DesktopNavigationProps) {
   const actionLinks = items.filter((item) => item.icon);
 
   return (
-    <nav
-      aria-label="Main"
-      className="hidden flex-1 items-center gap-4 lg:flex lg:pl-4 xl:gap-6 xl:pl-10 2xl:gap-8 2xl:pl-16 3xl:gap-10"
-    >
+    <nav aria-label="Main" className="hidden flex-1 items-center gap-4 lg:flex lg:pl-4 xl:gap-6">
       {/* Main links */}
       <div className="flex-1">
-        <ul className="flex items-center justify-between">
+        <ul className="flex items-center justify-center gap-1 xl:gap-2 3xl:gap-3">
           {mainLinks.map((item) => {
             const isActive = isActivePath(pathname, item.href);
             return (
