@@ -156,7 +156,7 @@ export function Footer() {
 
         <div className="mt-8 border-t border-border-inverse/40 pt-4 text-center">
           <p className="text-body-large">
-            © {currentYear} {siteConfig.name} All rights reserved (RC: {siteConfig.rcNumber})
+            © {currentYear} {siteConfig.name} (RC: {siteConfig.rcNumber}). All rights reserved
           </p>
           <nav aria-label="Legal" className="mt-2">
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1">
