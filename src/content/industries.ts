@@ -209,7 +209,7 @@ export const industries: readonly Industry[] = [
       alt: 'Lifejacketed survey crew on a small workboat in a lagoon setting inspired by coastal Nigeria.',
     },
     cardImage: {
-      src: '/images/industries/water-marine-coasts-and-ports',
+      src: '/images/industries/water-marine-coasts-and-ports-v2',
       alt: 'Water, Marine, Coasts & Ports: mapping our waters and coastlines',
     },
     cardText: 'Integrated land and water mapping for waterfront, dredging and coastal development.',
@@ -285,7 +285,7 @@ export const industries: readonly Industry[] = [
       alt: 'Survey professional using a GNSS pole beside a developing residential estate in a Lagos-inspired setting.',
     },
     cardImage: {
-      src: '/images/industries/land-development-and-real-estate-cadastral',
+      src: '/images/industries/land-development-and-real-estate-cadastral-v2',
       alt: 'Land Development & Real Estate (Cadastral): building spaces, creating value',
     },
     cardText: 'Reliable land information for property planning, site development and execution.',
