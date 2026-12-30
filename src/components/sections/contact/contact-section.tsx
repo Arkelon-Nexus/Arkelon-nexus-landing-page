@@ -21,7 +21,19 @@ export function ContactSection() {
             <SectionHeading
               id="get-in-touch-title"
               title="Get In Touch"
-              description="We look forward to hear from you. We are only a click of button away; call, chat, message, email, visit."
+              description={
+                <>
+                  <strong className="block font-bold text-heading">Let&apos;s Connect.</strong>
+                  <span className="mt-3 block">
+                    Whether you are planning a project, exploring geospatial technologies,
+                    requesting technical support or seeking a business partnership, we would be
+                    delighted to hear from you.
+                  </span>
+                  <span className="mt-3 block">
+                    Connect with our team and let&apos;s find the right solution for your needs.
+                  </span>
+                </>
+              }
               className="max-w-none"
             />
           </Reveal>

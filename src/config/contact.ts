@@ -37,10 +37,14 @@ export const contactDetails = {
     lines: ['No. 3 Olorunisola Street,', 'Alade Bus Stop, Allen,', 'Ikeja, Lagos State, Nigeria.'],
     /** Compact wording for the narrow Contact Info card (3 short lines, as designed). */
     cardLines: ['No. 3 Olorunisola Street,', 'Alade B/Stop, Allen,', 'Ikeja, Lagos State.'],
-    /** Query passed to the embedded map. */
-    mapQuery: '3 Olorunisola Street, Allen, Ikeja, Lagos, Nigeria',
+    /**
+     * Query for the embedded map and "Open in Google Maps". Google does not list
+     * Olorunisola Street, so the street address shows no pin; the bus stop the address
+     * names does. Replace with "lat,lng" once the office's exact coordinates are known.
+     */
+    mapQuery: 'Alade Bus Stop, Allen Avenue, Ikeja, Lagos, Nigeria',
   },
-  workingHours: 'Mon - Fri: 8AM - 5PM',
+  workingHours: 'Mon - Fri: 8AM - 5PM (WAT)',
 } as const;
 
 export const socialLinks: readonly SocialLink[] = [

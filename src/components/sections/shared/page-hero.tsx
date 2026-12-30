@@ -21,8 +21,11 @@ interface PageHeroProps {
   scrollCueHref?: string;
   /** Trail above the title, ending at the current page (rendered unlinked). */
   breadcrumbs?: readonly { label: string; href?: string }[];
-  /** Darken the photo for text contrast. Turn off for artwork that already has an overlay. */
-  scrim?: boolean;
+  /**
+   * Darken the photo for text contrast. `strong` suits busy images (slides, flyers);
+   * turn off for artwork that already has an overlay.
+   */
+  scrim?: boolean | 'strong';
   /** Extra content under the title (tagline, call to action). */
   children?: ReactNode;
 }
@@ -64,7 +67,15 @@ export function PageHero({
             layout="fill"
             imageClassName="motion-safe:animate-hero-zoom"
           />
-          {scrim ? <div aria-hidden="true" className="absolute inset-0 bg-hero-scrim" /> : null}
+          {scrim ? (
+            <div
+              aria-hidden="true"
+              className={clsx(
+                'absolute inset-0',
+                scrim === 'strong' ? 'bg-hero-scrim-strong' : 'bg-hero-scrim',
+              )}
+            />
+          ) : null}
         </HeroParallaxLayer>
       ) : (
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-brand-band" />

@@ -283,6 +283,9 @@ const config = {
         // Legibility scrims for white text over photography (WCAG contrast).
         'hero-scrim':
           'linear-gradient(90deg, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.25) 55%, rgb(0 0 0 / 0) 100%)',
+        // Article covers can be busy (slides, flyers), so they get a heavier, even shade.
+        'hero-scrim-strong':
+          'linear-gradient(90deg, rgb(0 0 0 / 0.78) 0%, rgb(0 0 0 / 0.6) 55%, rgb(0 0 0 / 0.4) 100%)',
         'tile-scrim': 'linear-gradient(180deg, rgb(0 0 0 / 0.15) 0%, rgb(0 0 0 / 0.45) 100%)',
         // Talk To Sales: the tinted band stops behind the first row of form fields.
         'form-band': `linear-gradient(180deg, ${palette.tint.blue} 0 7rem, ${palette.white} 7rem)`,

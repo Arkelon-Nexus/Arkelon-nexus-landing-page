@@ -8,11 +8,16 @@ const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 // Production builds resolve each slot once; dev skips the cache so newly added files appear on refresh.
 const resolvedSources = new Map<string, string | null>();
 
+// Uploaded media-library images (blog covers) are served from the database, not /public.
+const MEDIA_LIBRARY_PATH = /^\/media\/[0-9a-f-]{36}$/i;
+
 /**
  * Server-only. Finds the public file for an extension-less asset path, or `undefined`
  * if none exists yet. Pages are statically rendered, so this runs at build time.
  */
 export function resolveAssetSrc(basePath: string): string | undefined {
+  if (MEDIA_LIBRARY_PATH.test(basePath)) return basePath;
+
   const cached = resolvedSources.get(basePath);
   if (cached !== undefined) return cached ?? undefined;
 

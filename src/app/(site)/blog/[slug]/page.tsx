@@ -3,8 +3,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { PostCard } from '@/components/blog/post-card';
-import { PostCover } from '@/components/blog/post-cover';
-import { Reveal } from '@/components/motion/reveal';
 import { PageHero } from '@/components/sections/shared/page-hero';
 import { AppLink } from '@/components/ui/app-link';
 import { Container } from '@/components/ui/container';
@@ -76,7 +74,13 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c') }}
       />
 
-      <PageHero title={post.title} size="band">
+      {/* The cover photo is the hero background; without one the brand band shows. */}
+      <PageHero
+        title={post.title}
+        size={post.coverMediaId ? 'short' : 'band'}
+        image={post.coverMediaId ? { src: mediaUrl(post.coverMediaId), alt: '' } : undefined}
+        scrim="strong"
+      >
         <p className="mt-6 text-label-large uppercase text-body-inverse">
           <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
           <span aria-hidden="true"> · </span>
@@ -99,17 +103,6 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
             <ArrowLeft aria-hidden="true" className="size-4" />
             All articles
           </AppLink>
-
-          {post.coverMediaId ? (
-            <Reveal from="zoom" className="mt-8">
-              <PostCover
-                mediaId={post.coverMediaId}
-                sizes="(min-width: 768px) 768px, 100vw"
-                eager
-                className="aspect-video rounded-card shadow-raised"
-              />
-            </Reveal>
-          ) : null}
 
           <div
             className="prose mt-10 lg:prose-lg"
