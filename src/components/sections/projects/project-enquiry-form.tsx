@@ -3,9 +3,9 @@
 import { ChevronDown } from 'lucide-react';
 
 import { FormStatus, HoneypotField } from '@/components/forms/form-status';
+import { PhoneField } from '@/components/forms/phone-field';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { useFormSubmit } from '@/components/forms/use-form-submit';
-import { countryNames, DEFAULT_COUNTRY } from '@/constants/countries';
 import { services } from '@/content/services';
 import { submitProjectEnquiryAction } from '@/lib/forms/actions';
 import { projectSectors } from '@/lib/forms/enquiry-topics';
@@ -13,6 +13,23 @@ import { projectSectors } from '@/lib/forms/enquiry-topics';
 const labelClassName = 'mb-2 block text-title-small text-heading';
 const fieldClassName =
   'h-12 w-full border border-border-field bg-surface-field px-3 text-body-large text-body placeholder:text-muted-subtle aria-[invalid=true]:border-danger';
+
+/** Label text with a required marker or an "(optional)" note. */
+function LabelText({ text, required = false }: { text: string; required?: boolean }) {
+  return (
+    <>
+      {text}
+      {required ? (
+        <span aria-hidden="true" className="text-danger">
+          {' '}
+          *
+        </span>
+      ) : (
+        <span className="text-body-medium text-muted"> (optional)</span>
+      )}
+    </>
+  );
+}
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   return message ? (
@@ -47,9 +64,73 @@ export function ProjectEnquiryForm({ initialSector = '' }: ProjectEnquiryFormPro
     >
       <HoneypotField />
 
+      <p className="text-body-medium text-muted sm:col-span-2">
+        Fields marked <span className="text-danger">*</span> are required.
+      </p>
+
+      <div>
+        <label htmlFor="project-name" className={labelClassName}>
+          <LabelText text="Full Name" required />
+        </label>
+        <input
+          id="project-name"
+          name="name"
+          autoComplete="name"
+          required
+          maxLength={200}
+          placeholder="Full name"
+          className={fieldClassName}
+          {...errorProps('name', errors.name)}
+        />
+        <FieldError id="project-name-error" message={errors.name} />
+      </div>
+
+      <div>
+        <label htmlFor="project-company" className={labelClassName}>
+          Company or Organisation
+          <span className="text-body-medium text-muted"> (where applicable)</span>
+        </label>
+        <input
+          id="project-company"
+          name="company"
+          autoComplete="organization"
+          maxLength={200}
+          placeholder="Company or organisation"
+          className={fieldClassName}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="project-email" className={labelClassName}>
+          <LabelText text="Email Address" required />
+        </label>
+        <input
+          id="project-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          placeholder="Email address"
+          className={fieldClassName}
+          {...errorProps('email', errors.email)}
+        />
+        <FieldError id="project-email-error" message={errors.email} />
+      </div>
+
+      <div>
+        <label htmlFor="project-phone" className={labelClassName}>
+          <LabelText text="Telephone/WhatsApp" />
+        </label>
+        <PhoneField
+          id="project-phone"
+          fieldClassName={fieldClassName}
+          placeholder="Telephone or WhatsApp"
+        />
+      </div>
+
       <div>
         <label htmlFor="project-title" className={labelClassName}>
-          Project Title
+          <LabelText text="Project Title" required />
         </label>
         <input
           id="project-title"
@@ -65,7 +146,7 @@ export function ProjectEnquiryForm({ initialSector = '' }: ProjectEnquiryFormPro
 
       <div>
         <label htmlFor="project-service" className={labelClassName}>
-          Service Required
+          <LabelText text="Service Required" required />
         </label>
         <div className="relative">
           <select
@@ -95,7 +176,7 @@ export function ProjectEnquiryForm({ initialSector = '' }: ProjectEnquiryFormPro
 
       <div>
         <label htmlFor="project-sector" className={labelClassName}>
-          Industry/Sector
+          <LabelText text="Industry" />
         </label>
         <div className="relative">
           <select
@@ -118,81 +199,36 @@ export function ProjectEnquiryForm({ initialSector = '' }: ProjectEnquiryFormPro
 
       <div>
         <label htmlFor="project-location" className={labelClassName}>
-          Project Location
+          <LabelText text="Project Location" required />
         </label>
         <input
           id="project-location"
           name="location"
-          maxLength={200}
-          placeholder="City/Site/Region"
-          className={fieldClassName}
-        />
-      </div>
-
-      <div>
-        <label htmlFor="project-start" className={labelClassName}>
-          Expected Start or Deadline
-        </label>
-        <input id="project-start" name="startDate" type="date" className={fieldClassName} />
-      </div>
-
-      <div>
-        <label htmlFor="project-email" className={labelClassName}>
-          Email
-        </label>
-        <input
-          id="project-email"
-          name="email"
-          type="email"
-          autoComplete="email"
           required
-          placeholder="Email"
+          maxLength={200}
+          placeholder="Site, city or region"
           className={fieldClassName}
-          {...errorProps('email', errors.email)}
+          {...errorProps('location', errors.location)}
         />
-        <FieldError id="project-email-error" message={errors.email} />
+        <FieldError id="project-location-error" message={errors.location} />
       </div>
 
-      <div>
-        <label htmlFor="project-country" className={labelClassName}>
-          Country
-        </label>
-        <div className="relative">
-          <select
-            id="project-country"
-            name="country"
-            autoComplete="country-name"
-            defaultValue={DEFAULT_COUNTRY}
-            className={`${fieldClassName} appearance-none pr-10`}
-          >
-            {countryNames.map((country) => (
-              <option key={country}>{country}</option>
-            ))}
-          </select>
-          <ChevronDown
-            aria-hidden="true"
-            className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 text-heading"
-          />
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="project-city" className={labelClassName}>
-          City
+      <div className="sm:col-span-2">
+        <label htmlFor="project-timeline" className={labelClassName}>
+          <LabelText text="Expected Timeline" />
         </label>
         <input
-          id="project-city"
-          name="city"
-          autoComplete="address-level2"
+          id="project-timeline"
+          name="timeline"
           maxLength={200}
-          placeholder="City"
+          placeholder="e.g. Start in March 2027, complete within 6 weeks"
           className={fieldClassName}
         />
       </div>
 
       <div className="sm:col-span-2">
         <label htmlFor="project-scope" className={labelClassName}>
-          Project Scope/brief
+          <LabelText text="Brief Scope of Work" required />
         </label>
         <textarea
           id="project-scope"

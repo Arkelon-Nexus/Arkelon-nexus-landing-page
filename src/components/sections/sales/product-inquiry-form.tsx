@@ -10,6 +10,7 @@ import { SubmitButton } from '@/components/forms/submit-button';
 import { useFormSubmit } from '@/components/forms/use-form-submit';
 import { countryNames, DEFAULT_COUNTRY } from '@/constants/countries';
 import { submitInquiryAction } from '@/lib/forms/actions';
+import { equipmentSupportOptions, purchaseTimelines } from '@/lib/forms/enquiry-topics';
 
 export interface InquiryCategory {
   slug: string;
@@ -204,6 +205,64 @@ export function ProductInquiryForm({ categories }: ProductInquiryFormProps) {
                 className={boxClassName}
               />
               {category.title}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div>
+        <label htmlFor="inquiry-quantity" className={labelClassName}>
+          Required Quantity
+        </label>
+        <input
+          id="inquiry-quantity"
+          name="quantity"
+          type="number"
+          inputMode="numeric"
+          min={1}
+          max={100000}
+          step={1}
+          placeholder="e.g. 2"
+          aria-invalid={errors.quantity ? true : undefined}
+          aria-describedby={errors.quantity ? 'inquiry-quantity-error' : undefined}
+          className={fieldClassName}
+        />
+        {errors.quantity ? (
+          <p id="inquiry-quantity-error" className="mt-1 text-body-small text-danger">
+            {errors.quantity}
+          </p>
+        ) : null}
+      </div>
+      <div>
+        <label htmlFor="inquiry-timeline" className={labelClassName}>
+          Preferred Purchase Timeline
+        </label>
+        <div className="relative">
+          <select
+            id="inquiry-timeline"
+            name="purchaseTimeline"
+            defaultValue=""
+            className={`${fieldClassName} appearance-none pr-10`}
+          >
+            <option value="">Select timeline</option>
+            {purchaseTimelines.map((timeline) => (
+              <option key={timeline}>{timeline}</option>
+            ))}
+          </select>
+          <ChevronDown
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 text-heading"
+          />
+        </div>
+      </div>
+
+      <fieldset className="sm:col-span-2">
+        <legend className={labelClassName}>Do you need training or a demonstration?</legend>
+        <div className="flex flex-wrap gap-x-12 gap-y-2">
+          {equipmentSupportOptions.map((option) => (
+            <label key={option.value} className={choiceClassName}>
+              <input type="checkbox" name="support" value={option.value} className={boxClassName} />
+              {option.label}
             </label>
           ))}
         </div>

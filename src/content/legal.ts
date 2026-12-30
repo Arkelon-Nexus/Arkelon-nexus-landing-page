@@ -1,6 +1,6 @@
 /**
  * Legal pages (Privacy Policy, Cookie Policy, Terms of Use), as supplied in the design.
- * Both policies are marked "Draft for review" until the company confirms them.
+ * All three are approved and carry the same effective date.
  *
  * Inline formatting in paragraph text: **bold**. Email addresses and http(s) URLs
  * become links automatically (see LegalRichText).
@@ -25,10 +25,13 @@ export interface LegalDocument {
   crumb: string;
   intro?: string;
   metaDescription: string;
-  /** Shows the "Draft for review" notice. */
-  draft: boolean;
+  /** Approved effective date, shown at the top of the page. */
+  effectiveDate: { label: string; iso: string };
   sections: readonly LegalSection[];
 }
+
+// Approved effective date for the current versions of all legal pages.
+const EFFECTIVE_DATE = { label: '1 December 2026', iso: '2026-12-01' } as const;
 
 const p = (text: string): LegalBlock => ({ kind: 'p', text });
 const h = (text: string): LegalBlock => ({ kind: 'h', text });
@@ -39,7 +42,7 @@ export const privacyPolicy: LegalDocument = {
   intro: 'How Arkelon Nexus Limited handles personal information.',
   metaDescription:
     'How Arkelon Nexus Limited collects, uses, shares and protects personal information under the Nigeria Data Protection Act 2023.',
-  draft: true,
+  effectiveDate: EFFECTIVE_DATE,
   sections: [
     {
       id: 'overview',
@@ -258,7 +261,7 @@ export const cookiePolicy: LegalDocument = {
   crumb: 'Cookie Policy',
   metaDescription:
     'How cookies and similar technologies may be used on the Arkelon Nexus Limited website, and the choices available to visitors.',
-  draft: true,
+  effectiveDate: EFFECTIVE_DATE,
   sections: [
     {
       id: 'introduction',
@@ -398,7 +401,7 @@ export const termsOfUse: LegalDocument = {
   crumb: 'Terms of Use',
   metaDescription:
     'Terms governing the use of the Arkelon Nexus Limited website, enquiries, equipment information and downloads.',
-  draft: true,
+  effectiveDate: EFFECTIVE_DATE,
   sections: [
     {
       id: 'about-arkelon-and-these-terms',

@@ -7,9 +7,14 @@ import { WorkShowcaseSection } from '@/components/sections/home/work-showcase-se
 import { CtaSection } from '@/components/sections/shared/cta-section';
 import { DistributorBanner } from '@/components/sections/shared/distributor-banner';
 import { routes } from '@/config/navigation';
+import { siteConfig } from '@/config/site';
 import { createPageMetadata } from '@/lib/metadata';
 
-export const metadata = createPageMetadata({ path: routes.home });
+export const metadata = createPageMetadata({
+  title: siteConfig.homeTitle,
+  absoluteTitle: true,
+  path: routes.home,
+});
 
 export default function HomePage() {
   return (

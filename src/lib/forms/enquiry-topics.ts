@@ -47,3 +47,19 @@ const sectorBySlug: Record<string, (typeof projectSectors)[number]> = {
 export function sectorFromSlug(slug: string | null): string {
   return (slug && sectorBySlug[slug]) || '';
 }
+
+/** Equipment enquiry: when the visitor expects to buy (server accepts only these). */
+export const purchaseTimelines = [
+  'Immediately',
+  'Within 1 month',
+  '1 to 3 months',
+  '3 to 6 months',
+  'More than 6 months',
+  'Just researching',
+] as const;
+
+/** Equipment enquiry: extra support the visitor can ask for (value → label). */
+export const equipmentSupportOptions = [
+  { value: 'training', label: 'Training' },
+  { value: 'demo', label: 'Product demonstration' },
+] as const;

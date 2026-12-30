@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 
 interface PageMetadataOptions {
-  /** Page title; omitted for the home page so the site name is used on its own. */
+  /** Page title; when omitted the site name is used on its own. */
   title?: string;
   description?: string;
   /** Route path, used for the canonical and Open Graph URLs. */
@@ -16,6 +16,10 @@ interface PageMetadataOptions {
  * Per-page metadata with a page-specific canonical URL. Open Graph objects are
  * replaced (not merged) by Next.js, so the full object is built here every time.
  */
+const { src, ...shareImageSize } = siteConfig.shareImage;
+/** Default share image; pages with their own (e.g. blog posts) override it. */
+const shareImage = { url: src, ...shareImageSize };
+
 export function createPageMetadata({
   title,
   description,
@@ -40,11 +44,13 @@ export function createPageMetadata({
       title: socialTitle,
       description: resolvedDescription,
       locale: siteConfig.locale,
+      images: [shareImage],
     },
     twitter: {
       card: 'summary_large_image',
       title: socialTitle,
       description: resolvedDescription,
+      images: [shareImage],
     },
   };
 }

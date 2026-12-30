@@ -35,7 +35,7 @@ export function PostCard({ post, headingLevel: Heading = 'h3' }: PostCardProps) 
         aria-hidden="true"
         className="mt-auto flex items-center gap-2 pt-5 text-label-large font-bold text-primary"
       >
-        Read guide
+        Read article
         <ArrowRight className="size-4 transition-transform duration-base group-hover:translate-x-1" />
       </span>
     </article>

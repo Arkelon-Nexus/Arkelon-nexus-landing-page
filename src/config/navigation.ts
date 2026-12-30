@@ -54,15 +54,18 @@ export const mainNavigation: readonly NavLink[] = [
   { label: 'Contact Us', href: routes.contact, icon: 'phone' },
 ];
 
-/** The company profile download. Add the PDF at public/documents/ to show the footer link. */
-export const corporateResourceHref = '/documents/arkelon-nexus-company-profile.pdf';
+/** Downloadable corporate documents (PDFs in public/documents/); a link shows only once its file exists. */
+export const corporateDocuments = {
+  brochure: '/documents/arkelon-nexus-corporate-brochure.pdf',
+  companyProfile: '/documents/arkelon-nexus-company-profile.pdf',
+} as const;
 
 /** Contact form with a subject preselected (e.g. "Request a demo"). */
 export function contactTopicHref(topic: string): string {
   return `${routes.contact}?topic=${topic}#contact-form`;
 }
 
-/** Footer link columns: "Quick Links" and "Business Enquiries". */
+/** Footer link columns: "Quick Links" and "Business Enquiries" (with Corporate Resources below it). */
 export const footerNavigation: readonly NavLinkGroup[] = [
   {
     title: 'Quick Links',
@@ -85,7 +88,19 @@ export const footerNavigation: readonly NavLinkGroup[] = [
       { label: 'Technical Support', href: contactTopicHref('support') },
       { label: 'Partnership Opportunities', href: contactTopicHref('partnership') },
       { label: 'Request a Demo', href: contactTopicHref('demo') },
-      { label: 'Corporate Resource', href: corporateResourceHref, download: true },
+    ],
+    subgroups: [
+      {
+        title: 'Corporate Resources',
+        links: [
+          { label: 'Company Brochure', href: corporateDocuments.brochure, download: true },
+          {
+            label: 'Company Profile & Capability Statement',
+            href: corporateDocuments.companyProfile,
+            download: true,
+          },
+        ],
+      },
     ],
   },
 ];

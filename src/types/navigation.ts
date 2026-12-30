@@ -12,4 +12,6 @@ export interface NavLink {
 export interface NavLinkGroup {
   title: string;
   links: readonly NavLink[];
+  /** Further titled groups shown underneath in the same column (e.g. Corporate Resources). */
+  subgroups?: readonly NavLinkGroup[];
 }

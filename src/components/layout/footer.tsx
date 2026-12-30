@@ -12,7 +12,7 @@ import { contactDetails } from '@/config/contact';
 import { footerNavigation, legalNavigation, routes } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
 import { brandMedia, memberships } from '@/content/media';
-import type { NavLink } from '@/types/navigation';
+import type { NavLink, NavLinkGroup } from '@/types/navigation';
 
 import { SocialLinks } from './social-links';
 
@@ -24,6 +24,34 @@ const footerEmails = contactDetails.emails.filter((email) => email.endsWith('@ar
 // Download links (e.g. the company profile) appear only once the file is in /public.
 function isAvailable(link: NavLink): boolean {
   return !link.download || existsSync(path.join(process.cwd(), 'public', link.href));
+}
+
+/** One titled list of footer links; downloads open as PDF files. */
+function FooterLinkGroup({ group }: { group: NavLinkGroup }) {
+  const links = group.links.filter(isAvailable);
+  if (links.length === 0) return null;
+
+  return (
+    <>
+      <h2 className="text-title-large font-medium text-heading-inverse">{group.title}</h2>
+      <ul className="mt-3 space-y-1">
+        {links.map((link) => (
+          <li key={link.label}>
+            {link.download ? (
+              <a href={link.href} download className={linkClassName}>
+                {link.label}
+                <span className="sr-only"> (PDF download)</span>
+              </a>
+            ) : (
+              <AppLink href={link.href} className={linkClassName}>
+                {link.label}
+              </AppLink>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 }
 
 export function Footer() {
@@ -93,23 +121,12 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-footer-links lg:justify-between lg:gap-x-8 xl:gap-x-5 2xl:gap-x-10">
             {footerNavigation.map((group) => (
               <nav key={group.title} aria-label={group.title}>
-                <h2 className="text-title-large font-medium text-heading-inverse">{group.title}</h2>
-                <ul className="mt-3 space-y-1">
-                  {group.links.filter(isAvailable).map((link) => (
-                    <li key={link.label}>
-                      {link.download ? (
-                        <a href={link.href} download className={linkClassName}>
-                          {link.label}
-                          <span className="sr-only"> (PDF download)</span>
-                        </a>
-                      ) : (
-                        <AppLink href={link.href} className={linkClassName}>
-                          {link.label}
-                        </AppLink>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+                <FooterLinkGroup group={group} />
+                {group.subgroups?.map((subgroup) => (
+                  <div key={subgroup.title} className="mt-8">
+                    <FooterLinkGroup group={subgroup} />
+                  </div>
+                ))}
               </nav>
             ))}
 

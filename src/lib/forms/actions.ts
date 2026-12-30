@@ -10,7 +10,12 @@ import { createThrottle } from '@/lib/auth/throttle';
 import { sendEmail, submissionEmail } from '@/lib/email';
 import type { FormState } from '@/types/forms';
 
-import { findEnquiryTopic, projectSectors } from './enquiry-topics';
+import {
+  equipmentSupportOptions,
+  findEnquiryTopic,
+  projectSectors,
+  purchaseTimelines,
+} from './enquiry-topics';
 
 const MAX_FIELD = 200;
 const MAX_MESSAGE = 5000;
@@ -135,11 +140,22 @@ export async function submitInquiryAction(formData: FormData): Promise<FormState
   const categories = productCategories
     .filter((category) => ticked.has(category.slug))
     .map((category) => category.title);
+  const quantityText = field(formData, 'quantity', 10);
+  const quantity = Number(quantityText);
+  const timelineValue = field(formData, 'purchaseTimeline');
+  const purchaseTimeline = purchaseTimelines.find((item) => item === timelineValue) ?? '';
+  const supportTicked = new Set(formData.getAll('support'));
+  const support = equipmentSupportOptions
+    .filter((option) => supportTicked.has(option.value))
+    .map((option) => option.label);
 
   const fieldErrors: Record<string, string> = {};
   if (!firstName) fieldErrors.firstName = 'Enter your first name.';
   if (!lastName) fieldErrors.lastName = 'Enter your last name.';
   if (!EMAIL_PATTERN.test(email)) fieldErrors.email = 'Enter a valid email address.';
+  if (quantityText && !(Number.isInteger(quantity) && quantity >= 1 && quantity <= 100000)) {
+    fieldErrors.quantity = 'Enter a whole number of 1 or more.';
+  }
   if (Object.keys(fieldErrors).length > 0) {
     return { status: 'error', message: 'Please fix the highlighted fields.', fieldErrors };
   }
@@ -161,6 +177,9 @@ export async function submitInquiryAction(formData: FormData): Promise<FormState
         ['Location', [city, country].filter(Boolean).join(', ') || 'Not given'],
         ['Product', productName || 'Not specified'],
         ['Categories', categories.length > 0 ? categories.join(', ') : 'None selected'],
+        ['Quantity', quantityText ? String(quantity) : 'Not given'],
+        ['Purchase timeline', purchaseTimeline || 'Not given'],
+        ['Training/demonstration', support.length > 0 ? support.join(', ') : 'Not requested'],
       ],
       message: comments || '(No comments)',
     }),
@@ -178,24 +197,27 @@ export async function submitProjectEnquiryAction(formData: FormData): Promise<Fo
   const blocked = await guard(formData);
   if (blocked) return blocked;
 
+  const name = line(field(formData, 'name'));
+  const company = line(field(formData, 'company'));
+  const email = field(formData, 'email');
+  const phone = phoneNumber(formData);
   const title = line(field(formData, 'title'));
   const serviceSlug = field(formData, 'service');
   const service = services.find((item) => item.slug === serviceSlug)?.title ?? '';
   const sectorValue = field(formData, 'sector');
   const sector = projectSectors.find((item) => item === sectorValue) ?? '';
   const location = line(field(formData, 'location'));
-  const startDate = line(field(formData, 'startDate'));
-  const email = field(formData, 'email');
-  const country = line(field(formData, 'country'));
-  const city = line(field(formData, 'city'));
+  const timeline = line(field(formData, 'timeline'));
   const scope = field(formData, 'scope', MAX_MESSAGE);
   const consent = field(formData, 'consent') === 'yes';
 
   const fieldErrors: Record<string, string> = {};
+  if (!name) fieldErrors.name = 'Enter your full name.';
+  if (!EMAIL_PATTERN.test(email)) fieldErrors.email = 'Enter a valid email address.';
   if (!title) fieldErrors.title = 'Enter a project title.';
   if (!service) fieldErrors.service = 'Choose the service required.';
-  if (!EMAIL_PATTERN.test(email)) fieldErrors.email = 'Enter a valid email address.';
-  if (!scope) fieldErrors.scope = 'Describe the project scope.';
+  if (!location) fieldErrors.location = 'Enter the project location.';
+  if (!scope) fieldErrors.scope = 'Describe the scope of work.';
   if (!consent) fieldErrors.consent = 'Please agree so we can process your enquiry.';
   if (Object.keys(fieldErrors).length > 0) {
     return { status: 'error', message: 'Please fix the highlighted fields.', fieldErrors };
@@ -205,16 +227,18 @@ export async function submitProjectEnquiryAction(formData: FormData): Promise<Fo
     submissionEmail({
       to: contactDetails.projectsEmail,
       replyTo: email,
-      subject: `[Website] Project enquiry: ${title}`,
+      subject: `[Website] Project enquiry: ${title} from ${name}`,
       heading: 'New project enquiry',
       fields: [
+        ['Full name', name],
+        ['Company/organisation', company || 'Not given'],
+        ['Email', email],
+        ['Telephone/WhatsApp', phone || 'Not given'],
         ['Project title', title],
         ['Service required', service],
-        ['Industry/sector', sector || 'Not given'],
-        ['Project location', location || 'Not given'],
-        ['Expected start/deadline', startDate || 'Not given'],
-        ['Email', email],
-        ['Country / city', [city, country].filter(Boolean).join(', ') || 'Not given'],
+        ['Industry', sector || 'Not given'],
+        ['Project location', location],
+        ['Expected timeline', timeline || 'Not given'],
       ],
       message: scope,
     }),

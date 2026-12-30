@@ -130,14 +130,10 @@ export function LegalPage({ document }: { document: LegalDocument }) {
         </nav>
 
         <div className="min-w-0">
-          {document.draft ? (
-            <aside className="rounded-control bg-background-subtle px-6 py-5">
-              <p className="text-label-large uppercase text-primary-strong">Draft for review</p>
-              <p className="mt-3 text-body-medium text-body">
-                Policy details below are placeholders and should be confirmed before publication.
-              </p>
-            </aside>
-          ) : null}
+          <p className="rounded-control bg-background-subtle px-6 py-5 text-body-large text-body">
+            <span className="font-bold text-heading">Effective Date:</span>{' '}
+            <time dateTime={document.effectiveDate.iso}>{document.effectiveDate.label}</time>
+          </p>
 
           <div className="mt-10 space-y-12">
             {document.sections.map((section, index) => (
