@@ -122,13 +122,28 @@ export function Footer() {
             {footerNavigation.map((group) => (
               <nav key={group.title} aria-label={group.title}>
                 <FooterLinkGroup group={group} />
+                {/* Laptop and up: sub-groups sit under their parent column. */}
                 {group.subgroups?.map((subgroup) => (
-                  <div key={subgroup.title} className="mt-8">
+                  <div key={subgroup.title} className="mt-8 hidden lg:block">
                     <FooterLinkGroup group={subgroup} />
                   </div>
                 ))}
               </nav>
             ))}
+
+            {/* Phones and tablets: sub-groups get their own full-width row, so a short
+                left column never leaves a gap beside them. */}
+            {footerNavigation.flatMap((group) =>
+              (group.subgroups ?? []).map((subgroup) => (
+                <nav
+                  key={subgroup.title}
+                  aria-label={subgroup.title}
+                  className="col-span-2 lg:hidden"
+                >
+                  <FooterLinkGroup group={subgroup} />
+                </nav>
+              )),
+            )}
 
             <div className="col-span-2 lg:col-span-1">
               <h2 className="text-title-large font-medium text-heading-inverse">Contact</h2>
