@@ -1,3 +1,4 @@
+import { CapabilityAssuranceSection } from '@/components/sections/projects/capability-assurance-section';
 import { ProjectsTableSection } from '@/components/sections/projects/projects-table-section';
 import { CtaSection } from '@/components/sections/shared/cta-section';
 import { PageHero } from '@/components/sections/shared/page-hero';
@@ -17,6 +18,7 @@ export default function ProjectsPage() {
     <>
       <PageHero title="Projects" image={heroMedia.projects} />
       <ProjectsTableSection />
+      <CapabilityAssuranceSection />
       <CtaSection />
     </>
   );

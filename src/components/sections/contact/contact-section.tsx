@@ -27,10 +27,8 @@ export function ContactSection() {
                   <span className="mt-3 block">
                     Whether you are planning a project, exploring geospatial technologies,
                     requesting technical support or seeking a business partnership, we would be
-                    delighted to hear from you.
-                  </span>
-                  <span className="mt-3 block">
-                    Connect with our team and let&apos;s find the right solution for your needs.
+                    delighted to hear from you. Connect with our team and let&apos;s find the right
+                    solution for your needs.
                   </span>
                 </>
               }

@@ -11,6 +11,11 @@ export const enquiryTopics = [
   { value: 'partnership', label: 'Partnership opportunities', inbox: contactDetails.email },
   { value: 'demo', label: 'Request a demo', inbox: contactDetails.salesEmail },
   { value: 'training', label: 'Training programmes', inbox: contactDetails.email },
+  {
+    value: 'capability',
+    label: 'Corporate capability statement',
+    inbox: contactDetails.email,
+  },
 ] as const;
 
 export type EnquiryTopic = (typeof enquiryTopics)[number]['value'];
